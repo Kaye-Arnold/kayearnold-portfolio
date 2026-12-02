@@ -1,12 +1,13 @@
-# Kaye Arnold | Backend & Full-Stack Systems Engineer
+<div align="center">
 
-> Portfolio for backend & full-stack systems engineering, security/authorization, and resource-aware performance — featuring Manifest Fellowship, Cadence, FlickerTV and CampusTrust.
+# KAYE ARNOLD
+### Backend & Full-Stack Systems Engineer
 
-[![Live Demo](https://img.shields.io/badge/demo-online-green.svg)](https://kayearnold-portfolio.netlify.app/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+`Security & Authorization` • `Resource-Aware Performance` • `Resilient Architecture`
 
-## Overview
-This is the source code for my personal portfolio. It is built without frameworks — static HTML, CSS and vanilla JS — to keep the payload small and the build trivial. It features a semantic design-token system, dark/light mode persistence, and an AI portfolio assistant.
+[![Live Portfolio](https://img.shields.io/badge/LIVE_SYSTEM-kayearnold--portfolio.netlify.app-090D16?style=for-the-badge&logo=netlify&logoColor=00C7B7)](https://kayearnold-portfolio.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GITHUB-@Kaye--Arnold-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kaye-Arnold)
+[![Contact](https://img.shields.io/badge/EMAIL-contact.ArnoldDev@proton.me-1E293B?style=for-the-badge&logo=protonmail&logoColor=8B5CF6)](mailto:contact.ArnoldDev@proton.me)
 
 ## Engineering pillars
 | | Pillar | Evidence |
@@ -27,44 +28,48 @@ This is the source code for my personal portfolio. It is built without framework
 * **Scroll-Spy Navigation:** Built using the native `IntersectionObserver` API for smooth, accurate active-state tracking.
 * **Fully Responsive:** Fluid layouts designed to work flawlessly from mobile to desktop.
 
-## Tech Stack
-* **Markup:** Semantic HTML5
-* **Styling:** Vanilla CSS3 (Custom Properties, Grid, `color-mix`)
-* **Logic:** Vanilla JavaScript (ES6+)
-* **Deployment:** Netlify (static site + one serverless function for the portfolio assistant)
+---
 
-## Design references
-* Visual identity, typography & motion: [edkaydev/claude-frontend-skills](https://github.com/edkaydev/claude-frontend-skills)
-* M3 tokens, adaptive layout & accessibility: [edkaydev/material-design-3-ui-skill](https://github.com/edkaydev/material-design-3-ui-skill)
+## 01 // Selected Systems
 
-## 🚀 Running Locally
-Because this project is built with Vanilla web technologies, no complex build steps are required.
+This repository hosts the source for my engineering portfolio—a zero-dependency showcase highlighting production work across distributed systems, access control, and hardware-constrained environments:
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Kaye-Arnold/kayearnold-portfolio
-   ```
-2. Open `index.html` in a browser (or serve the folder with any static server).
-   The contact form and the AI assistant need to be served over HTTP(S) — they will not work from `file://`.
+* **[Manifest Fellowship](https://kayearnold-portfolio.netlify.app/)** — Full-stack fellowship platform engineered around structured workflows, role-based authorization, and reliable state transitions.
+* **[Cadence](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability)** — Native Android voice-first accountability engine (`Kotlin`, `Jetpack Compose`, `Room`, `AlarmManager`) designed for deterministic execution on constrained devices (2 GB RAM).
+* **[FlickerTV](https://kayearnold-portfolio.netlify.app/)** — Media delivery and streaming architecture focused on resilient playback, state synchronization, and low-overhead client rendering.
+* **[CampusTrust](https://kayearnold-portfolio.netlify.app/)** — Campus verification and trust-boundary system enforcing identity integrity and auditable access rules.
 
-## ✉️ Contact form (FormSubmit)
-The contact form posts to [FormSubmit](https://formsubmit.co) and delivers to **contact.ArnoldDev@proton.me**.
-`js/contact.js` submits via AJAX (`https://formsubmit.co/ajax/…`) with inline validation and success/error states; without JavaScript the form falls back to a normal POST.
+---
 
-**One-time activation:** FormSubmit emails an activation link to the recipient address after the first submission from the live domain. Until that link is clicked, messages are not delivered.
+## 02 // Why Zero-Framework?
 
-## 🤖 Portfolio assistant (Gemini via Netlify Function)
-The bottom-right chat bubble opens an AI assistant that answers questions about this portfolio.
-The browser only talks to the site's own endpoint — `POST /api/chat` (`netlify/functions/chat.mjs`) — which holds the system prompt, portfolio context, model settings, rate limits and the API key.
+Most developer portfolios ship 200KB–1MB of hydration runtime to display static text. This codebase treats the browser as a constrained target—eliminating build pipelines, bundlers, and virtual DOM overhead in favor of native platform primitives.
 
-Environment variables (Netlify UI → *Site configuration → Environment variables*, scope **Functions**):
+| Layer | Implementation | Engineering Rationale |
+| :--- | :--- | :--- |
+| **Design Tokens** | `css/style.css` (`--surface`, `--primary`, `--outline-variant`) | Centralized Material Design 3 token layer supporting an obsidian dark theme (`#090D16`) and light mode at WCAG AA contrast. |
+| **Layout Engine** | CSS Grid + `color-mix()` | Asymmetric 12-column bento grid collapsing cleanly to 2-column and single-column (`360px+`) viewports without media-query bloat. |
+| **Interactivity** | Native `IntersectionObserver` + `localStorage` | Hardware-friendly scroll-spy navigation, persistent theme state, and `cubic-bezier(0.16, 1, 0.3, 1)` reveals that respect `prefers-reduced-motion`. |
+| **Resilience** | Progressive Enhancement | Core content, navigation, and form submission remain 100% functional if JavaScript is blocked or fails. |
 
-| Variable | Required | Notes |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | yes | Google AI Studio key. Never commit it or expose it client-side. |
-| `GEMINI_MODEL` | no | Defaults to `gemini-3.5-flash-lite` (free-tier model). |
+---
 
-If the key is missing, the quota is exhausted, or Gemini is unreachable, the assistant degrades to a friendly message pointing visitors to the email address above — no paid fallback is used.
+## 03 // Runtime Topology & Security Boundaries
 
-## License
-MIT — see [LICENSE](LICENSE).
+Even a static portfolio handles untrusted input and secret API credentials. All external integrations are isolated behind strict failure and security boundaries:
+
+```text
+┌──────────────────────────────────────────────────────────────────────┐
+│  CLIENT (Static HTML5 / CSS3 / ES6+ Vanilla JS)                      │
+│   ├─ UI State ────▶ localStorage + IntersectionObserver (Zero-net)   │
+│   ├─ Contact  ────▶ AJAX POST to FormSubmit (Falls back to HTML POST)│
+│   └─ Chat UI  ────▶ POST /api/chat (Same-origin boundary)            │
+└───────────────────────────────┬──────────────────────────────────────┘
+                                │
+                                ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│  SERVERLESS EDGE (netlify/functions/chat.mjs)                        │
+│   ├─ Holds GEMINI_API_KEY & system prompt strictly server-side       │
+│   ├─ Enforces rate limits & portfolio-scoped context                 │
+│   └─ Graceful Degradation: Fails over to direct email on quota/error │
+└──────────────────────────────────────────────────────────────────────┘

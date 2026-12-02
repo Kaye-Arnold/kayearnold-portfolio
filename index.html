@@ -32,6 +32,9 @@
   })();
 </script>
 
+<!-- Hero portrait (LCP image) -->
+<link rel="preload" as="image" href="assets/images/newportfolio.jpg" fetchpriority="high">
+
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -153,7 +156,7 @@
 
   <!-- ── HERO ─────────────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
+    <div class="container hero-grid">
       <div class="hero-copy">
         <p class="mono-tag rise" style="--i:0">BACKEND &amp; FULL-STACK SYSTEMS ENGINEER</p>
 
@@ -182,6 +185,18 @@
           </a>
         </div>
       </div>
+
+      <figure class="hero-portrait rise" style="--i:2">
+        <div class="hero-portrait-frame">
+          <img src="assets/images/newportfolio.jpg"
+               alt="Portrait of Kaye Arnold"
+               width="562" height="585"
+               fetchpriority="high" decoding="async">
+        </div>
+        <figcaption class="hero-portrait-cap">
+          <span class="status-dot" aria-hidden="true"></span> <span>OPEN TO ROLES · UGANDA / REMOTE</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 

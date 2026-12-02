@@ -74,6 +74,7 @@ IDENTITY & POSITIONING
 - Name: Kaye Arnold (site brand "KayeArnold"). Role on the site: Backend & Full-Stack Systems Engineer.
 - Headline: "Authenticated, database-secured applications and resource-aware systems—built to be tested, measured, and verified."
 - Education: BSc Computer Science.
+- Availability (hero caption): "Open to roles · Uganda / Remote" — based in Uganda, open to remote work.
 - Focus (site copy): "Focused on trust boundaries, deterministic state, and constrained-environment performance."
 - Core positioning: backend & full-stack systems engineering, security/authorization, and resource-aware performance.
 - Availability (exact site copy): "Open to Backend, Full-Stack & Systems Engineering roles and technical collaborations."
@@ -120,7 +121,7 @@ CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
 - Instagram: https://www.instagram.com/thee_softdev_kaye
 - Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact). Each project card links to its evidence files: Manifest https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql ; Cadence TaskStateMachineTest.kt and AppDatabase.kt in the Cadence repo ; FlickerTV https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js ; CampusTrust https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules
 
-NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, institution names or graduation dates, certifications, years of experience, location, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
+NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, institution names or graduation dates, certifications, years of experience, a specific city or address, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
 `.trim();
 
 const SYSTEM_PROMPT = `

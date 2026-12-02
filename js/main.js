@@ -1,6 +1,7 @@
 /**
  * KayeArnold Portfolio — main.js
- * Handles: theme toggle, mobile navigation, active link tracking.
+ * Handles: theme toggle, mobile navigation, active link tracking,
+ *          scroll-reveal choreography, and inert placeholder links.
  */
 
 /* ================================================================
@@ -30,10 +31,12 @@ function applyTheme(t) {
   try { localStorage.setItem('ka-theme', t); } catch (_) { /* private browsing */ }
 }
 
-// Restore saved preference or fall back to dark
+// Restore saved preference or fall back to dark (obsidian).
+// The inline <head> script already applied the class before first paint;
+// this syncs the toggle icon + label with it.
 (function initTheme() {
   let saved = 'dark';
-  try { saved = localStorage.getItem('ka-theme') || 'dark'; } catch (_) {}
+  try { saved = localStorage.getItem('ka-theme') === 'light' ? 'light' : 'dark'; } catch (_) {}
   applyTheme(saved);
 })();
 
@@ -87,14 +90,14 @@ document.addEventListener('click', (e) => {
 
 // Close when viewport expands past mobile breakpoint
 window.addEventListener('resize', () => {
-  if (window.innerWidth >= 768 && navOpen) closeMenu();
+  if (window.innerWidth >= 840 && navOpen) closeMenu();
 });
 
 /* ================================================================
    ACTIVE NAV LINK — Intersection Observer
    Updates both desktop and mobile links as sections scroll into view.
 ================================================================ */
-const sections = document.querySelectorAll('section[id]');
+const sections = document.querySelectorAll('main section[id]');
 const dLinks   = document.querySelectorAll('.nav-link');
 const mLinks   = document.querySelectorAll('.mob-link');
 
@@ -110,3 +113,41 @@ const sectionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '-35% 0px -60% 0px' });
 
 sections.forEach((s) => sectionObserver.observe(s));
+
+/* ================================================================
+   SCROLL REVEAL — orchestrated, staggered entrances
+   CSS hides .reveal only when <html> has the .js class, so the page
+   is fully readable without JavaScript. Reduced-motion users get
+   everything immediately.
+================================================================ */
+(function initReveal() {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  items.forEach((el) => revealObserver.observe(el));
+})();
+
+/* ================================================================
+   PLACEHOLDER LINKS — href="#" + aria-disabled="true"
+   (e.g. Live Demo buttons awaiting a verified URL) must not jump
+   the page to the top when activated.
+================================================================ */
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[aria-disabled="true"]');
+  if (link) e.preventDefault();
+});

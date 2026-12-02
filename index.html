@@ -1,40 +1,47 @@
 <!DOCTYPE html>
 <html class="dark" lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Kaye Arnold | Software Developer & Designer</title>
+<title>Kaye Arnold | Backend &amp; Full-Stack Systems Engineer</title>
 
 <meta
   name="description"
-  content="Kaye Arnold — Software Developer & Designer building clean, functional web applications and data-driven solutions with a focus on usability, performance, and real-world impact."
+  content="Kaye Arnold — Backend &amp; Full-Stack Systems Engineer building authenticated, database-secured applications and resource-aware systems: PostgreSQL Row-Level Security, Firestore security rules, offline-first state integrity and bounded caching."
 >
 
-<link
-  rel="canonical"
-  href="https://kayearnold-portfolio.netlify.app/"
->
-
-<!-- Google Search Console verification -->
-<!-- Add Google's exact verification tag here after registering the site. -->
+<link rel="canonical" href="https://kayearnold-portfolio.netlify.app/">
 
 <meta
-  name="google-site-verification" 
-  content="I1xbl-2mrj92372qCiP-feeqV2LRLGzXkEzA0_51vZs" 
+  name="google-site-verification"
+  content="I1xbl-2mrj92372qCiP-feeqV2LRLGzXkEzA0_51vZs"
 />
 
+<meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+
+<!-- Apply the saved theme before first paint (no flash) and flag JS for reveal motion. -->
+<script>
+  (function () {
+    var d = document.documentElement, t = "dark";
+    d.classList.add("js");
+    try { t = localStorage.getItem("ka-theme") === "light" ? "light" : "dark"; } catch (e) {}
+    d.classList.remove("dark", "light");
+    d.classList.add(t);
+  })();
+</script>
 
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-<!-- Google Fonts -->
+<!-- Fonts: Space Grotesk (display) · Plus Jakarta Sans (body) · JetBrains Mono (tags) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&display=swap" rel="stylesheet">
 
-<!-- Stylesheet -->
+<!-- Stylesheet (design tokens + components) -->
 <link rel="stylesheet" href="css/style.css">
 
 <!-- Structured data -->
@@ -45,9 +52,17 @@
   "@id": "https://kayearnold-portfolio.netlify.app/#person",
   "name": "Kaye Arnold",
   "alternateName": "KayeArnold",
-  "jobTitle": "Software Developer & Designer",
+  "jobTitle": "Backend & Full-Stack Systems Engineer",
   "url": "https://kayearnold-portfolio.netlify.app/",
   "email": "mailto:contact.ArnoldDev@proton.me",
+  "knowsAbout": [
+    "Backend engineering",
+    "PostgreSQL Row-Level Security",
+    "Role-based access control",
+    "Firestore security rules",
+    "Service-worker caching",
+    "Offline-first Android"
+  ],
   "sameAs": [
     "https://github.com/Kaye-Arnold",
     "https://www.linkedin.com/in/SoftDev-Kaye",
@@ -59,312 +74,412 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- =================================================================
-     NAVIGATION
+     TOP APP BAR
 ================================================================== -->
-<nav class="nav-root" role="navigation" aria-label="Main navigation">
-  <a href="#" class="nav-logo">KayeArnold</a>
+<header class="nav-root">
+  <nav class="container nav-inner" aria-label="Main navigation">
+    <a href="#top" class="nav-logo" aria-label="KayeArnold — back to top">
+      <span class="nav-logo-mark" aria-hidden="true">KA</span>
+      <span>Kaye<span class="nav-logo-accent">Arnold</span></span>
+    </a>
 
-  <div class="nav-desktop-links" role="menubar">
-    <a href="#projects" class="nav-link active" role="menuitem">Projects</a>
-    <a href="#skills"   class="nav-link"        role="menuitem">Skills</a>
-    <a href="#contact"  class="nav-link"        role="menuitem">Contact</a>
-  </div>
+    <div class="nav-desktop-links">
+      <a href="#projects" class="nav-link active">Projects</a>
+      <a href="#pillars"  class="nav-link">Engineering Pillars</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+    </div>
 
-  <div class="nav-actions">
-    <button class="icon-btn" id="theme-toggle" aria-label="Switch to light theme">
-      <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
-    </button>
-    <button class="hamburger" id="hamburger"
-            aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-      <span class="h-line"></span>
-      <span class="h-line"></span>
-      <span class="h-line"></span>
-    </button>
-  </div>
-</nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+        <span class="material-symbols-outlined" id="theme-icon" aria-hidden="true">light_mode</span>
+      </button>
+      <button class="hamburger" id="hamburger" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="h-line"></span>
+        <span class="h-line"></span>
+        <span class="h-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>
 
-<!-- Mobile drawer -->
+<!-- Mobile navigation drawer -->
 <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-  <a href="#projects" class="mob-link active" onclick="closeMenu()">Projects</a>
-  <a href="#skills"   class="mob-link"        onclick="closeMenu()">Skills</a>
-  <div class="mob-divider" aria-hidden="true"></div>
-  <a href="#contact"  class="mob-link"        onclick="closeMenu()">Contact</a>
+  <a href="#projects" class="mob-link active" data-index="01" onclick="closeMenu()">Projects</a>
+  <a href="#pillars"  class="mob-link"        data-index="02" onclick="closeMenu()">Engineering Pillars</a>
+  <a href="#contact"  class="mob-link"        data-index="03" onclick="closeMenu()">Contact</a>
 </nav>
 
 <!-- =================================================================
      MAIN
 ================================================================== -->
-<main id="top">
+<main id="main">
+  <span id="top" aria-hidden="true"></span>
 
   <!-- ── HERO ─────────────────────────────────────────────────── -->
-  <section class="hero" aria-label="Introduction">
-    <div class="glow-blob"
-         style="width:500px;height:500px;top:-10%;right:-5%;background:var(--glow-1);"
-         aria-hidden="true"></div>
-    <div class="glow-blob"
-         style="width:400px;height:400px;bottom:-10%;left:-5%;background:var(--glow-2);"
-         aria-hidden="true"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
 
-    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="mono-tag rise" style="--i:0">BACKEND &amp; FULL-STACK SYSTEMS ENGINEER</p>
 
-      <!-- Text column -->
-      <div>
-        <span class="hero-eyebrow">Software Developer &amp; Designer</span>
-        <h1 class="hero-name">
-          Kaye<br>
-          <span class="hero-name-accent">Arnold</span>
+        <h1 class="hero-headline rise" id="hero-title" style="--i:1">
+          I engineer authenticated, database-secured applications and resource-aware systems—built to be <em>tested, measured, and verified.</em>
         </h1>
-        <p class="hero-desc">
-          Focused on building scalable, user-centered applications with strong emphasis on security, performance, and real-world usability.
+
+        <ul class="ethos rise" style="--i:2" aria-label="Engineering ethos">
+          <li data-step="01"><span><strong>Build</strong> deliberately.</span></li>
+          <li data-step="02"><span><strong>Test</strong> meaningful behavior.</span></li>
+          <li data-step="03"><span><strong>Measure</strong> what matters.</span></li>
+          <li data-step="04"><span><strong>Document</strong> what is true.</span></li>
+        </ul>
+
+        <div class="hero-btns rise" style="--i:3">
+          <a href="#projects" class="btn btn-filled">
+            Inspect Case Studies
+            <span class="material-symbols-outlined" aria-hidden="true">south</span>
+          </a>
+          <a href="https://github.com/Kaye-Arnold/" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
+             aria-label="GitHub (Kaye-Arnold) — opens in a new tab">
+            <span class="material-symbols-outlined" aria-hidden="true">code</span>
+            GitHub (Kaye-Arnold)
+          </a>
+          <a href="mailto:contact.ArnoldDev@proton.me" class="btn btn-text" aria-label="Email Kaye at contact.ArnoldDev@proton.me">
+            <span class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
+            Email Kaye
+          </a>
+        </div>
+      </div>
+
+      <figure class="portrait-panel settle">
+        <div class="portrait-frame">
+          <img class="portrait-img"
+               src="assets/images/newportfolio.jpg"
+               alt="Portrait of Kaye Arnold"
+               loading="eager"
+               width="290" height="363">
+        </div>
+        <figcaption>
+          <dl class="portrait-meta">
+            <div><dt>Name</dt><dd>Kaye Arnold</dd></div>
+            <div><dt>Focus</dt><dd>Backend · Security · Performance</dd></div>
+            <div><dt>Source</dt><dd><a href="https://github.com/Kaye-Arnold/" target="_blank" rel="noopener noreferrer">github.com/Kaye-Arnold</a></dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ── FLAGSHIP CASE STUDIES (Bento) ──────────────────────────── -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+
+      <header class="section-head reveal">
+        <p class="mono-tag">01 — Case Studies</p>
+        <h2 class="section-title" id="projects-title">Four flagship systems.<br>Inspect the source.</h2>
+        <p class="section-lede">
+          Each card summarizes trust boundaries, state integrity and performance decisions taken
+          directly from the project's own repository — follow the source link to verify them.
         </p>
-        <div class="hero-btns">
-          <a href="#projects" class="btn-primary">View Work</a>
-          <a href="#contact"  class="btn-ghost">Get In Touch</a>
-        </div>
-      </div>
-
-      <!-- Portrait — visible on ALL screen sizes -->
-      <div class="portrait-wrap">
-        <div class="portrait-card">
-          <img
-            class="portrait-img"
-            src="assets/images/newportfolio.jpg"
-            alt="Portrait of Kaye Arnold"
-            loading="eager"
-            width="290"
-            height="363">
-          <div class="portrait-overlay" aria-hidden="true"></div>
-        </div>
-        <div class="portrait-badge" aria-hidden="true">
-          <div class="badge-dots">
-            <span class="badge-dot" style="background:var(--accent-1)"></span>
-            <span class="badge-dot" style="background:var(--accent-2)"></span>
-            <span class="badge-dot" style="background:var(--accent-3)"></span>
-          </div>
-          <p class="badge-text">System Status: Active</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── ABOUT ─────────────────────────────────────────────────── -->
-  <section class="about-bg section-pad" aria-label="About">
-    <div class="container">
-      <div class="about-grid">
-        <div>
-          <span class="ew ew-1">The Narrative</span>
-          <h2 class="h-md">Curating the<br>Future of Web.</h2>
-        </div>
-        <div>
-          <p class="body-text">
-            I design and build modern web applications with a focus on performance, usability, and real-world impact. My work includes secure communication systems, productivity tools, and campus-focused platforms that solve actual problems.
-
-I specialize in turning ideas into functional, user-centered software — from concept to deployment.
-          </p>
-          <div class="tags-row">
-            <span class="tag">Python</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">GLSL</span>
-            <span class="tag">Netlify / Vercel</span>
-            <span class="tag">Git &amp; GitHub</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PROJECTS ───────────────────────────────────────────────── -->
-  <section class="section-pad" id="projects" aria-label="Featured projects">
-    <div class="container">
-
-      <div class="proj-header">
-        <div>
-          <span class="ew ew-2">Portfolio</span>
-          <h2 class="h-lg">Featured Artifacts</h2>
-        </div>
-        <div class="proj-rule" aria-hidden="true"></div>
-      </div>
+      </header>
 
       <div class="bento">
 
-        <!-- ── PROJECT 1: Manifest Fellowship (b-8 large) ──────── -->
-        <article class="card b-8" aria-label="Manifest Fellowship project">
-
-          <!-- Image: Manifest Fellowship wordmark on the app's black theme — 16:9 ratio -->
-          <div class="proj-img-wrap" style="aspect-ratio:16/9;">
-            <img class="proj-img"
-              src="assets/images/manifest-fellowship.jpg"
-              alt="Manifest Fellowship wordmark in amber and white on a black background"
-              loading="lazy"
-              width="1200" height="675">
+        <!-- ── 01 · MANIFEST FELLOWSHIP (featured · wide) ───────── -->
+        <article class="card card--featured card--manifest reveal" aria-labelledby="p-manifest">
+          <div class="card-head">
+            <span class="card-index">01 / Featured · Web platform</span>
+            <span class="verify-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              RBAC &amp; RLS VERIFIED
+            </span>
           </div>
 
-          <!-- Info panel -->
-          <div class="proj-info">
-            <div class="proj-meta-row">
-              <span class="proj-badge-pill">Web Platform</span>
-              <span class="proj-year">2026</span>
-            </div>
-
-            <h3 class="proj-title-text">Manifest Fellowship – Campus Ministry Operations &amp; Reporting Platform</h3>
-            <p class="proj-desc-text">
-              A full-stack platform that runs the day-to-day of a campus ministry: events, announcements,
-              attendance, outreach reports, prayer wall, testimonies, finance, transport and media — behind
-              role-based access for members, ministers and admins, with a public site that surfaces
-              upcoming events, testimonies and live impact metrics.
-            </p>
-
-            <div class="proj-sub-section">
-              <span class="proj-sub-label">Stack</span>
-              <div class="proj-pills">
-                <span class="proj-pill">Next.js</span>
-                <span class="proj-pill">TypeScript</span>
-                <span class="proj-pill">Supabase</span>
-                <span class="proj-pill">PostgreSQL</span>
-                <span class="proj-pill">Tailwind CSS</span>
-                <span class="proj-pill">Cloudinary</span>
-              </div>
-            </div>
-
-            <div class="proj-sub-section">
-              <span class="proj-sub-label">Impact</span>
-              <div class="proj-pills">
-                <span class="proj-pill-impact">Role-based access</span>
-                <span class="proj-pill-impact">Live impact metrics</span>
-                <span class="proj-pill-impact">Installable PWA</span>
-                <span class="proj-pill-impact">Deployed on Vercel</span>
-              </div>
-            </div>
-
-            <div class="proj-cta-row">
-              <a href="https://manifest-fellowship.vercel.app/" class="proj-cta proj-cta-primary" target="_blank" rel="noopener noreferrer" aria-label="Manifest Fellowship — live demo (opens in a new tab)">
-                Live Demo
-                <span class="material-symbols-outlined" style="font-size:0.875rem;" aria-hidden="true">open_in_new</span>
-              </a>
-              <a href="https://github.com/Kaye-Arnold/manifest_fellowship" class="proj-cta proj-cta-ghost" target="_blank" rel="noopener noreferrer" aria-label="Manifest Fellowship — source code on GitHub (opens in a new tab)">
-                GitHub
-                <span class="material-symbols-outlined" style="font-size:0.875rem;" aria-hidden="true">code</span>
-              </a>
-            </div>
-          </div>
-
-        </article>
-
-        <!-- ── PROJECT 2: CampusTrust (b-4 small) ──────────────── -->
-        <article class="card b-4" aria-label="CampusTrust project">
-
-          <!-- Image: CampusTrust logo (provided by user) — fills container -->
-          <div class="proj-img-wrap" style="height:220px;">
-            <img class="proj-img"
-              src="assets/images/campustrust.png"
-              alt="CampusTrust app — orange background with large CT logo"
-              loading="lazy"
-              width="220" height="220">
-          </div>
-
-          <!-- Info panel -->
-          <div class="proj-info">
-            <div class="proj-meta-row">
-              <span class="proj-badge-pill">Mobile App</span>
-              <span class="proj-year">2026</span>
-            </div>
-
-            <h3 class="proj-title-text">CampusTrust – Local Service Discovery App for Students</h3>
-            <p class="proj-desc-text">
-              A mobile app designed to solve the problem of unreliable and hard-to-find student services around campus. CampusTrust enables students to quickly discover, verify, and connect with trusted local providers in one place
-            </p>
-
-            <div class="proj-sub-section">
-              <span class="proj-sub-label">Stack</span>
-              <div class="proj-pills">
-                <span class="proj-pill">Flutter</span>
-                <span class="proj-pill">Firebase</span>
-                <span class="proj-pill">Dart</span>
-              </div>
-            </div>
-
-            <div class="proj-sub-section">
-              <span class="proj-sub-label">Impact</span>
-              <div class="proj-pills">
-                <span class="proj-pill-impact">Centralized access</span>
-                <span class="proj-pill-impact">Easy discovery</span>
-                <span class="proj-pill-impact">Campus-built</span>
-              </div>
-            </div>
-
-            <div class="proj-cta-row">
-              <!-- Mobile app: no public demo/store listing yet, so the repository is the primary action -->
-              <a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="proj-cta proj-cta-primary" target="_blank" rel="noopener noreferrer" aria-label="CampusTrust — source code on GitHub (opens in a new tab)">
-                GitHub
-                <span class="material-symbols-outlined" style="font-size:0.875rem;" aria-hidden="true">code</span>
-              </a>
-            </div>
-          </div>
-
-        </article>
-
-        <!-- ── PROJECT 3: Student Budget Tracker (b-12 full) ────── -->
-        <article class="card b-12" aria-label="Student Budget Tracker project">
-          <div class="p3-inner" style="display:flex;flex-direction:column;">
-
-            <!-- Image: finance dashboard — fills left half on desktop -->
-            <div class="proj-img-wrap" style="flex:1;min-height:260px;">
-              <img class="proj-img"
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&auto=format&fit=crop&q=80"
-                alt="Data dashboard with charts and financial metrics on a dark screen"
-                loading="lazy"
-                width="900" height="506">
-            </div>
-
-            <!-- Info panel -->
-            <div class="p3-text proj-info" style="justify-content:center;">
-              <div class="proj-meta-row">
-                <span class="proj-badge-pill">Web App</span>
-                <span class="proj-year">2025</span>
+          <div class="card-split">
+            <div class="card-col">
+              <div>
+                <h3 class="card-title" id="p-manifest">Manifest Fellowship</h3>
+                <p class="card-kicker">Campus ministry operations &amp; reporting platform</p>
               </div>
 
-              <h3 class="proj-title-text">Student Budget Tracker</h3>
-              <p class="proj-desc-text">
-                A browser-based expense tracker that helps students manage daily finances,
-                categorise spending, and visualise monthly budgets — all saved offline with no sign-up needed.
+              <p class="card-summary">
+                A full-stack platform that runs a campus ministry's operations — events, announcements,
+                attendance and outreach reporting, testimonies, finance, transport and media — with a
+                public site in front and role-gated workspaces behind it.
               </p>
 
-              <div class="proj-sub-section">
-                <span class="proj-sub-label">Stack</span>
-                <div class="proj-pills">
-                  <span class="proj-pill">HTML</span>
-                  <span class="proj-pill">CSS3</span>
-                  <span class="proj-pill">JavaScript</span>
-                  <span class="proj-pill">Chart.js</span>
-                  <span class="proj-pill">LocalStorage</span>
+              <dl class="arch">
+                <div>
+                  <dt>Trust boundary</dt>
+                  <dd>Authorization lives in PostgreSQL, not only the UI: Row-Level Security is enabled on all 15 tables, and policies resolve the caller's role through a <code>get_my_role()</code> helper keyed on <code>auth.uid()</code>.</dd>
                 </div>
-              </div>
-
-              <div class="proj-sub-section">
-                <span class="proj-sub-label">Impact</span>
-                <div class="proj-pills">
-                  <span class="proj-pill-impact">Visual charts</span>
-                  <span class="proj-pill-impact">Category tracking</span>
-                  <span class="proj-pill-impact">Offline-ready</span>
-                  <span class="proj-pill-impact">Zero sign-up</span>
+                <div>
+                  <dt>Role integrity</dt>
+                  <dd>Three roles — member, minister, admin — constrained by a <code>CHECK</code>. Users cannot escalate their own role; only admins can change it.</dd>
                 </div>
-              </div>
-
-              <div class="proj-cta-row">
-                <a href="https://simbi-expense-tracker.netlify.app/" class="proj-cta proj-cta-primary" target="_blank" rel="noopener noreferrer" aria-label="Student Budget Tracker — live demo (opens in a new tab)">
-                  Live Demo
-                  <span class="material-symbols-outlined" style="font-size:0.875rem;" aria-hidden="true">open_in_new</span>
-                </a>
-                <a href="https://github.com/Kaye-Arnold/simbi-expense-tracker" class="proj-cta proj-cta-ghost" target="_blank" rel="noopener noreferrer" aria-label="Student Budget Tracker — source code on GitHub (opens in a new tab)">
-                  GitHub
-                  <span class="material-symbols-outlined" style="font-size:0.875rem;" aria-hidden="true">code</span>
-                </a>
-              </div>
+                <div>
+                  <dt>Operational workflows</dt>
+                  <dd>Ministers file attendance reports, admins own events and schedules, and audience-scoped content is filtered row by row.</dd>
+                </div>
+              </dl>
             </div>
 
+            <figure class="artifact">
+              <img class="artifact-logo"
+                   src="assets/images/manifest-fellowship.jpg"
+                   alt="Manifest Fellowship wordmark in amber and white on a black background"
+                   loading="lazy" width="1200" height="675">
+              <figcaption class="artifact-cap"><span>supabase/schema.sql · policy excerpt</span><span>RLS</span></figcaption>
+              <div class="artifact-body">
+                <table class="matrix">
+                  <caption class="sr-only">Role permissions enforced by Row-Level Security policies</caption>
+                  <thead>
+                    <tr><th scope="col">Capability</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Read published public events</th>
+                      <td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                    <tr><th scope="row">File attendance reports</th>
+                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                    <tr><th scope="row">Manage events</th>
+                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                    <tr><th scope="row">Change a user's role</th>
+                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          </div>
+
+          <div class="card-foot">
+            <ul class="stack" aria-label="Tech stack">
+              <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL RLS</li>
+            </ul>
+            <div class="card-actions">
+              <a href="https://github.com/Kaye-Arnold/manifest_fellowship" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Manifest Fellowship — GitHub source (opens in a new tab)">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+              </a>
+              <a href="https://manifest-fellowship.vercel.app/" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Manifest Fellowship — live demo (opens in a new tab)">
+                Live Demo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 02 · CADENCE (featured · tall) ───────────────────── -->
+        <article class="card card--featured card--cadence reveal" style="--i:1" aria-labelledby="p-cadence">
+          <div class="card-head">
+            <span class="card-index">02 / Featured · Android</span>
+            <span class="verify-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              VOICE PIPELINE &amp; STATE INTEGRITY
+            </span>
+          </div>
+
+          <div>
+            <h3 class="card-title" id="p-cadence">Cadence: Voice-First Daily Accountability</h3>
+            <p class="card-kicker">Offline-first Android app + Next.js release site</p>
+          </div>
+
+          <p class="card-summary">
+            Plan, get prompted, act, report by voice or text, reflect. The Android core runs entirely
+            on-device — Room storage, local alarms, optional on-device speech — with no account and
+            no internet permission.
+          </p>
+
+          <dl class="arch">
+            <div>
+              <dt>Voice pipeline</dt>
+              <dd>On-device speech recognition and TTS only when the device provides them; typing is always the fallback. TTS initialization is time-boxed and never the delivery mechanism — the notification is.</dd>
+            </div>
+            <div>
+              <dt>State integrity</dt>
+              <dd>SQLite triggers enforce allowed task-status transitions on every database open, a compare-and-set DAO rejects stale UI writes, and Room migrations are covered by migration tests.</dd>
+            </div>
+            <div>
+              <dt>Scheduling</dt>
+              <dd><code>AlarmManager</code> exact alarms with an inexact fallback. The receiver atomically claims each scheduled instant, so duplicate or stale alarms cannot double-fire; alarms reconcile on boot, time-zone change and package update.</dd>
+            </div>
+          </dl>
+
+          <figure class="artifact">
+            <figcaption class="artifact-cap"><span>Reminder outcome states · schema v3</span><span>FSM</span></figcaption>
+            <div class="artifact-body flow">
+              <div class="flow-row">
+                <span class="flow-state">PENDING</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                <span class="flow-state">CLAIMED</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                <span class="flow-state flow-state--ok">SUBMITTED</span>
+              </div>
+              <div class="flow-row">
+                <span class="flow-note">or</span>
+                <span class="flow-state flow-state--warn">UNAVAILABLE</span>
+                <span class="flow-note">permission / channel / error</span>
+              </div>
+              <div class="flow-row">
+                <span class="flow-note">interrupted claim</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                <span class="flow-state flow-state--warn">RECOVERY</span>
+              </div>
+              <div class="flow-row">
+                <span class="flow-note">outside grace window</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                <span class="flow-state flow-state--warn">MISSED</span>
+              </div>
+            </div>
+          </figure>
+
+          <p class="card-summary">
+            Documented honestly: delivery is not guaranteed under aggressive OEM battery management,
+            and the repository ships a device-validation protocol rather than unproven performance claims.
+          </p>
+
+          <div class="card-foot">
+            <ul class="stack" aria-label="Tech stack">
+              <li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>AlarmManager</li><li>Next.js</li>
+            </ul>
+            <div class="card-actions">
+              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Cadence — GitHub source (opens in a new tab)">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+              </a>
+              <a href="https://cadence-ruby-three.vercel.app" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Cadence — live release site (opens in a new tab)">
+                Live Demo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 03 · FLICKERTV ───────────────────────────────────── -->
+        <article class="card card--flickertv reveal" style="--i:2" aria-labelledby="p-flickertv">
+          <div class="card-head">
+            <span class="card-index">03 / PWA</span>
+            <span class="verify-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              OFFLINE PWA &amp; BOUNDED CACHE
+            </span>
+          </div>
+
+          <div>
+            <h3 class="card-title" id="p-flickertv">FlickerTV</h3>
+            <p class="card-kicker">Resource-aware PWA for public-domain cinema</p>
+          </div>
+
+          <p class="card-summary">
+            A vertical swipe feed of public-domain films from the Internet Archive, shipped as a
+            statically exported Next.js PWA designed for constrained phones and networks.
+          </p>
+
+          <dl class="arch">
+            <div>
+              <dt>Bounded memory</dt>
+              <dd>A <code>VideoCacheManager</code> ties blob lifetime to the video element via <code>WeakMap</code>, revokes object URLs on consumption, and enforces a 512&nbsp;MB resident ceiling with LRU eviction.</dd>
+            </div>
+            <div>
+              <dt>Low bandwidth</dt>
+              <dd>On 2G/3G connections, Turbo Mode swaps autoplay video for static posters.</dd>
+            </div>
+          </dl>
+
+          <figure class="artifact">
+            <figcaption class="artifact-cap"><span>public/sw.js · cache tiers</span><span>SW</span></figcaption>
+            <ul class="artifact-body tiers">
+              <li><b>Shell</b><span>Cache-first app shell</span></li>
+              <li><b>Posters</b><span>Stale-while-revalidate · 200-entry LRU</span></li>
+              <li><b>Runtime</b><span>Network-first · 10 s timeout · 50-entry LRU</span></li>
+              <li><b>Video</b><span>Never cached by the SW — handed to the memory manager</span></li>
+            </ul>
+          </figure>
+
+          <div class="card-foot">
+            <ul class="stack" aria-label="Tech stack">
+              <li>Next.js</li><li>TypeScript</li><li>Service Workers</li><li>PWA Caching</li>
+            </ul>
+            <div class="card-actions">
+              <a href="https://github.com/Kaye-Arnold/FlickerTV" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="FlickerTV — GitHub source (opens in a new tab)">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+              </a>
+              <!-- TODO: add verified live URL -->
+              <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
+                 aria-label="FlickerTV — live demo not yet published">
+                Live Demo <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 04 · CAMPUSTRUST ─────────────────────────────────── -->
+        <article class="card card--campustrust reveal" style="--i:3" aria-labelledby="p-campustrust">
+          <div class="card-head">
+            <span class="card-index">04 / Mobile</span>
+            <span class="verify-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              SECURITY RULES &amp; DATA INTEGRITY
+            </span>
+          </div>
+
+          <div class="card-split">
+            <div class="card-col">
+              <div class="card-title-row">
+                <img class="card-icon" src="assets/images/campustrust.png" alt="" width="48" height="48" loading="lazy">
+                <div>
+                  <h3 class="card-title" id="p-campustrust">CampusTrust</h3>
+                  <p class="card-kicker">Trusted local service discovery for students</p>
+                </div>
+              </div>
+
+              <p class="card-summary">
+                A Flutter app that helps students find, verify and review local service providers —
+                with trust enforced server-side by Firestore security rules, not by client code.
+              </p>
+
+              <dl class="arch">
+                <div>
+                  <dt>Ownership</dt>
+                  <dd>A review can only be created by an authenticated user whose UID matches its <code>userId</code>; ratings are bounded to 1–5; reviews are immutable once submitted.</dd>
+                </div>
+                <div>
+                  <dt>Field-level writes</dt>
+                  <dd>Providers are public-read, but signed-in users may only touch <code>ratingAverage</code> and <code>ratingCount</code>; client create/delete is closed.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <figure class="artifact">
+              <figcaption class="artifact-cap"><span>firestore.rules · excerpt</span><span>RULES</span></figcaption>
+<pre class="code"><code><span class="c-k">match</span> /reviews/{reviewId} {
+  <span class="c-k">allow</span> create: <span class="c-k">if</span> request.auth != <span class="c-s">null</span>
+    &amp;&amp; request.resource.data.userId
+         == request.auth.uid
+    &amp;&amp; request.resource.data
+         .ratingValue &gt;= <span class="c-s">1</span>
+    &amp;&amp; request.resource.data
+         .ratingValue &lt;= <span class="c-s">5</span>;
+  <span class="c-k">allow</span> update, delete: <span class="c-k">if</span> <span class="c-s">false</span>;
+}</code></pre>
+            </figure>
+          </div>
+
+          <div class="card-foot">
+            <ul class="stack" aria-label="Tech stack">
+              <li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Firestore Security Rules</li>
+            </ul>
+            <div class="card-actions">
+              <a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="CampusTrust — GitHub source (opens in a new tab)">
+                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+              </a>
+              <!-- TODO: add verified live URL -->
+              <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
+                 aria-label="CampusTrust — live demo not yet published">
+                Live Demo <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -372,171 +487,171 @@ I specialize in turning ideas into functional, user-centered software — from c
     </div>
   </section>
 
-  <!-- ── SKILLS ─────────────────────────────────────────────────── -->
-  <section class="skills-bg section-pad" id="skills" aria-label="Skills and capabilities">
+  <!-- ── ENGINEERING PILLARS ────────────────────────────────────── -->
+  <section class="section pillars-section" id="pillars" aria-labelledby="pillars-title">
     <div class="container">
-      <div class="skills-grid">
 
-        <div>
-          <div style="margin-bottom:44px;">
-            <span class="ew ew-1">Capabilities</span>
-            <h2 class="h-xl">Precision<br>Engineering.</h2>
-          </div>
-          <div class="bars">
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span class="bar-label">Interactive UI Design</span>
-                <span class="bar-pct">95%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:95%;background:var(--bar-1);"></div>
-              </div>
-            </div>
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span class="bar-label">Frontend Architecture</span>
-                <span class="bar-pct">90%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:90%;background:var(--bar-2);"></div>
-              </div>
-            </div>
-            <div class="bar-group">
-              <div class="bar-label-row">
-                <span class="bar-label">Application Logic</span>
-                <span class="bar-pct">85%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:85%;background:var(--bar-3);"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <header class="section-head reveal">
+        <p class="mono-tag">02 — Engineering Pillars</p>
+        <h2 class="section-title" id="pillars-title">How the work gets built.</h2>
+        <p class="section-lede">
+          Four principles, each traceable to a shipped repository above — no self-rated percentages.
+        </p>
+      </header>
 
-        <div class="cap-grid">
-          <div style="display:flex;flex-direction:column;gap:14px;padding-top:32px;">
-            <div class="cap-card">
-              <span class="material-symbols-outlined cap-icon" aria-hidden="true">cloud</span>
-              <p class="cap-title">Cloud Fundamentals.</p>
-              <p class="cap-sub">AWS / Azure / Edge Ops</p>
-            </div>
-            <div class="cap-card">
-              <span class="material-symbols-outlined cap-icon" style="color:var(--accent-2);" aria-hidden="true">view_in_ar</span>
-              <p class="cap-title">WebGL / 3D</p>
-              <p class="cap-sub">Three.js / Shaders / GSAP</p>
-            </div>
+      <ol class="pillars" role="list">
+        <li class="pillar reveal" style="--i:0">
+          <div class="pillar-top">
+            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">database</span></span>
+            <span class="pillar-num" aria-hidden="true">P/01</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div class="cap-card">
-              <span class="material-symbols-outlined cap-icon" style="color:var(--accent-3);" aria-hidden="true">api</span>
-              <p class="cap-title">API Integration</p>
-              <p class="cap-sub">GraphQL / REST / gRPC</p>
-            </div>
-            <div class="cap-card">
-              <span class="material-symbols-outlined cap-icon" aria-hidden="true">bolt</span>
-              <p class="cap-title">Optimization</p>
-              <p class="cap-sub">Core Web Vitals / Performance</p>
-            </div>
-          </div>
-        </div>
+          <h3 class="pillar-title">Backend &amp; Data Flows</h3>
+          <p class="pillar-text">Schema design, relational modeling, state persistence, and deterministic API boundaries.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship schema · Cadence Room migrations</p>
+        </li>
 
-      </div>
+        <li class="pillar reveal" style="--i:1">
+          <div class="pillar-top">
+            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">shield_lock</span></span>
+            <span class="pillar-num" aria-hidden="true">P/02</span>
+          </div>
+          <h3 class="pillar-title">Security &amp; Authorization</h3>
+          <p class="pillar-text">Multi-role RBAC, PostgreSQL Row-Level Security (RLS), Firestore security rules, and zero-trust validation.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship RLS policies · CampusTrust Firestore rules</p>
+        </li>
+
+        <li class="pillar reveal" style="--i:2">
+          <div class="pillar-top">
+            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">speed</span></span>
+            <span class="pillar-num" aria-hidden="true">P/03</span>
+          </div>
+          <h3 class="pillar-title">Performance &amp; Caching</h3>
+          <p class="pillar-text">Service-worker caching, bounded local storage, low-RAM/low-bandwidth optimization, and payload discipline.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>FlickerTV service worker · VideoCacheManager</p>
+        </li>
+
+        <li class="pillar reveal" style="--i:3">
+          <div class="pillar-top">
+            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></span>
+            <span class="pillar-num" aria-hidden="true">P/04</span>
+          </div>
+          <h3 class="pillar-title">Testing &amp; Verification</h3>
+          <p class="pillar-text">Behavioral testing, edge-case validation, measurable performance profiling, and accurate technical documentation.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Cadence state-machine &amp; migration tests · device-validation protocol</p>
+        </li>
+      </ol>
+
     </div>
   </section>
 
   <!-- ── CONTACT ────────────────────────────────────────────────── -->
-  <section class="section-pad" id="contact" aria-label="Contact form"
-           style="position:relative;overflow:hidden;">
-    <div class="dot-texture" aria-hidden="true"></div>
-    <div class="container" style="position:relative;z-index:1;">
-      <div class="form-wrap">
-        <div style="text-align:center;margin-bottom:56px;">
-          <span class="ew ew-1" style="text-align:center;display:block;">Connectivity</span>
-          <h2 class="h-lg" style="margin-bottom:12px;">Start a Dialogue.</h2>
-          <p style="font-size:0.9375rem;color:var(--tx-muted);">
-            Available for collaborations starting Q3 2026.
-          </p>
-        </div>
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
 
-        <div class="form-panel" id="contact-panel">
-          <!-- FormSubmit: native POST works without JS; js/contact.js upgrades it to an
-               in-page AJAX submission (https://formsubmit.co/ajax/…) with inline feedback. -->
-          <form id="contact-form" class="contact-form"
-                method="POST" action="https://formsubmit.co/contact.ArnoldDev@proton.me"
-                aria-label="Contact form">
+      <div class="contact-intro reveal">
+        <p class="mono-tag">03 — Contact</p>
+        <h2 class="section-title" id="contact-title">Let's talk systems.</h2>
 
-            <!-- FormSubmit configuration — keep at the top of the form -->
-            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_subject" value="New message from kayearnold-portfolio">
-            <input type="hidden" name="_template" value="table">
+        <p class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>Open to Backend, Full-Stack &amp; Systems Engineering roles and technical collaborations.</span>
+        </p>
 
-            <div class="form-2col">
-              <div class="form-field">
-                <label class="form-label" for="f-name">Name</label>
-                <input class="form-input" id="f-name" name="name" type="text"
-                       placeholder="Your Name" autocomplete="name"
-                       required minlength="2" maxlength="80"
-                       aria-describedby="f-name-error">
-                <p class="form-error" id="f-name-error" aria-live="polite"></p>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="f-email">Email</label>
-                <input class="form-input" id="f-email" name="email" type="email"
-                       placeholder="Email Address" autocomplete="email" inputmode="email"
-                       required maxlength="120"
-                       aria-describedby="f-email-error">
-                <p class="form-error" id="f-email-error" aria-live="polite"></p>
-              </div>
+        <ul class="direct-list" aria-label="Direct contact">
+          <li>
+            <a href="mailto:contact.ArnoldDev@proton.me" class="direct-link">
+              <span class="dl-label">Email</span>
+              <span class="dl-value">contact.ArnoldDev@proton.me</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Kaye-Arnold/" class="direct-link" target="_blank" rel="noopener noreferrer">
+              <span class="dl-label">GitHub</span>
+              <span class="dl-value">github.com/Kaye-Arnold</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="direct-link" target="_blank" rel="noopener noreferrer">
+              <span class="dl-label">LinkedIn</span>
+              <span class="dl-value">in/SoftDev-Kaye</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-panel reveal" id="contact-panel" style="--i:1">
+        <p class="form-panel-title">Send a message</p>
+
+        <!-- FormSubmit: native POST works without JS; js/contact.js upgrades it to an
+             in-page AJAX submission (https://formsubmit.co/ajax/…) with inline feedback. -->
+        <form id="contact-form" class="contact-form"
+              method="POST" action="https://formsubmit.co/contact.ArnoldDev@proton.me"
+              aria-label="Contact form">
+
+          <!-- FormSubmit configuration — keep at the top of the form -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_subject" value="New message from kayearnold-portfolio">
+          <input type="hidden" name="_template" value="table">
+
+          <div class="form-2col">
+            <div class="form-field">
+              <label class="form-label" for="f-name">Name</label>
+              <input class="form-input" id="f-name" name="name" type="text"
+                     placeholder="Your name" autocomplete="name"
+                     required minlength="2" maxlength="80"
+                     aria-describedby="f-name-error">
+              <p class="form-error" id="f-name-error" aria-live="polite"></p>
             </div>
             <div class="form-field">
-              <label class="form-label" for="f-msg">Message</label>
-              <textarea class="form-input form-ta" id="f-msg" name="message" rows="4"
-                        placeholder="Briefly describe your project…"
-                        required minlength="10" maxlength="3000"
-                        aria-describedby="f-msg-error"></textarea>
-              <p class="form-error" id="f-msg-error" aria-live="polite"></p>
+              <label class="form-label" for="f-email">Email</label>
+              <input class="form-input" id="f-email" name="email" type="email"
+                     placeholder="you@company.com" autocomplete="email" inputmode="email"
+                     required maxlength="120"
+                     aria-describedby="f-email-error">
+              <p class="form-error" id="f-email-error" aria-live="polite"></p>
             </div>
-
-            <!-- Global status banner (network / server errors) -->
-            <div class="form-status" id="contact-status" role="alert" aria-live="assertive"></div>
-
-            <div class="form-footer">
-              <div class="form-socials">
-                <a href="mailto:contact.ArnoldDev@proton.me" class="social-btn" aria-label="Email Kaye at contact.ArnoldDev@proton.me">
-                  <span class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
-                </a>
-                <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="social-btn" aria-label="Kaye Arnold on LinkedIn" target="_blank" rel="noopener noreferrer">
-                  <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                </a>
-                <a href="https://www.x.com/SoftDev_Kaye" class="social-btn" aria-label="Kaye Arnold on X" target="_blank" rel="noopener noreferrer">
-                  <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/thee_softdev_kaye" class="social-btn" aria-label="Kaye Arnold on Instagram" target="_blank" rel="noopener noreferrer">
-                  <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
-                </a>
-              </div>
-              <button type="submit" class="btn-primary form-submit" id="contact-submit">
-                <span class="form-spinner" aria-hidden="true"></span>
-                <span class="form-submit-label">Send Message</span>
-              </button>
-            </div>
-          </form>
-
-          <!-- Success state — revealed by js/contact.js after a confirmed submission -->
-          <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1" hidden>
-            <div class="form-success-icon" aria-hidden="true">
-              <span class="material-symbols-outlined">mark_email_read</span>
-            </div>
-            <h3 class="form-success-title">Thank you, your message has been sent successfully!</h3>
-            <p class="form-success-text">
-              Your message is on its way to Kaye. Need to add something? Send another message
-              or email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> directly.
-            </p>
-            <button type="button" class="btn-ghost" id="contact-reset">Send another message</button>
           </div>
+          <div class="form-field">
+            <label class="form-label" for="f-msg">Message</label>
+            <textarea class="form-input form-ta" id="f-msg" name="message" rows="5"
+                      placeholder="The role, the system, or the problem you're working on…"
+                      required minlength="10" maxlength="3000"
+                      aria-describedby="f-msg-error"></textarea>
+            <p class="form-error" id="f-msg-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Global status banner (network / server errors) -->
+          <div class="form-status" id="contact-status" role="alert" aria-live="assertive"></div>
+
+          <div class="form-footer">
+            <p class="form-note">Delivered to contact.ArnoldDev@proton.me.</p>
+            <button type="submit" class="btn btn-filled form-submit" id="contact-submit">
+              <span class="form-spinner" aria-hidden="true"></span>
+              <span class="form-submit-label">Send Message</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Success state — revealed by js/contact.js after a confirmed submission -->
+        <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1" hidden>
+          <div class="form-success-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">mark_email_read</span>
+          </div>
+          <h3 class="form-success-title">Thank you, your message has been sent successfully!</h3>
+          <p class="form-success-text">
+            Your message is on its way to Kaye. Need to add something? Send another message
+            or email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> directly.
+          </p>
+          <button type="button" class="btn btn-outlined" id="contact-reset">Send another message</button>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -546,30 +661,30 @@ I specialize in turning ideas into functional, user-centered software — from c
      FOOTER
 ================================================================== -->
 <footer class="site-footer" aria-label="Site footer">
-  <div class="footer-inner">
+  <div class="container">
     <div class="footer-top">
       <div>
         <p class="footer-brand">KayeArnold</p>
         <p class="footer-desc">
-          I’m currently open to opportunities where I can contribute to building secure, scalable, and user-centered applications.
-
-Whether it’s collaboration, freelance work, or a full-time role, I’m always ready to build impactful solutions.
+          Backend &amp; full-stack systems engineering — authenticated, database-secured applications
+          and resource-aware systems. Open to Backend, Full-Stack &amp; Systems Engineering roles and
+          technical collaborations.
         </p>
       </div>
       <div class="footer-cols">
         <div>
           <span class="footer-col-title">Navigation</span>
-          <ul class="footer-nav">
+          <ul class="footer-nav" role="list">
             <li><a href="#projects" class="f-link">Projects</a></li>
-            <li><a href="#skills"   class="f-link">Skills</a></li>
+            <li><a href="#pillars"  class="f-link">Engineering Pillars</a></li>
             <li><a href="#contact"  class="f-link">Contact</a></li>
           </ul>
         </div>
         <div>
-          <span class="footer-col-title">Socials</span>
-          <ul class="footer-nav">
+          <span class="footer-col-title">Elsewhere</span>
+          <ul class="footer-nav" role="list">
+            <li><a href="https://github.com/Kaye-Arnold/" class="f-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/SoftDev-Kaye" class="f-link" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://github.com/Kaye-Arnold" class="f-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href="https://www.x.com/SoftDev_Kaye" class="f-link" target="_blank" rel="noopener noreferrer">X</a></li>
             <li><a href="https://www.instagram.com/thee_softdev_kaye" class="f-link" target="_blank" rel="noopener noreferrer">Instagram</a></li>
             <li><a href="mailto:contact.ArnoldDev@proton.me" class="f-link">Email</a></li>
@@ -577,12 +692,11 @@ Whether it’s collaboration, freelance work, or a full-time role, I’m always 
         </div>
       </div>
     </div>
-    <div class="footer-rule" aria-hidden="true"></div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 KayeArnold. Built with intentional asymmetry.</p>
+      <p class="footer-copy">© 2026 KayeArnold · Static HTML, CSS &amp; vanilla JS on Netlify</p>
       <a href="#top" class="back-top">
-        Back to Top
-        <span class="material-symbols-outlined" style="font-size:1rem;" aria-hidden="true">north</span>
+        Back to top
+        <span class="material-symbols-outlined" aria-hidden="true">north</span>
       </a>
     </div>
   </div>
@@ -597,7 +711,7 @@ Whether it’s collaboration, freelance work, or a full-time role, I’m always 
         aria-label="Open portfolio assistant"
         aria-haspopup="dialog" aria-expanded="false" aria-controls="chat-panel"
         onclick="if(!window.KA_CHAT){document.getElementById('contact').scrollIntoView({behavior:'smooth'})}">
-  <span class="material-symbols-outlined fab-icon fab-icon-open" aria-hidden="true">chat_bubble</span>
+  <span class="material-symbols-outlined fab-icon fab-icon-open" aria-hidden="true">forum</span>
   <span class="material-symbols-outlined fab-icon fab-icon-close" aria-hidden="true">close</span>
 </button>
 
@@ -608,7 +722,7 @@ Whether it’s collaboration, freelance work, or a full-time role, I’m always 
       <span class="chat-status-dot" aria-hidden="true"></span>
       <div>
         <h2 class="chat-title" id="chat-title">Portfolio Assistant</h2>
-        <p class="chat-subtitle" id="chat-subtitle">AI · answers from Kaye’s portfolio</p>
+        <p class="chat-subtitle" id="chat-subtitle">AI · grounded in Kaye’s portfolio</p>
       </div>
     </div>
     <button type="button" class="chat-close" id="chat-close" aria-label="Close assistant">
@@ -619,16 +733,16 @@ Whether it’s collaboration, freelance work, or a full-time role, I’m always 
   <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
 
   <div class="chat-chips" id="chat-chips" aria-label="Suggested questions">
-    <button type="button" class="chat-chip" data-chat-prompt="View projects">View projects</button>
-    <button type="button" class="chat-chip" data-chat-prompt="What are Kaye's skills?">What are Kaye's skills?</button>
-    <button type="button" class="chat-chip" data-chat-prompt="Tell me about CampusTrust">Tell me about CampusTrust</button>
+    <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye's four flagship projects">Flagship projects</button>
+    <button type="button" class="chat-chip" data-chat-prompt="How does Manifest Fellowship use Row-Level Security?">How is RLS used?</button>
+    <button type="button" class="chat-chip" data-chat-prompt="How does Cadence keep task state consistent?">Cadence state integrity</button>
     <button type="button" class="chat-chip" data-chat-prompt="How can I contact Kaye?">How can I contact Kaye?</button>
   </div>
 
   <form class="chat-form" id="chat-form" autocomplete="off">
     <label class="sr-only" for="chat-input">Your question</label>
     <textarea class="chat-input" id="chat-input" rows="1" maxlength="1000"
-              placeholder="Ask about projects, skills…" enterkeyhint="send"></textarea>
+              placeholder="Ask about projects, security, caching…" enterkeyhint="send"></textarea>
     <button type="submit" class="chat-send" id="chat-send" aria-label="Send message" disabled>
       <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
     </button>

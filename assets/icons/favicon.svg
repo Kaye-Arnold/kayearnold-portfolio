@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#131318"/>
+  <rect width="32" height="32" rx="8" fill="#090D16"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#222B3C"/>
   <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="sans-serif" font-weight="800" font-size="14"
-        fill="url(#g)">KA</text>
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#adc6ff"/>
-      <stop offset="100%" stop-color="#ffafd2"/>
-    </linearGradient>
-  </defs>
+        font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700" font-size="13"
+        fill="#F2B04A">KA</text>
 </svg>

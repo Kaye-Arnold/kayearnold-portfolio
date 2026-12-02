@@ -1,15 +1,17 @@
-# Kaye Arnold | Creative Developer Portfolio
+# Kaye Arnold | Backend & Full-Stack Systems Engineer
 
-> A modern, performance-focused portfolio built to showcase creative web applications, mobile engineering, and tactile digital experiences.
+> Portfolio for backend & full-stack systems engineering, security/authorization, and resource-aware performance — featuring Manifest Fellowship, Cadence, FlickerTV and CampusTrust.
 
 [![Live Demo](https://img.shields.io/badge/demo-online-green.svg)](https://kayearnold-portfolio.netlify.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ## Overview
-This is the source code for my personal portfolio. It is designed from the ground up without heavy frameworks to ensure maximum performance, accessibility, and a perfect Core Web Vitals score. It features a custom design system, dark/light mode persistence, and tactile UI elements.
+This is the source code for my personal portfolio. It is built without frameworks — static HTML, CSS and vanilla JS — to keep the payload small and the build trivial. It features a semantic design-token system, dark/light mode persistence, and an AI portfolio assistant.
 
 ## Features
-* **Custom Design System:** Built using CSS variables for a seamless, scalable UI.
+* **Semantic Design Tokens:** `css/style.css` starts with a centralized token layer — Material Design 3 roles (`--surface`, `--surface-container-*`, `--on-surface`, `--primary`, `--outline-variant`, …) for an obsidian dark theme (`#090D16`) and a light theme, plus type (Space Grotesk / Plus Jakarta Sans / JetBrains Mono), shape and motion tokens. Contrast is WCAG AA in both themes.
+* **Adaptive Bento Grid:** Asymmetric 12-column case-study grid on expanded windows, two columns on medium, one column on compact (360px+).
+* **Motion with restraint:** Staggered reveals on `cubic-bezier(0.16, 1, 0.3, 1)`, fully disabled under `prefers-reduced-motion`; content stays visible without JavaScript.
 * **Theme Persistence:** Vanilla JS and `localStorage` to remember user Dark/Light mode preferences.
 * **Performance First:** Zero framework bloat. 100% semantic HTML5, modern CSS3, and Vanilla JS.
 * **Scroll-Spy Navigation:** Built using the native `IntersectionObserver` API for smooth, accurate active-state tracking.
@@ -17,16 +19,20 @@ This is the source code for my personal portfolio. It is designed from the groun
 
 ## Tech Stack
 * **Markup:** Semantic HTML5
-* **Styling:** Vanilla CSS3 (Custom Properties, Flexbox, Grid, Glassmorphism)
+* **Styling:** Vanilla CSS3 (Custom Properties, Grid, `color-mix`)
 * **Logic:** Vanilla JavaScript (ES6+)
 * **Deployment:** Netlify (static site + one serverless function for the portfolio assistant)
+
+## Design references
+* Visual identity, typography & motion: [edkaydev/claude-frontend-skills](https://github.com/edkaydev/claude-frontend-skills)
+* M3 tokens, adaptive layout & accessibility: [edkaydev/material-design-3-ui-skill](https://github.com/edkaydev/material-design-3-ui-skill)
 
 ## 🚀 Running Locally
 Because this project is built with Vanilla web technologies, no complex build steps are required.
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/Kaye-Arnold/kayearnold-portfolio](https://github.com/Kaye-Arnold/kayearnold-portfolio)
+   git clone https://github.com/Kaye-Arnold/kayearnold-portfolio
    ```
 2. Open `index.html` in a browser (or serve the folder with any static server).
    The contact form and the AI assistant need to be served over HTTP(S) — they will not work from `file://`.

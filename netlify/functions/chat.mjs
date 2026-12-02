@@ -72,16 +72,17 @@ const BUSY_REPLY =
 const PORTFOLIO_FACTS = `
 IDENTITY & POSITIONING
 - Name: Kaye Arnold (site brand "KayeArnold"). Role on the site: Backend & Full-Stack Systems Engineer.
-- Headline: "I engineer authenticated, database-secured applications and resource-aware systems—built to be tested, measured, and verified."
-- Engineering ethos: "Build deliberately. Test meaningful behavior. Measure what matters. Document what is true."
+- Headline: "Authenticated, database-secured applications and resource-aware systems—built to be tested, measured, and verified."
+- Education: BSc Computer Science.
+- Focus (site copy): "Focused on trust boundaries, deterministic state, and constrained-environment performance."
 - Core positioning: backend & full-stack systems engineering, security/authorization, and resource-aware performance.
 - Availability (exact site copy): "Open to Backend, Full-Stack & Systems Engineering roles and technical collaborations."
 
 ENGINEERING PILLARS (as listed on the site — there are no self-rated skill percentages)
-1. Backend & Data Flows — schema design, relational modeling, state persistence, deterministic API boundaries. Evidence: Manifest Fellowship schema; Cadence Room migrations.
-2. Security & Authorization — multi-role RBAC, PostgreSQL Row-Level Security (RLS), Firestore security rules, zero-trust validation. Evidence: Manifest Fellowship RLS policies; CampusTrust Firestore rules.
-3. Performance & Caching — service-worker caching, bounded local storage, low-RAM/low-bandwidth optimization, payload discipline. Evidence: FlickerTV service worker and VideoCacheManager.
-4. Testing & Verification — behavioral testing, edge-case validation, measurable performance profiling, accurate technical documentation. Evidence: Cadence state-machine and migration tests, device-validation protocol.
+- P/01 Backend & Data — relational schema design, migrations, and deterministic API boundaries. Evidence: Manifest Fellowship, Cadence.
+- P/02 Security & Auth — zero-trust validation, PostgreSQL RLS, and Firestore security rules. Evidence: Manifest Fellowship, CampusTrust.
+- P/03 Resource Performance — bounded LRU caching, service workers, and low-bandwidth resilience. Evidence: FlickerTV.
+- P/04 Verification — state-machine tests, migration checks, and reproducible validation protocols. Evidence: Cadence.
 
 FLAGSHIP PROJECTS (the only four featured on the site, in this order)
 1. Manifest Fellowship — campus ministry operations & reporting platform (web). Badge: "RBAC & RLS VERIFIED". Stack: Next.js, TypeScript, Supabase, PostgreSQL RLS.
@@ -92,10 +93,12 @@ FLAGSHIP PROJECTS (the only four featured on the site, in this order)
 2. Cadence: Voice-First Daily Accountability — offline-first Android app plus a Next.js release site. Badge: "VOICE PIPELINE & STATE INTEGRITY". Stack: Kotlin, Jetpack Compose, Room, AlarmManager, Next.js.
    - Daily loop: plan, prompt, act, report (voice or text), reflect. The Android core runs on-device: Room/SQLite storage, local alarms, optional on-device speech. No account, no hosted database, and the Android app does not request internet access.
    - Voice: uses on-device speech recognition and text-to-speech only when the device provides them; typing is always available. TTS initialization is time-boxed and is not the delivery mechanism — the notification is.
-   - State integrity: SQLite triggers enforce allowed task-status transitions; a compare-and-set DAO rejects stale UI writes; Room migrations preserve existing data and are covered by migration tests; there are unit tests for the task state machine and reminder dispatcher.
+   - Task state machine (TaskStateMachine.kt, single source of truth): PENDING → IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS → COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED → PENDING (reopen); SNOOZED and RESCHEDULED → IN_PROGRESS or SKIPPED (explicit recovery edges).
+   - Database guards (AppDatabase.kt): Room schema version 4 with migrations 1→2, 2→3 and 3→4. Three SQLite triggers — tasks_initial_status (new tasks must start PENDING), tasks_complete_report (completion is rejected unless a report is attached) and tasks_valid_transition (mirrors the state machine) — RAISE(ABORT) on violations and are reinstalled every time the database opens. A compare-and-set DAO rejects stale UI writes.
+   - Tests: TaskStateMachineTest covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped tasks, and the recovery edges; there are also on-device migration and reliability tests and a reminder dispatcher unit test.
    - Scheduling: AlarmManager exact alarms with an inexact fallback; the alarm receiver atomically claims each scheduled instant so duplicate or stale alarms cannot double-fire; alarms are reconciled on boot, time/timezone change and package update. Reminder outcome states: PENDING → CLAIMED → SUBMITTED or UNAVAILABLE, with RECOVERY for interrupted claims and MISSED outside the grace window.
    - Honesty note from the repo: delivery is not guaranteed under aggressive OEM battery management, and performance targets are explicitly marked as not yet proven; the repo includes a device-validation protocol.
-   - Live site: https://cadence-ruby-three.vercel.app — Source: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability
+   - Live site: https://cadence-ruby-three.vercel.app — Source: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability — Device validation protocol: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md
 3. FlickerTV — resource-aware Progressive Web App for public-domain cinema. Badge: "OFFLINE PWA & BOUNDED CACHE". Stack: Next.js, TypeScript, Service Workers, PWA caching.
    - Vertical swipe feed of public-domain films from the Internet Archive; statically exported Next.js PWA designed for constrained phones and networks.
    - Custom service worker with three cache tiers: cache-first app shell; stale-while-revalidate posters (200-entry LRU); network-first API responses (10-second timeout, 50-entry LRU). Video streams are intentionally not cached by the service worker.
@@ -106,6 +109,7 @@ FLAGSHIP PROJECTS (the only four featured on the site, in this order)
    - Helps students find, verify and review local service providers around campus; trust is enforced server-side by Firestore security rules.
    - Reviews: only an authenticated user whose UID matches the review's userId can create one; rating values must be 1–5; reviews cannot be updated or deleted after submission.
    - Providers: public read; signed-in users may update only ratingAverage and ratingCount; client create/delete is denied. User profiles: owner-write, authenticated-read, never deletable from the client.
+   - Known limit: the rules restrict which provider fields can change (ratingAverage, ratingCount), not the values written, so aggregate integrity relies on the client.
    - Source: https://github.com/Kaye-Arnold/campus-trust-umu (no public live demo or app-store listing yet).
 
 CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
@@ -114,9 +118,9 @@ CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
 - LinkedIn: https://www.linkedin.com/in/SoftDev-Kaye
 - X (formerly Twitter): https://www.x.com/SoftDev_Kaye
 - Instagram: https://www.instagram.com/thee_softdev_kaye
-- Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact)
+- Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact). Each project card links to its evidence files: Manifest https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql ; Cadence TaskStateMachineTest.kt and AppDatabase.kt in the Cadence repo ; FlickerTV https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js ; CampusTrust https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules
 
-NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, education, certifications, years of experience, location, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
+NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, institution names or graduation dates, certifications, years of experience, location, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
 `.trim();
 
 const SYSTEM_PROMPT = `

@@ -11,10 +11,9 @@
 ================================================================ */
 const HTML      = document.documentElement;
 const toggleBtn = document.getElementById('theme-toggle');
-const themeIcon = document.getElementById('theme-icon');
 
 /**
- * Apply a theme class to <html> and update the toggle icon + aria-label.
+ * Apply a theme class to <html> and update the toggle's aria-label.
  * @param {'dark'|'light'} t
  */
 function applyTheme(t) {
@@ -22,7 +21,7 @@ function applyTheme(t) {
   HTML.classList.add(t);
 
   const isDark = t === 'dark';
-  themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+  // Icon swap is pure CSS (.theme-icon-sun / .theme-icon-moon keyed on html.light).
   toggleBtn.setAttribute(
     'aria-label',
     isDark ? 'Switch to light theme' : 'Switch to dark theme'

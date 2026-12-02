@@ -8,7 +8,7 @@
 
 <meta
   name="description"
-  content="Kaye Arnold — Backend &amp; Full-Stack Systems Engineer building authenticated, database-secured applications and resource-aware systems: PostgreSQL Row-Level Security, Firestore security rules, offline-first state integrity and bounded caching."
+  content="Kaye Arnold — Backend &amp; Full-Stack Systems Engineer (BSc Computer Science). Authenticated, database-secured applications and resource-aware systems: PostgreSQL Row-Level Security, Firestore security rules, deterministic state machines and bounded caching."
 >
 
 <link rel="canonical" href="https://kayearnold-portfolio.netlify.app/">
@@ -35,11 +35,11 @@
 <!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-<!-- Fonts: Space Grotesk (display) · Plus Jakarta Sans (body) · JetBrains Mono (tags) -->
+<!-- Fonts: Space Grotesk (display) · Plus Jakarta Sans (body) · JetBrains Mono (tags).
+     Icons are inline SVG (sprite below) — no icon font, no missing-glyph boxes. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..500,0..1,0&display=swap" rel="stylesheet">
 
 <!-- Stylesheet (design tokens + components) -->
 <link rel="stylesheet" href="css/style.css">
@@ -54,14 +54,20 @@
   "alternateName": "KayeArnold",
   "jobTitle": "Backend & Full-Stack Systems Engineer",
   "url": "https://kayearnold-portfolio.netlify.app/",
+  "image": "https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg",
   "email": "mailto:contact.ArnoldDev@proton.me",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "degree",
+    "name": "BSc Computer Science"
+  },
   "knowsAbout": [
     "Backend engineering",
     "PostgreSQL Row-Level Security",
     "Role-based access control",
     "Firestore security rules",
-    "Service-worker caching",
-    "Offline-first Android"
+    "Finite-state machines",
+    "Service-worker caching"
   ],
   "sameAs": [
     "https://github.com/Kaye-Arnold",
@@ -73,6 +79,31 @@
 </script>
 </head>
 <body>
+
+<!-- =================================================================
+     ICON SPRITE — 24×24, stroke-based, inherits currentColor
+================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-mail-check" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="m3 7 9 6 9-6"/><path d="m15 18 2 2 4-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10.5 12.5 9 14l1.5 1.5M13.5 12.5 15 14l-1.5 1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7-3.5 7-9V5.5L12 3 5 5.5V12c0 5.5 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 14 4-4"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.3"/></symbol>
+</svg>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -94,7 +125,8 @@
 
     <div class="nav-actions">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
-        <span class="material-symbols-outlined" id="theme-icon" aria-hidden="true">light_mode</span>
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
       <button class="hamburger" id="hamburger" type="button"
               aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -121,163 +153,150 @@
 
   <!-- ── HERO ─────────────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero-inner">
-
+    <div class="container">
       <div class="hero-copy">
         <p class="mono-tag rise" style="--i:0">BACKEND &amp; FULL-STACK SYSTEMS ENGINEER</p>
 
         <h1 class="hero-headline rise" id="hero-title" style="--i:1">
-          I engineer authenticated, database-secured applications and resource-aware systems—built to be <em>tested, measured, and verified.</em>
+          Authenticated, database-secured applications and resource-aware systems—built to be <em>tested, measured, and verified.</em>
         </h1>
 
-        <ul class="ethos rise" style="--i:2" aria-label="Engineering ethos">
-          <li data-step="01"><span><strong>Build</strong> deliberately.</span></li>
-          <li data-step="02"><span><strong>Test</strong> meaningful behavior.</span></li>
-          <li data-step="03"><span><strong>Measure</strong> what matters.</span></li>
-          <li data-step="04"><span><strong>Document</strong> what is true.</span></li>
-        </ul>
+        <p class="hero-sub rise" style="--i:2">
+          <span class="hero-cred">BSc Computer Science</span><span class="hero-sep" aria-hidden="true"> · </span>Focused on trust boundaries, deterministic state, and constrained-environment performance.
+        </p>
 
         <div class="hero-btns rise" style="--i:3">
           <a href="#projects" class="btn btn-filled">
-            Inspect Case Studies
-            <span class="material-symbols-outlined" aria-hidden="true">south</span>
+            Inspect Systems
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
           </a>
           <a href="https://github.com/Kaye-Arnold/" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
-             aria-label="GitHub (Kaye-Arnold) — opens in a new tab">
-            <span class="material-symbols-outlined" aria-hidden="true">code</span>
-            GitHub (Kaye-Arnold)
+             aria-label="GitHub profile (opens in a new tab)">
+            GitHub
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
-          <a href="mailto:contact.ArnoldDev@proton.me" class="btn btn-text" aria-label="Email Kaye at contact.ArnoldDev@proton.me">
-            <span class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
-            Email Kaye
+          <a href="mailto:contact.ArnoldDev@proton.me" class="btn btn-outlined"
+             aria-label="Email Kaye at contact.ArnoldDev@proton.me">
+            Email
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </div>
       </div>
-
-      <figure class="portrait-panel settle">
-        <div class="portrait-frame">
-          <img class="portrait-img"
-               src="assets/images/newportfolio.jpg"
-               alt="Portrait of Kaye Arnold"
-               loading="eager"
-               width="290" height="363">
-        </div>
-        <figcaption>
-          <dl class="portrait-meta">
-            <div><dt>Name</dt><dd>Kaye Arnold</dd></div>
-            <div><dt>Focus</dt><dd>Backend · Security · Performance</dd></div>
-            <div><dt>Source</dt><dd><a href="https://github.com/Kaye-Arnold/" target="_blank" rel="noopener noreferrer">github.com/Kaye-Arnold</a></dd></div>
-          </dl>
-        </figcaption>
-      </figure>
-
     </div>
   </section>
 
-  <!-- ── FLAGSHIP CASE STUDIES (Bento) ──────────────────────────── -->
+  <!-- ── FLAGSHIP CASE STUDIES ──────────────────────────────────── -->
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="container">
 
       <header class="section-head reveal">
-        <p class="mono-tag">01 — Case Studies</p>
-        <h2 class="section-title" id="projects-title">Four flagship systems.<br>Inspect the source.</h2>
+        <p class="mono-tag">01 — Systems</p>
+        <h2 class="section-title" id="projects-title">Four flagship systems.<br>Inspect the evidence.</h2>
         <p class="section-lede">
-          Each card summarizes trust boundaries, state integrity and performance decisions taken
-          directly from the project's own repository — follow the source link to verify them.
+          Every claim links to the source file that proves it. Deeper notes and known limits sit
+          behind each validation drawer.
         </p>
       </header>
 
       <div class="bento">
 
-        <!-- ── 01 · MANIFEST FELLOWSHIP (featured · wide) ───────── -->
-        <article class="card card--featured card--manifest reveal" aria-labelledby="p-manifest">
+        <!-- ── 01 · MANIFEST FELLOWSHIP ─────────────────────────── -->
+        <article class="card card--wide reveal" aria-labelledby="p-manifest">
           <div class="card-head">
-            <span class="card-index">01 / Featured · Web platform</span>
+            <span class="card-index">01 · Web platform</span>
             <span class="verify-badge">
-              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
               RBAC &amp; RLS VERIFIED
             </span>
           </div>
 
+          <div>
+            <h3 class="card-title" id="p-manifest">Manifest Fellowship</h3>
+            <p class="card-kicker">Campus ministry operations &amp; reporting platform</p>
+          </div>
+
           <div class="card-split">
-            <div class="card-col">
-              <div>
-                <h3 class="card-title" id="p-manifest">Manifest Fellowship</h3>
-                <p class="card-kicker">Campus ministry operations &amp; reporting platform</p>
-              </div>
-
-              <p class="card-summary">
-                A full-stack platform that runs a campus ministry's operations — events, announcements,
-                attendance and outreach reporting, testimonies, finance, transport and media — with a
-                public site in front and role-gated workspaces behind it.
-              </p>
-
-              <dl class="arch">
-                <div>
-                  <dt>Trust boundary</dt>
-                  <dd>Authorization lives in PostgreSQL, not only the UI: Row-Level Security is enabled on all 15 tables, and policies resolve the caller's role through a <code>get_my_role()</code> helper keyed on <code>auth.uid()</code>.</dd>
-                </div>
-                <div>
-                  <dt>Role integrity</dt>
-                  <dd>Three roles — member, minister, admin — constrained by a <code>CHECK</code>. Users cannot escalate their own role; only admins can change it.</dd>
-                </div>
-                <div>
-                  <dt>Operational workflows</dt>
-                  <dd>Ministers file attendance reports, admins own events and schedules, and audience-scoped content is filtered row by row.</dd>
-                </div>
-              </dl>
-            </div>
+            <ul class="points" role="list">
+              <li>Authorization enforced inside PostgreSQL, not only in the UI.</li>
+              <li>Row-Level Security enabled on all 15 schema tables.</li>
+              <li>Policies resolve roles via <code>get_my_role()</code> keyed on <code>auth.uid()</code>.</li>
+              <li>Three <code>CHECK</code>-constrained roles; only admins can change roles.</li>
+            </ul>
 
             <figure class="artifact">
-              <img class="artifact-logo"
-                   src="assets/images/manifest-fellowship.jpg"
-                   alt="Manifest Fellowship wordmark in amber and white on a black background"
-                   loading="lazy" width="1200" height="675">
-              <figcaption class="artifact-cap"><span>supabase/schema.sql · policy excerpt</span><span>RLS</span></figcaption>
+              <figcaption class="artifact-cap"><span>supabase/schema.sql</span><span>RLS</span></figcaption>
               <div class="artifact-body">
                 <table class="matrix">
                   <caption class="sr-only">Role permissions enforced by Row-Level Security policies</caption>
                   <thead>
-                    <tr><th scope="col">Capability</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr>
+                    <tr><th scope="col">Capability</th><th scope="col">Mbr</th><th scope="col">Min</th><th scope="col">Adm</th></tr>
                   </thead>
                   <tbody>
                     <tr><th scope="row">Read published public events</th>
-                      <td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                      <td><svg class="icon m-yes" role="img" aria-label="Member: allowed"><use href="#i-check"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Minister: allowed"><use href="#i-check"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
                     <tr><th scope="row">File attendance reports</th>
-                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Minister: allowed"><use href="#i-check"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
                     <tr><th scope="row">Manage events</th>
-                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
+                      <td><svg class="icon m-no" role="img" aria-label="Minister: denied"><use href="#i-minus"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
                     <tr><th scope="row">Change a user's role</th>
-                      <td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-no" role="img" aria-label="Denied"><span class="material-symbols-outlined" aria-hidden="true">remove</span></span></td><td><span class="m-yes" role="img" aria-label="Allowed"><span class="material-symbols-outlined" aria-hidden="true">check</span></span></td></tr>
+                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
+                      <td><svg class="icon m-no" role="img" aria-label="Minister: denied"><use href="#i-minus"/></svg></td>
+                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
                   </tbody>
                 </table>
+                <p class="artifact-legend" aria-hidden="true">Mbr member · Min minister · Adm admin</p>
               </div>
             </figure>
           </div>
 
+          <details class="drawer">
+            <summary>
+              <span>Inspect Architecture &amp; Validation Protocol</span>
+              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <dl class="notes">
+                <div><dt>Scope</dt><dd>Events, announcements, attendance and outreach reporting, testimonies, finance, transport and media — a public site in front, role-gated workspaces behind it.</dd></div>
+                <div><dt>Row filtering</dt><dd>Public events are readable only when <code>visibility = 'public'</code> and <code>status = 'published'</code>; schedule items are filtered by audience (public / members / ministers).</dd></div>
+                <div><dt>Escalation guard</dt><dd>The <code>profiles</code> update policy keeps <code>role</code> unchanged unless the caller is an admin.</dd></div>
+                <div><dt>Validation</dt><dd>Verified by inspecting the schema: each of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. The repository does not yet include automated policy tests.</dd></div>
+              </dl>
+            </div>
+          </details>
+
           <div class="card-foot">
-            <ul class="stack" aria-label="Tech stack">
+            <ul class="stack" role="list" aria-label="Tech stack">
               <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL RLS</li>
             </ul>
             <div class="card-actions">
               <a href="https://github.com/Kaye-Arnold/manifest_fellowship" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Manifest Fellowship — GitHub source (opens in a new tab)">
-                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+                 aria-label="Manifest Fellowship — GitHub repository (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
+              </a>
+              <a href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Evidence: supabase/schema.sql on GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> schema.sql
               </a>
               <a href="https://manifest-fellowship.vercel.app/" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
                  aria-label="Manifest Fellowship — live demo (opens in a new tab)">
-                Live Demo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                Live Demo <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
               </a>
             </div>
           </div>
         </article>
 
-        <!-- ── 02 · CADENCE (featured · tall) ───────────────────── -->
-        <article class="card card--featured card--cadence reveal" style="--i:1" aria-labelledby="p-cadence">
+        <!-- ── 02 · CADENCE ─────────────────────────────────────── -->
+        <article class="card card--wide reveal" aria-labelledby="p-cadence">
           <div class="card-head">
-            <span class="card-index">02 / Featured · Android</span>
+            <span class="card-index">02 · Android</span>
             <span class="verify-badge">
-              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
               VOICE PIPELINE &amp; STATE INTEGRITY
             </span>
           </div>
@@ -287,79 +306,80 @@
             <p class="card-kicker">Offline-first Android app + Next.js release site</p>
           </div>
 
-          <p class="card-summary">
-            Plan, get prompted, act, report by voice or text, reflect. The Android core runs entirely
-            on-device — Room storage, local alarms, optional on-device speech — with no account and
-            no internet permission.
-          </p>
+          <div class="card-split">
+            <ul class="points" role="list">
+              <li>One state-machine object is the single source of transitions.</li>
+              <li>SQLite triggers abort invalid transitions, reinstalled on every open.</li>
+              <li>Database rejects completion unless a report is attached.</li>
+              <li>Fully on-device: Room, local alarms, no internet permission.</li>
+            </ul>
 
-          <dl class="arch">
-            <div>
-              <dt>Voice pipeline</dt>
-              <dd>On-device speech recognition and TTS only when the device provides them; typing is always the fallback. TTS initialization is time-boxed and never the delivery mechanism — the notification is.</dd>
-            </div>
-            <div>
-              <dt>State integrity</dt>
-              <dd>SQLite triggers enforce allowed task-status transitions on every database open, a compare-and-set DAO rejects stale UI writes, and Room migrations are covered by migration tests.</dd>
-            </div>
-            <div>
-              <dt>Scheduling</dt>
-              <dd><code>AlarmManager</code> exact alarms with an inexact fallback. The receiver atomically claims each scheduled instant, so duplicate or stale alarms cannot double-fire; alarms reconcile on boot, time-zone change and package update.</dd>
-            </div>
-          </dl>
+            <figure class="artifact">
+              <figcaption class="artifact-cap"><span>TaskStateMachine.kt · allowed transitions</span><span>FSM</span></figcaption>
+              <div class="artifact-body">
+                <table class="fsm">
+                  <caption class="sr-only">Allowed task status transitions</caption>
+                  <thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">PENDING</th><td>IN_PROGRESS · SKIPPED · RESCHEDULED</td></tr>
+                    <tr><th scope="row">IN_PROGRESS</th><td>COMPLETED · SNOOZED · SKIPPED</td></tr>
+                    <tr><th scope="row">COMPLETED</th><td>PENDING <span class="fsm-tag">reopen</span></td></tr>
+                    <tr><th scope="row">SKIPPED</th><td>PENDING <span class="fsm-tag">reopen</span></td></tr>
+                    <tr><th scope="row">SNOOZED</th><td>IN_PROGRESS · SKIPPED <span class="fsm-tag">recovery</span></td></tr>
+                    <tr><th scope="row">RESCHEDULED</th><td>IN_PROGRESS · SKIPPED <span class="fsm-tag">recovery</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </figure>
+          </div>
 
-          <figure class="artifact">
-            <figcaption class="artifact-cap"><span>Reminder outcome states · schema v3</span><span>FSM</span></figcaption>
-            <div class="artifact-body flow">
-              <div class="flow-row">
-                <span class="flow-state">PENDING</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                <span class="flow-state">CLAIMED</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                <span class="flow-state flow-state--ok">SUBMITTED</span>
-              </div>
-              <div class="flow-row">
-                <span class="flow-note">or</span>
-                <span class="flow-state flow-state--warn">UNAVAILABLE</span>
-                <span class="flow-note">permission / channel / error</span>
-              </div>
-              <div class="flow-row">
-                <span class="flow-note">interrupted claim</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                <span class="flow-state flow-state--warn">RECOVERY</span>
-              </div>
-              <div class="flow-row">
-                <span class="flow-note">outside grace window</span><span class="flow-arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                <span class="flow-state flow-state--warn">MISSED</span>
-              </div>
+          <details class="drawer">
+            <summary>
+              <span>Inspect Architecture &amp; Validation Protocol</span>
+              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <dl class="notes">
+                <div><dt>Database guards</dt><dd>Room schema v4 with migrations 1→2, 2→3, 3→4. Three triggers — <code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code> — <code>RAISE(ABORT)</code> on violations and are installed in <code>onOpen</code>.</dd></div>
+                <div><dt>Tests</dt><dd><code>TaskStateMachineTest</code> covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped, and explicit recovery edges. Migration and reliability tests run on device.</dd></div>
+                <div><dt>Voice &amp; delivery</dt><dd>On-device speech and TTS only when the device provides them; typing is always available. The notification — not TTS — is the delivery mechanism.</dd></div>
+                <div><dt>Scheduling</dt><dd><code>AlarmManager</code> exact alarms with an inexact fallback; the receiver atomically claims each scheduled instant, and alarms reconcile after boot, time-zone change and package update.</dd></div>
+                <div><dt>Known limits</dt><dd>Delivery is not guaranteed under aggressive OEM battery management, and memory / cold-start targets are documented as not yet proven. See the <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener noreferrer">device validation protocol</a>.</dd></div>
+              </dl>
             </div>
-          </figure>
-
-          <p class="card-summary">
-            Documented honestly: delivery is not guaranteed under aggressive OEM battery management,
-            and the repository ships a device-validation protocol rather than unproven performance claims.
-          </p>
+          </details>
 
           <div class="card-foot">
-            <ul class="stack" aria-label="Tech stack">
+            <ul class="stack" role="list" aria-label="Tech stack">
               <li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>AlarmManager</li><li>Next.js</li>
             </ul>
             <div class="card-actions">
               <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Cadence — GitHub source (opens in a new tab)">
-                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+                 aria-label="Cadence — GitHub repository (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
+              </a>
+              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Evidence: TaskStateMachineTest.kt on GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> TaskStateMachineTest.kt
+              </a>
+              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Evidence: AppDatabase.kt on GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> AppDatabase.kt
               </a>
               <a href="https://cadence-ruby-three.vercel.app" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
                  aria-label="Cadence — live release site (opens in a new tab)">
-                Live Demo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                Live Demo <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
               </a>
             </div>
           </div>
         </article>
 
         <!-- ── 03 · FLICKERTV ───────────────────────────────────── -->
-        <article class="card card--flickertv reveal" style="--i:2" aria-labelledby="p-flickertv">
+        <article class="card reveal" aria-labelledby="p-flickertv">
           <div class="card-head">
-            <span class="card-index">03 / PWA</span>
+            <span class="card-index">03 · PWA</span>
             <span class="verify-badge">
-              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
               OFFLINE PWA &amp; BOUNDED CACHE
             </span>
           </div>
@@ -369,86 +389,83 @@
             <p class="card-kicker">Resource-aware PWA for public-domain cinema</p>
           </div>
 
-          <p class="card-summary">
-            A vertical swipe feed of public-domain films from the Internet Archive, shipped as a
-            statically exported Next.js PWA designed for constrained phones and networks.
-          </p>
-
-          <dl class="arch">
-            <div>
-              <dt>Bounded memory</dt>
-              <dd>A <code>VideoCacheManager</code> ties blob lifetime to the video element via <code>WeakMap</code>, revokes object URLs on consumption, and enforces a 512&nbsp;MB resident ceiling with LRU eviction.</dd>
-            </div>
-            <div>
-              <dt>Low bandwidth</dt>
-              <dd>On 2G/3G connections, Turbo Mode swaps autoplay video for static posters.</dd>
-            </div>
-          </dl>
-
-          <figure class="artifact">
-            <figcaption class="artifact-cap"><span>public/sw.js · cache tiers</span><span>SW</span></figcaption>
-            <ul class="artifact-body tiers">
-              <li><b>Shell</b><span>Cache-first app shell</span></li>
-              <li><b>Posters</b><span>Stale-while-revalidate · 200-entry LRU</span></li>
-              <li><b>Runtime</b><span>Network-first · 10 s timeout · 50-entry LRU</span></li>
-              <li><b>Video</b><span>Never cached by the SW — handed to the memory manager</span></li>
+          <div class="card-split">
+            <ul class="points" role="list">
+              <li>Three service-worker cache tiers, each with an explicit strategy.</li>
+              <li>Poster and API caches are LRU-bounded at 200 and 50 entries.</li>
+              <li>Video streams bypass the service worker; a memory manager owns blobs.</li>
+              <li>2G/3G connections swap autoplay video for static posters.</li>
             </ul>
-          </figure>
+
+            <figure class="artifact">
+              <figcaption class="artifact-cap"><span>public/sw.js · cache tiers</span><span>SW</span></figcaption>
+              <ul class="artifact-body tiers" role="list">
+                <li><b>Shell</b><span>Cache-first app shell</span></li>
+                <li><b>Posters</b><span>Stale-while-revalidate · 200-entry LRU</span></li>
+                <li><b>Runtime</b><span>Network-first · 10 s timeout · 50-entry LRU</span></li>
+                <li><b>Video</b><span>Not cached by the SW</span></li>
+              </ul>
+            </figure>
+          </div>
+
+          <details class="drawer">
+            <summary>
+              <span>Inspect Architecture &amp; Validation Protocol</span>
+              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <dl class="notes">
+                <div><dt>Memory bound</dt><dd><code>VideoCacheManager</code> ties chunk lifetime to the video element through a <code>WeakMap</code>, calls <code>URL.revokeObjectURL()</code> on consumption, and enforces a 512&nbsp;MB resident ceiling with LRU eviction.</dd></div>
+                <div><dt>Delivery</dt><dd>Statically exported Next.js build, deployable to any CDN; film data comes from the Internet Archive API with no key required.</dd></div>
+                <div><dt>Known limits</dt><dd>The entry counts, timeout and memory ceiling are configured limits in source, not measured results. No public deployment yet.</dd></div>
+              </dl>
+            </div>
+          </details>
 
           <div class="card-foot">
-            <ul class="stack" aria-label="Tech stack">
+            <ul class="stack" role="list" aria-label="Tech stack">
               <li>Next.js</li><li>TypeScript</li><li>Service Workers</li><li>PWA Caching</li>
             </ul>
             <div class="card-actions">
               <a href="https://github.com/Kaye-Arnold/FlickerTV" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="FlickerTV — GitHub source (opens in a new tab)">
-                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+                 aria-label="FlickerTV — GitHub repository (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
+              </a>
+              <a href="https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Evidence: public/sw.js on GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> sw.js
               </a>
               <!-- TODO: add verified live URL -->
               <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
-                 aria-label="FlickerTV — live demo not yet published">
-                Live Demo <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                 aria-label="FlickerTV — live demo not deployed yet">
+                <svg class="icon" aria-hidden="true"><use href="#i-pending"/></svg> Live Demo · not deployed
               </a>
             </div>
           </div>
         </article>
 
         <!-- ── 04 · CAMPUSTRUST ─────────────────────────────────── -->
-        <article class="card card--campustrust reveal" style="--i:3" aria-labelledby="p-campustrust">
+        <article class="card reveal" style="--i:1" aria-labelledby="p-campustrust">
           <div class="card-head">
-            <span class="card-index">04 / Mobile</span>
+            <span class="card-index">04 · Mobile</span>
             <span class="verify-badge">
-              <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
               SECURITY RULES &amp; DATA INTEGRITY
             </span>
           </div>
 
+          <div>
+            <h3 class="card-title" id="p-campustrust">CampusTrust</h3>
+            <p class="card-kicker">Trusted local service discovery for students</p>
+          </div>
+
           <div class="card-split">
-            <div class="card-col">
-              <div class="card-title-row">
-                <img class="card-icon" src="assets/images/campustrust.png" alt="" width="48" height="48" loading="lazy">
-                <div>
-                  <h3 class="card-title" id="p-campustrust">CampusTrust</h3>
-                  <p class="card-kicker">Trusted local service discovery for students</p>
-                </div>
-              </div>
-
-              <p class="card-summary">
-                A Flutter app that helps students find, verify and review local service providers —
-                with trust enforced server-side by Firestore security rules, not by client code.
-              </p>
-
-              <dl class="arch">
-                <div>
-                  <dt>Ownership</dt>
-                  <dd>A review can only be created by an authenticated user whose UID matches its <code>userId</code>; ratings are bounded to 1–5; reviews are immutable once submitted.</dd>
-                </div>
-                <div>
-                  <dt>Field-level writes</dt>
-                  <dd>Providers are public-read, but signed-in users may only touch <code>ratingAverage</code> and <code>ratingCount</code>; client create/delete is closed.</dd>
-                </div>
-              </dl>
-            </div>
+            <ul class="points" role="list">
+              <li>Trust enforced server-side by Firestore rules, never by client code.</li>
+              <li>Creating a review requires auth; author UID must match <code>userId</code>.</li>
+              <li>Ratings bounded to 1–5; reviews are immutable after submission.</li>
+              <li>Provider updates limited to two rating fields via <code>affectedKeys()</code>.</li>
+            </ul>
 
             <figure class="artifact">
               <figcaption class="artifact-cap"><span>firestore.rules · excerpt</span><span>RULES</span></figcaption>
@@ -465,19 +482,37 @@
             </figure>
           </div>
 
+          <details class="drawer">
+            <summary>
+              <span>Inspect Architecture &amp; Validation Protocol</span>
+              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="drawer-body">
+              <dl class="notes">
+                <div><dt>Users</dt><dd>Owner-write, authenticated-read; client deletes are denied.</dd></div>
+                <div><dt>Providers</dt><dd>Public read; client create and delete denied; authenticated updates must satisfy <code>diff(resource.data).affectedKeys().hasOnly(['ratingAverage', 'ratingCount'])</code>.</dd></div>
+                <div><dt>Known limits</dt><dd>The rules restrict <em>which</em> provider fields can change, not the values written to them — aggregate integrity still depends on the client computing ratings correctly. No public store listing yet.</dd></div>
+              </dl>
+            </div>
+          </details>
+
           <div class="card-foot">
-            <ul class="stack" aria-label="Tech stack">
+            <ul class="stack" role="list" aria-label="Tech stack">
               <li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Firestore Security Rules</li>
             </ul>
             <div class="card-actions">
               <a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="CampusTrust — GitHub source (opens in a new tab)">
-                <span class="material-symbols-outlined" aria-hidden="true">code</span> GitHub Source
+                 aria-label="CampusTrust — GitHub repository (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
+              </a>
+              <a href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
+                 aria-label="Evidence: firestore.rules on GitHub (opens in a new tab)">
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> firestore.rules
               </a>
               <!-- TODO: add verified live URL -->
               <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
-                 aria-label="CampusTrust — live demo not yet published">
-                Live Demo <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                 aria-label="CampusTrust — live demo not deployed yet">
+                <svg class="icon" aria-hidden="true"><use href="#i-pending"/></svg> Live Demo · not deployed
               </a>
             </div>
           </div>
@@ -494,50 +529,48 @@
       <header class="section-head reveal">
         <p class="mono-tag">02 — Engineering Pillars</p>
         <h2 class="section-title" id="pillars-title">How the work gets built.</h2>
-        <p class="section-lede">
-          Four principles, each traceable to a shipped repository above — no self-rated percentages.
-        </p>
+        <p class="section-lede">Four principles, each traceable to a repository above — no self-rated percentages.</p>
       </header>
 
       <ol class="pillars" role="list">
         <li class="pillar reveal" style="--i:0">
           <div class="pillar-top">
-            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">database</span></span>
-            <span class="pillar-num" aria-hidden="true">P/01</span>
+            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>
+            <span class="pillar-num">P/01</span>
           </div>
-          <h3 class="pillar-title">Backend &amp; Data Flows</h3>
-          <p class="pillar-text">Schema design, relational modeling, state persistence, and deterministic API boundaries.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship schema · Cadence Room migrations</p>
+          <h3 class="pillar-title">Backend &amp; Data</h3>
+          <p class="pillar-text">Relational schema design, migrations, and deterministic API boundaries.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship · Cadence</p>
         </li>
 
         <li class="pillar reveal" style="--i:1">
           <div class="pillar-top">
-            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">shield_lock</span></span>
-            <span class="pillar-num" aria-hidden="true">P/02</span>
+            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+            <span class="pillar-num">P/02</span>
           </div>
-          <h3 class="pillar-title">Security &amp; Authorization</h3>
-          <p class="pillar-text">Multi-role RBAC, PostgreSQL Row-Level Security (RLS), Firestore security rules, and zero-trust validation.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship RLS policies · CampusTrust Firestore rules</p>
+          <h3 class="pillar-title">Security &amp; Auth</h3>
+          <p class="pillar-text">Zero-trust validation, PostgreSQL RLS, and Firestore security rules.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship · CampusTrust</p>
         </li>
 
         <li class="pillar reveal" style="--i:2">
           <div class="pillar-top">
-            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">speed</span></span>
-            <span class="pillar-num" aria-hidden="true">P/03</span>
+            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
+            <span class="pillar-num">P/03</span>
           </div>
-          <h3 class="pillar-title">Performance &amp; Caching</h3>
-          <p class="pillar-text">Service-worker caching, bounded local storage, low-RAM/low-bandwidth optimization, and payload discipline.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>FlickerTV service worker · VideoCacheManager</p>
+          <h3 class="pillar-title">Resource Performance</h3>
+          <p class="pillar-text">Bounded LRU caching, service workers, and low-bandwidth resilience.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>FlickerTV</p>
         </li>
 
         <li class="pillar reveal" style="--i:3">
           <div class="pillar-top">
-            <span class="pillar-icon"><span class="material-symbols-outlined" aria-hidden="true">fact_check</span></span>
-            <span class="pillar-num" aria-hidden="true">P/04</span>
+            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+            <span class="pillar-num">P/04</span>
           </div>
-          <h3 class="pillar-title">Testing &amp; Verification</h3>
-          <p class="pillar-text">Behavioral testing, edge-case validation, measurable performance profiling, and accurate technical documentation.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Cadence state-machine &amp; migration tests · device-validation protocol</p>
+          <h3 class="pillar-title">Verification</h3>
+          <p class="pillar-text">State-machine tests, migration checks, and reproducible validation protocols.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Cadence</p>
         </li>
       </ol>
 
@@ -557,19 +590,19 @@
           <span>Open to Backend, Full-Stack &amp; Systems Engineering roles and technical collaborations.</span>
         </p>
 
-        <ul class="direct-list" aria-label="Direct contact">
+        <ul class="direct-list" role="list" aria-label="Direct contact">
           <li>
             <a href="mailto:contact.ArnoldDev@proton.me" class="direct-link">
               <span class="dl-label">Email</span>
               <span class="dl-value">contact.ArnoldDev@proton.me</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
             </a>
           </li>
           <li>
             <a href="https://github.com/Kaye-Arnold/" class="direct-link" target="_blank" rel="noopener noreferrer">
               <span class="dl-label">GitHub</span>
               <span class="dl-value">github.com/Kaye-Arnold</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
           </li>
@@ -577,7 +610,7 @@
             <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="direct-link" target="_blank" rel="noopener noreferrer">
               <span class="dl-label">LinkedIn</span>
               <span class="dl-value">in/SoftDev-Kaye</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
               <span class="sr-only">(opens in a new tab)</span>
             </a>
           </li>
@@ -641,7 +674,7 @@
         <!-- Success state — revealed by js/contact.js after a confirmed submission -->
         <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1" hidden>
           <div class="form-success-icon" aria-hidden="true">
-            <span class="material-symbols-outlined">mark_email_read</span>
+            <svg class="icon"><use href="#i-mail-check"/></svg>
           </div>
           <h3 class="form-success-title">Thank you, your message has been sent successfully!</h3>
           <p class="form-success-text">
@@ -696,7 +729,7 @@
       <p class="footer-copy">© 2026 KayeArnold · Static HTML, CSS &amp; vanilla JS on Netlify</p>
       <a href="#top" class="back-top">
         Back to top
-        <span class="material-symbols-outlined" aria-hidden="true">north</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
       </a>
     </div>
   </div>
@@ -711,8 +744,8 @@
         aria-label="Open portfolio assistant"
         aria-haspopup="dialog" aria-expanded="false" aria-controls="chat-panel"
         onclick="if(!window.KA_CHAT){document.getElementById('contact').scrollIntoView({behavior:'smooth'})}">
-  <span class="material-symbols-outlined fab-icon fab-icon-open" aria-hidden="true">forum</span>
-  <span class="material-symbols-outlined fab-icon fab-icon-close" aria-hidden="true">close</span>
+  <svg class="icon fab-icon fab-icon-open" aria-hidden="true"><use href="#i-chat"/></svg>
+  <svg class="icon fab-icon fab-icon-close" aria-hidden="true"><use href="#i-x"/></svg>
 </button>
 
 <section class="chat-panel" id="chat-panel" role="dialog"
@@ -726,7 +759,7 @@
       </div>
     </div>
     <button type="button" class="chat-close" id="chat-close" aria-label="Close assistant">
-      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
     </button>
   </header>
 
@@ -735,16 +768,16 @@
   <div class="chat-chips" id="chat-chips" aria-label="Suggested questions">
     <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye's four flagship projects">Flagship projects</button>
     <button type="button" class="chat-chip" data-chat-prompt="How does Manifest Fellowship use Row-Level Security?">How is RLS used?</button>
-    <button type="button" class="chat-chip" data-chat-prompt="How does Cadence keep task state consistent?">Cadence state integrity</button>
+    <button type="button" class="chat-chip" data-chat-prompt="How does Cadence enforce its task state machine?">Cadence state machine</button>
     <button type="button" class="chat-chip" data-chat-prompt="How can I contact Kaye?">How can I contact Kaye?</button>
   </div>
 
   <form class="chat-form" id="chat-form" autocomplete="off">
     <label class="sr-only" for="chat-input">Your question</label>
     <textarea class="chat-input" id="chat-input" rows="1" maxlength="1000"
-              placeholder="Ask about projects, security, caching…" enterkeyhint="send"></textarea>
+              placeholder="Ask about a project…" enterkeyhint="send"></textarea>
     <button type="submit" class="chat-send" id="chat-send" aria-label="Send message" disabled>
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
     </button>
   </form>
   <p class="chat-foot" id="chat-foot">AI assistant — may be imperfect. Email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> to reach Kaye directly.</p>

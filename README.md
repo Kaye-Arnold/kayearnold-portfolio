@@ -8,9 +8,19 @@
 ## Overview
 This is the source code for my personal portfolio. It is built without frameworks — static HTML, CSS and vanilla JS — to keep the payload small and the build trivial. It features a semantic design-token system, dark/light mode persistence, and an AI portfolio assistant.
 
+## Engineering pillars
+| | Pillar | Evidence |
+|---|---|---|
+| P/01 | Backend & Data — relational schema design, migrations, deterministic API boundaries | Manifest, Cadence |
+| P/02 | Security & Auth — zero-trust validation, PostgreSQL RLS, Firestore rules | Manifest, CampusTrust |
+| P/03 | Resource Performance — bounded LRU caching, service workers, low-bandwidth resilience | FlickerTV |
+| P/04 | Verification — state-machine tests, migration checks, reproducible validation protocols | Cadence |
+
 ## Features
 * **Semantic Design Tokens:** `css/style.css` starts with a centralized token layer — Material Design 3 roles (`--surface`, `--surface-container-*`, `--on-surface`, `--primary`, `--outline-variant`, …) for an obsidian dark theme (`#090D16`) and a light theme, plus type (Space Grotesk / Plus Jakarta Sans / JetBrains Mono), shape and motion tokens. Contrast is WCAG AA in both themes.
-* **Adaptive Bento Grid:** Asymmetric 12-column case-study grid on expanded windows, two columns on medium, one column on compact (360px+).
+* **Evidence-first case studies:** Each project card pairs ~10-word bullets with a recessed artifact excerpted from the real source (RLS matrix, FSM transition table, service-worker cache tiers, Firestore rules) and links straight to the evidence file. Deeper notes and known limits sit in a native `<details>` drawer.
+* **Card-width layout:** Card internals switch to a 55/45 split via CSS container queries once the *card* is ≥640px wide; the project grid only goes multi-column at ≥1200px. Single column down to 360px.
+* **Inline SVG icons:** A small sprite in `index.html` replaces the icon font — no extra font request and no missing-glyph boxes. Interactive targets are ≥48×48px.
 * **Motion with restraint:** Staggered reveals on `cubic-bezier(0.16, 1, 0.3, 1)`, fully disabled under `prefers-reduced-motion`; content stays visible without JavaScript.
 * **Theme Persistence:** Vanilla JS and `localStorage` to remember user Dark/Light mode preferences.
 * **Performance First:** Zero framework bloat. 100% semantic HTML5, modern CSS3, and Vanilla JS.

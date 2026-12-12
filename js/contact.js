@@ -23,8 +23,10 @@
   var submitBtn = document.getElementById("contact-submit");
   var submitLabel = submitBtn ? submitBtn.querySelector(".form-submit-label") : null;
   var statusBox = document.getElementById("contact-status");
-  var successBox = document.getElementById("contact-success");
-  var resetBtn = document.getElementById("contact-reset");
+  // The success panel lives in an inert <template> so it is never part of the
+  // rendered page (or crawled text) until FormSubmit confirms delivery.
+  var successTpl = document.getElementById("contact-success-tpl");
+  var successBox = null;
 
   var fields = {
     name: form.querySelector("#f-name"),
@@ -120,10 +122,13 @@
 
   function showSuccess() {
     form.hidden = true;
-    if (successBox) {
-      successBox.hidden = false;
-      successBox.focus();
+    if (!successBox && successTpl && successTpl.content) {
+      successBox = successTpl.content.firstElementChild.cloneNode(true);
+      form.parentNode.insertBefore(successBox, form.nextSibling);
+      var resetBtn = successBox.querySelector("#contact-reset");
+      if (resetBtn) resetBtn.addEventListener("click", resetToForm);
     }
+    if (successBox) successBox.focus();
     notifyStateChange();
   }
 
@@ -133,7 +138,7 @@
       if (fields[key]) setFieldError(fields[key], "");
     });
     showStatus("");
-    if (successBox) successBox.hidden = true;
+    if (successBox) { successBox.remove(); successBox = null; }
     form.hidden = false;
     if (fields.name) fields.name.focus();
     notifyStateChange();
@@ -215,5 +220,4 @@
     });
   });
 
-  if (resetBtn) resetBtn.addEventListener("click", resetToForm);
 })();

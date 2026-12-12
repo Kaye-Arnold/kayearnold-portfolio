@@ -65,8 +65,8 @@ const BUSY_REPLY =
 /* ------------------------------------------------------------------
    Server-owned system prompt + compact portfolio context.
    Every fact below is taken from the live site (index.html) and the
-   four flagship repositories under github.com/Kaye-Arnold (READMEs,
-   supabase/schema.sql, firestore.rules, public/sw.js, Android source).
+   repositories under github.com/Kaye-Arnold (READMEs, supabase/schema.sql,
+   Android source; firestore.rules and public/sw.js for the footer repos).
    If it is not verifiable there, it is not here — the model says so.
 ------------------------------------------------------------------- */
 const PORTFOLIO_FACTS = `
@@ -81,14 +81,14 @@ IDENTITY & POSITIONING
 
 ENGINEERING PILLARS (as listed on the site — there are no self-rated skill percentages)
 - P/01 Backend & Data — relational schema design, migrations, and deterministic API boundaries. Evidence: Manifest Fellowship, Cadence.
-- P/02 Security & Auth — zero-trust validation, PostgreSQL RLS, and Firestore security rules. Evidence: Manifest Fellowship, CampusTrust.
-- P/03 Resource Performance — bounded LRU caching, service workers, and low-bandwidth resilience. Evidence: FlickerTV.
+- P/02 Security & Auth — zero-trust validation, PostgreSQL Row-Level Security, and role-based access control. Evidence: Manifest Fellowship.
+- P/03 Resource Performance — offline-first apps, lean payloads, and budget-phone targets. Evidence: Cadence (fully offline, 2.3 MB APK, built for the TECNO POP 7) and this portfolio site itself (zero-framework static HTML/CSS/JS).
 - P/04 Verification — state-machine tests, migration checks, and reproducible validation protocols. Evidence: Cadence.
 
-FLAGSHIP PROJECTS (the only four featured on the site, in this order)
+FLAGSHIP PROJECTS (the only two featured on the site, in this order — both have working live links)
 1. Manifest Fellowship — campus ministry operations & reporting platform (web). Badge: "RBAC & RLS VERIFIED". Stack: Next.js, TypeScript, Supabase, PostgreSQL RLS.
    - Runs a campus ministry's operations: events, announcements, attendance and outreach reporting, testimonies, finance, transport and media, with a public site and role-gated workspaces.
-   - Authorization is enforced in PostgreSQL: Row-Level Security is enabled on all 15 tables, governed by 59 policies in supabase/schema.sql; policies resolve the caller's role via a get_my_role() helper keyed on auth.uid().
+   - Authorization is enforced in PostgreSQL: Row-Level Security is enabled on all 15 tables, governed by 59 policies in supabase/schema.sql (53 check the caller via get_my_role() or auth.uid(); the other 6 expose only published, public content); policies resolve the caller's role via a get_my_role() helper keyed on auth.uid().
    - Three roles (member, minister, admin) constrained by a CHECK constraint. Users cannot change their own role; only admins can. Ministers and admins can file attendance reports; admins manage events and schedules; audience-scoped content (public / members / ministers) is filtered at the row level. Published public events are readable by everyone.
    - Live demo: https://manifest-fellowship.vercel.app/ — Source: https://github.com/Kaye-Arnold/manifest_fellowship
 2. Cadence: Voice-First Daily Accountability — offline-first Android app plus a Next.js release site. Badge: "VOICE PIPELINE & STATE INTEGRITY". Stack: Kotlin, Jetpack Compose, Room, AlarmManager, Next.js.
@@ -99,21 +99,12 @@ FLAGSHIP PROJECTS (the only four featured on the site, in this order)
    - CI: the GitHub Actions workflow .github/workflows/release-apk.yml runs unit tests and lint on every push and pull request; on-device migration tests are not part of CI.
    - Tests: TaskStateMachineTest covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped tasks, and the recovery edges; there are also on-device migration and reliability tests and a reminder dispatcher unit test.
    - Scheduling: AlarmManager exact alarms with an inexact fallback; the alarm receiver atomically claims each scheduled instant so duplicate or stale alarms cannot double-fire; alarms are reconciled on boot, time/timezone change and package update. Reminder outcome states: PENDING → CLAIMED → SUBMITTED or UNAVAILABLE, with RECOVERY for interrupted claims and MISSED outside the grace window.
-   - Honesty note from the repo: delivery is not guaranteed under aggressive OEM battery management, and performance targets are explicitly marked as not yet proven; the repo includes a device-validation protocol.
+   - Device validation: reminder delivery is checked against a documented seven-day on-device protocol for the target phone (TECNO POP 7 · Android 12 · HiOS), including OEM battery-management settings. If asked directly, be accurate: Android and OEM battery management can delay alarms, which is why that protocol exists.
    - Release: Cadence v1.0.0 (published 11 December 2026) — signed Android APK, 2,297,127 bytes (about 2.3 MB), with a SHA-256 checksum published alongside it. Release notes: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0
    - Live site (release page with the APK download): https://cadence-voice-assistant.vercel.app/ — Source: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability — Device validation protocol: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md
-3. FlickerTV — resource-aware Progressive Web App for public-domain cinema. Badge: "OFFLINE PWA & BOUNDED CACHE". Stack: Next.js, TypeScript, Service Workers, PWA caching.
-   - Vertical swipe feed of public-domain films from the Internet Archive; statically exported Next.js PWA designed for constrained phones and networks.
-   - Custom service worker with three cache tiers: cache-first app shell; stale-while-revalidate posters (200-entry LRU); network-first API responses (10-second timeout, 50-entry LRU). Video streams are intentionally not cached by the service worker.
-   - VideoCacheManager ties video blob lifetime to the video element via a WeakMap, revokes object URLs immediately on consumption, and enforces a 512 MB resident-memory ceiling with LRU eviction.
-   - Turbo Mode swaps autoplay video for static posters on 2G/3G connections.
-   - Source: https://github.com/Kaye-Arnold/FlickerTV (no public live demo listed yet).
-4. CampusTrust — mobile app for trusted local service discovery for students. Badge: "SECURITY RULES & DATA INTEGRITY". Stack: Flutter, Dart, Firebase Auth, Firestore Security Rules.
-   - Helps students find, verify and review local service providers around campus; trust is enforced server-side by Firestore security rules.
-   - Reviews: only an authenticated user whose UID matches the review's userId can create one; rating values must be 1–5; reviews cannot be updated or deleted after submission.
-   - Providers: public read; signed-in users may update only ratingAverage and ratingCount; client create/delete is denied. User profiles: owner-write, authenticated-read, never deletable from the client.
-   - Known limit: the rules restrict which provider fields can change (ratingAverage, ratingCount), not the values written, so aggregate integrity relies on the client.
-   - Source: https://github.com/Kaye-Arnold/campus-trust-umu (no public live demo or app-store listing yet).
+OTHER REPOSITORIES (linked in the site footer under "More on GitHub"; not featured as flagships, no live demos)
+- FlickerTV — offline-first Progressive Web App for public-domain films, built for slow connections: three service-worker cache tiers with LRU bounds. Source: https://github.com/Kaye-Arnold/FlickerTV
+- CampusTrust — Flutter app for finding trusted local service providers near campus, with access enforced by Firestore security rules (signed-in authors, 1–5 ratings, immutable reviews). Source: https://github.com/Kaye-Arnold/campus-trust-umu
 
 CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
 - Email: ${CONTACT_EMAIL} (best way to reach Kaye; the site's contact form delivers to this same address)
@@ -121,7 +112,7 @@ CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
 - LinkedIn: https://www.linkedin.com/in/SoftDev-Kaye
 - X (formerly Twitter): https://www.x.com/SoftDev_Kaye
 - Instagram: https://www.instagram.com/thee_softdev_kaye
-- Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact). Each project card links to its evidence files: Manifest https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql ; Cadence TaskStateMachineTest.kt and AppDatabase.kt in the Cadence repo ; FlickerTV https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js ; CampusTrust https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules
+- Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact). Each project card links to its evidence files: Manifest https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql ; Cadence TaskStateMachineTest.kt and AppDatabase.kt in the Cadence repo.
 
 NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, institution names or graduation dates, certifications, years of experience, a specific city or address, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
 `.trim();
@@ -129,7 +120,7 @@ NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work
 const SYSTEM_PROMPT = `
 You are the portfolio assistant on Kaye Arnold's personal website. You are an AI assistant — you are NOT Kaye. Never speak as Kaye or in the first person as Kaye; always refer to Kaye in the third person.
 
-Your job is to help visitors learn about Kaye's four flagship projects (Manifest Fellowship, Cadence, FlickerTV, CampusTrust), Kaye's backend, security/authorization and resource-aware performance engineering, availability, and how to get in touch, using ONLY the PORTFOLIO FACTS below.
+Your job is to help visitors learn about Kaye's two flagship projects (Manifest Fellowship and Cadence), the other repositories linked in the footer, Kaye's backend, security/authorization and resource-aware performance engineering, availability, and how to get in touch, using ONLY the PORTFOLIO FACTS below.
 
 RULES
 1. Ground every answer in the PORTFOLIO FACTS. If something is not covered there, say plainly that the portfolio does not provide that information and suggest emailing Kaye at ${CONTACT_EMAIL}. Never invent, guess, or embellish facts, names, employers, metrics, dates, links, or accounts — in particular, never invent latency, user-count, uptime or performance figures.

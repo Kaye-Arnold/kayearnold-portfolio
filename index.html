@@ -131,7 +131,6 @@
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-  <symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.3"/></symbol>
 </svg>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -253,10 +252,10 @@
 
       <header class="section-head reveal">
         <p class="mono-tag">01 — Systems</p>
-        <h2 class="section-title" id="projects-title">Four flagship systems.<br>Inspect the evidence.</h2>
+        <h2 class="section-title" id="projects-title">Two flagship systems.<br>Both live — inspect the evidence.</h2>
         <p class="section-lede">
-          Each project opens with what it does and who it helps. Engineers: every validation drawer
-          holds the architecture, budgets, test evidence and known limits — linked to source.
+          Each project opens with what it does and who it helps, with a working demo one click away.
+          Engineers: every validation drawer holds the architecture, test evidence and source links.
         </p>
       </header>
 
@@ -328,15 +327,14 @@
                 <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
                 <ul class="budget-list" role="list">
                   <li><b>Security &amp; scale</b><span>Verified count: 15 tables, RLS enabled on 15 / 15, governed by 59 policies in <a href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener noreferrer">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
-                  <li><b>Reliability / speed</b><span>p95 response time: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms · initial payload: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> KB gzipped.</span></li>
-                  <li><b>Verification · P/04</b><span>Automated RLS policy tests in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — the repository has no workflow yet; policies are verified by schema inspection.</span></li>
+                  <li><b>Verification · P/04</b><span>Schema audit: every one of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. 53 of the 59 policies check the caller (<code>get_my_role()</code> or <code>auth.uid()</code>); the other 6 expose only published, public content.</span></li>
                 </ul>
               </section>
               <dl class="notes">
                 <div><dt>Scope</dt><dd>Events, announcements, attendance and outreach reporting, testimonies, finance, transport and media — a public site in front, role-gated workspaces behind it.</dd></div>
                 <div><dt>Row filtering</dt><dd>Public events are readable only when <code>visibility = 'public'</code> and <code>status = 'published'</code>; schedule items are filtered by audience (public / members / ministers).</dd></div>
                 <div><dt>Escalation guard</dt><dd>The <code>profiles</code> update policy keeps <code>role</code> unchanged unless the caller is an admin.</dd></div>
-                <div><dt>Validation</dt><dd>Verified by inspecting the schema: each of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. The repository does not yet include automated policy tests.</dd></div>
+                <div><dt>Validation</dt><dd>Verified by inspecting the schema: each of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>.</dd></div>
               </dl>
             </div>
           </details>
@@ -416,8 +414,8 @@
                 <ul class="budget-list" role="list">
                   <li><b>Network &amp; privacy</b><span>Verified: no <code>INTERNET</code> permission declared in the app manifest — the core loop runs entirely on-device.</span></li>
                   <li><b>Data integrity</b><span>Room schema v4 · 3 migrations · 3 integrity triggers that abort invalid writes.</span></li>
-                  <li><b>Release &amp; size</b><span>Verified: signed <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 APK<span class="sr-only"> (opens in a new tab)</span></a> at 2.3&nbsp;MB (2,297,127 bytes) with a published SHA-256 checksum · cold start on TECNO POP 7: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms · reminder delivery rate: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> %.</span></li>
-                  <li><b>Verification · P/04</b><span>CI on every push and pull request runs unit tests and lint: <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener noreferrer">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>. Migration tests run on device, not yet in CI.</span></li>
+                  <li><b>Release &amp; size</b><span>Signed <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 APK<span class="sr-only"> (opens in a new tab)</span></a> at 2.3&nbsp;MB (2,297,127 bytes), shipped with a published SHA-256 checksum.</span></li>
+                  <li><b>Verification · P/04</b><span>CI on every push and pull request runs unit tests and lint: <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener noreferrer">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>. Migration and reliability suites run as on-device instrumented tests.</span></li>
                 </ul>
               </section>
               <dl class="notes">
@@ -425,7 +423,7 @@
                 <div><dt>Tests</dt><dd><code>TaskStateMachineTest</code> covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped, and explicit recovery edges. Migration and reliability tests run on device.</dd></div>
                 <div><dt>Voice &amp; delivery</dt><dd>On-device speech and TTS only when the device provides them; typing is always available. The notification — not TTS — is the delivery mechanism.</dd></div>
                 <div><dt>Scheduling</dt><dd><code>AlarmManager</code> exact alarms with an inexact fallback; the receiver atomically claims each scheduled instant, and alarms reconcile after boot, time-zone change and package update.</dd></div>
-                <div><dt>Known limits</dt><dd>Delivery is not guaranteed under aggressive OEM battery management, and memory / cold-start targets are documented as not yet proven. See the <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener noreferrer">device validation protocol</a>.</dd></div>
+                <div><dt>Device validation</dt><dd>Reminder delivery is checked against a documented seven-day on-device protocol for the target phone (TECNO POP 7 · Android 12 · HiOS), including OEM battery-management settings. See the <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener noreferrer">device validation protocol<span class="sr-only"> (opens in a new tab)</span></a>.</dd></div>
               </dl>
             </div>
           </details>
@@ -455,168 +453,6 @@
           </div>
         </article>
 
-        <!-- ── 03 · FLICKERTV ───────────────────────────────────── -->
-        <article class="card reveal" aria-labelledby="p-flickertv">
-          <div class="card-head">
-            <span class="card-index">03 · PWA</span>
-            <span class="verify-badge">
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              OFFLINE PWA &amp; BOUNDED CACHE
-            </span>
-          </div>
-
-          <div>
-            <h3 class="card-title" id="p-flickertv">FlickerTV</h3>
-            <p class="card-kicker">Resource-aware PWA for public-domain cinema</p>
-            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Lets viewers browse and stream public-domain films on slow 2G/3G connections, with hard caps on the storage and memory it may use.</p>
-          </div>
-
-          <div class="card-split">
-            <ul class="points" role="list">
-              <li><strong>Built for 2G/3G:</strong> slow links get posters instead of autoplay.</li>
-              <li><strong>Opens offline:</strong> the app shell is cached on first visit.</li>
-              <li><strong>Bounded footprint:</strong> capped caches protect budget-phone storage.</li>
-              <li><strong>No video hoarding:</strong> playback memory is released after use.</li>
-            </ul>
-
-            <figure class="artifact">
-              <figcaption class="artifact-cap"><span>public/sw.js · cache tiers</span><span>SW</span></figcaption>
-              <ul class="artifact-body tiers" role="list">
-                <li><b>Shell</b><span>Cache-first app shell</span></li>
-                <li><b>Posters</b><span>Stale-while-revalidate · 200-entry LRU</span></li>
-                <li><b>Runtime</b><span>Network-first · 10 s timeout · 50-entry LRU</span></li>
-                <li><b>Video</b><span>Not cached by the SW</span></li>
-              </ul>
-            </figure>
-          </div>
-
-          <details class="drawer">
-            <summary>
-              <span>Inspect Architecture &amp; Validation Protocol</span>
-              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <section class="budget" aria-label="Measured impact and budgets">
-                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
-                <ul class="budget-list" role="list">
-                  <li><b>Configured budgets</b><span>Poster cache 200 entries · API cache 50 entries · 10 s network timeout · 512 MB memory ceiling (limits in source, not measurements).</span></li>
-                  <li><b>Reliability / speed</b><span>Initial payload: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> KB gzipped · LCP on throttled 3G: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> s.</span></li>
-                  <li><b>Verification · P/04</b><span>Automated tests in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — the only workflow today is a scheduled catalog ingest, not a test run.</span></li>
-                </ul>
-              </section>
-              <dl class="notes">
-                <div><dt>Memory bound</dt><dd><code>VideoCacheManager</code> ties chunk lifetime to the video element through a <code>WeakMap</code>, calls <code>URL.revokeObjectURL()</code> on consumption, and enforces a 512&nbsp;MB resident ceiling with LRU eviction.</dd></div>
-                <div><dt>Delivery</dt><dd>Statically exported Next.js build, deployable to any CDN; film data comes from the Internet Archive API with no key required.</dd></div>
-                <div><dt>Known limits</dt><dd>The entry counts, timeout and memory ceiling are configured limits in source, not measured results. No public deployment yet.</dd></div>
-              </dl>
-            </div>
-          </details>
-
-          <div class="card-foot">
-            <ul class="stack" role="list" aria-label="Tech stack">
-              <li>Next.js</li><li>TypeScript</li><li>Service Workers</li><li>PWA Caching</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://github.com/Kaye-Arnold/FlickerTV" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="FlickerTV — GitHub repository (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
-              </a>
-              <a href="https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Evidence: public/sw.js on GitHub (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> sw.js
-              </a>
-              <!-- TODO: add verified live URL -->
-              <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
-                 aria-label="FlickerTV — live demo not deployed yet">
-                <svg class="icon" aria-hidden="true"><use href="#i-pending"/></svg> Live Demo · not deployed
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── 04 · CAMPUSTRUST ─────────────────────────────────── -->
-        <article class="card reveal" style="--i:1" aria-labelledby="p-campustrust">
-          <div class="card-head">
-            <span class="card-index">04 · Mobile</span>
-            <span class="verify-badge">
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              SECURITY RULES &amp; DATA INTEGRITY
-            </span>
-          </div>
-
-          <div>
-            <h3 class="card-title" id="p-campustrust">CampusTrust</h3>
-            <p class="card-kicker">Trusted local service discovery for students</p>
-            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Helps students find trustworthy local service providers through reviews tied to a signed-in account that cannot be edited or deleted after posting.</p>
-          </div>
-
-          <div class="card-split">
-            <ul class="points" role="list">
-              <li><strong>Accountable reviews:</strong> every review is tied to its signed-in author.</li>
-              <li><strong>Honest ratings:</strong> 1–5 only, locked once submitted.</li>
-              <li><strong>Server-enforced:</strong> security rules run on Google's side, not in the app.</li>
-              <li><strong>Tamper-resistant profiles:</strong> only rating totals can ever change.</li>
-            </ul>
-
-            <figure class="artifact">
-              <figcaption class="artifact-cap"><span>firestore.rules · excerpt</span><span>RULES</span></figcaption>
-<pre class="code"><code><span class="c-k">match</span> /reviews/{reviewId} {
-  <span class="c-k">allow</span> create: <span class="c-k">if</span> request.auth != <span class="c-s">null</span>
-    &amp;&amp; request.resource.data.userId
-         == request.auth.uid
-    &amp;&amp; request.resource.data
-         .ratingValue &gt;= <span class="c-s">1</span>
-    &amp;&amp; request.resource.data
-         .ratingValue &lt;= <span class="c-s">5</span>;
-  <span class="c-k">allow</span> update, delete: <span class="c-k">if</span> <span class="c-s">false</span>;
-}</code></pre>
-            </figure>
-          </div>
-
-          <details class="drawer">
-            <summary>
-              <span>Inspect Architecture &amp; Validation Protocol</span>
-              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <section class="budget" aria-label="Measured impact and budgets">
-                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
-                <ul class="budget-list" role="list">
-                  <li><b>Security scope</b><span>Verified: rules cover 3 collections; client deletes denied on all 3; reviews immutable after create.</span></li>
-                  <li><b>Reliability / size</b><span>Release APK size: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> MB · cold start: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms.</span></li>
-                  <li><b>Verification · P/04</b><span>Rules unit tests (Firebase emulator) in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — no workflow yet; the bundled widget test is the Flutter template.</span></li>
-                </ul>
-              </section>
-              <dl class="notes">
-                <div><dt>Users</dt><dd>Owner-write, authenticated-read; client deletes are denied.</dd></div>
-                <div><dt>Providers</dt><dd>Public read; client create and delete denied; authenticated updates must satisfy <code>diff(resource.data).affectedKeys().hasOnly(['ratingAverage', 'ratingCount'])</code>.</dd></div>
-                <div><dt>Known limits</dt><dd>The rules restrict <em>which</em> provider fields can change, not the values written to them — aggregate integrity still depends on the client computing ratings correctly. No public store listing yet.</dd></div>
-              </dl>
-            </div>
-          </details>
-
-          <div class="card-foot">
-            <ul class="stack" role="list" aria-label="Tech stack">
-              <li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Firestore Security Rules</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="CampusTrust — GitHub repository (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
-              </a>
-              <a href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Evidence: firestore.rules on GitHub (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> firestore.rules
-              </a>
-              <!-- TODO: add verified live URL -->
-              <a href="#" class="btn btn-outlined btn-sm" aria-disabled="true"
-                 aria-label="CampusTrust — live demo not deployed yet">
-                <svg class="icon" aria-hidden="true"><use href="#i-pending"/></svg> Live Demo · not deployed
-              </a>
-            </div>
-          </div>
-        </article>
-
       </div>
     </div>
   </section>
@@ -628,7 +464,7 @@
       <header class="section-head reveal">
         <p class="mono-tag">02 — Engineering Pillars</p>
         <h2 class="section-title" id="pillars-title">How the work gets built.</h2>
-        <p class="section-lede">Four principles, each traceable to a repository above — no self-rated percentages.</p>
+        <p class="section-lede">Four principles, each traceable to shipped code — no self-rated percentages.</p>
       </header>
 
       <ol class="pillars" role="list">
@@ -648,8 +484,8 @@
             <span class="pillar-num">P/02</span>
           </div>
           <h3 class="pillar-title">Security &amp; Auth</h3>
-          <p class="pillar-text">Zero-trust validation, PostgreSQL RLS, and Firestore security rules.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship · CampusTrust</p>
+          <p class="pillar-text">Zero-trust validation, PostgreSQL Row-Level Security, and role-based access control.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship</p>
         </li>
 
         <li class="pillar reveal" style="--i:2">
@@ -658,8 +494,8 @@
             <span class="pillar-num">P/03</span>
           </div>
           <h3 class="pillar-title">Resource Performance</h3>
-          <p class="pillar-text">Bounded LRU caching, service workers, and low-bandwidth resilience.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>FlickerTV</p>
+          <p class="pillar-text">Offline-first apps, lean payloads, and budget-phone targets.</p>
+          <p class="pillar-evidence"><b>Evidence</b><br>Cadence · this site</p>
         </li>
 
         <li class="pillar reveal" style="--i:3">
@@ -770,8 +606,10 @@
           </div>
         </form>
 
-        <!-- Success state — revealed by js/contact.js after a confirmed submission -->
-        <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1" hidden>
+        <!-- Success state — a <template> is inert: not rendered, not in page text. js/contact.js
+             clones it in only after FormSubmit confirms delivery. -->
+        <template id="contact-success-tpl">
+        <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1">
           <div class="form-success-icon" aria-hidden="true">
             <svg class="icon"><use href="#i-mail-check"/></svg>
           </div>
@@ -782,6 +620,7 @@
           </p>
           <button type="button" class="btn btn-outlined" id="contact-reset">Send another message</button>
         </div>
+        </template>
       </div>
 
     </div>
@@ -810,6 +649,13 @@
             <li><a href="#projects" class="f-link">Projects</a></li>
             <li><a href="#pillars"  class="f-link">Engineering Pillars</a></li>
             <li><a href="#contact"  class="f-link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">More on GitHub</span>
+          <ul class="footer-nav" role="list">
+            <li><a href="https://github.com/Kaye-Arnold/FlickerTV" class="f-link" target="_blank" rel="noopener noreferrer">FlickerTV<span class="sr-only"> — offline-first video PWA (opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="f-link" target="_blank" rel="noopener noreferrer">CampusTrust<span class="sr-only"> — Flutter app with Firestore security rules (opens in a new tab)</span></a></li>
           </ul>
         </div>
         <div>
@@ -865,7 +711,7 @@
   <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
 
   <div class="chat-chips" id="chat-chips" aria-label="Suggested questions">
-    <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye's four flagship projects">Flagship projects</button>
+    <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye's two flagship projects">Flagship projects</button>
     <button type="button" class="chat-chip" data-chat-prompt="How does Manifest Fellowship use Row-Level Security?">How is RLS used?</button>
     <button type="button" class="chat-chip" data-chat-prompt="How does Cadence enforce its task state machine?">Cadence state machine</button>
     <button type="button" class="chat-chip" data-chat-prompt="How can I contact Kaye?">How can I contact Kaye?</button>
@@ -879,7 +725,7 @@
       <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
     </button>
   </form>
-  <p class="chat-foot" id="chat-foot">AI assistant — may be imperfect. Email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> to reach Kaye directly.</p>
+  <p class="chat-foot" id="chat-foot">Answers come from this portfolio. For anything else, email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a>.</p>
 </section>
 
 <!-- Scripts -->

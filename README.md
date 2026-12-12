@@ -13,8 +13,8 @@
 | | Pillar | Evidence |
 |---|---|---|
 | P/01 | Backend & Data — relational schema design, migrations, deterministic API boundaries | Manifest, Cadence |
-| P/02 | Security & Auth — zero-trust validation, PostgreSQL RLS, Firestore rules | Manifest, CampusTrust |
-| P/03 | Resource Performance — bounded LRU caching, service workers, low-bandwidth resilience | FlickerTV |
+| P/02 | Security & Auth — zero-trust validation, PostgreSQL Row-Level Security, role-based access control | Manifest Fellowship |
+| P/03 | Resource Performance — offline-first apps, lean payloads, budget-phone targets | Cadence · this site |
 | P/04 | Verification — state-machine tests, migration checks, reproducible validation protocols | Cadence |
 
 ## Features
@@ -32,14 +32,14 @@
 
 ## 01 // Selected Systems
 
-This repository hosts the source for my engineering portfolio, a zero-dependency static site. It features four flagship projects; the links below match the ones on the portfolio's project cards.
+This repository hosts the source for my engineering portfolio, a zero-dependency static site. It features two flagship projects, both with working live links; the links below match the ones on the portfolio's project cards.
 
 | Project | What it does | Live demo | Source & evidence |
 | :--- | :--- | :--- | :--- |
 | **Manifest Fellowship** · web | One place for a campus ministry to run events, attendance and reporting — each member, minister and admin sees only what their role allows. PostgreSQL Row-Level Security on all 15 tables (59 policies). `Next.js` `TypeScript` `Supabase` | [manifest-fellowship.vercel.app](https://manifest-fellowship.vercel.app/) | [Repo](https://github.com/Kaye-Arnold/manifest_fellowship) · [`supabase/schema.sql`](https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql) |
 | **Cadence** · Android | Voice-first daily accountability that works fully offline on budget Android phones — no account, no cloud. Task state machine enforced by SQLite triggers; unit tests and lint in CI. `Kotlin` `Jetpack Compose` `Room` `AlarmManager` | [cadence-voice-assistant.vercel.app](https://cadence-voice-assistant.vercel.app/) — release site with the [v1.0.0 APK](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0) | [Repo](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability) · [`TaskStateMachineTest.kt`](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt) · [`AppDatabase.kt`](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt) |
-| **FlickerTV** · PWA | Browse and stream public-domain films on slow 2G/3G connections, with hard caps on cache size and memory. Three service-worker cache tiers with LRU bounds. `Next.js` `TypeScript` `Service Workers` | Not deployed yet | [Repo](https://github.com/Kaye-Arnold/FlickerTV) · [`public/sw.js`](https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js) |
-| **CampusTrust** · mobile | Students find trustworthy local service providers through reviews tied to a signed-in account that can't be edited or deleted after posting. Enforced by Firestore security rules. `Flutter` `Dart` `Firebase Auth` | Not deployed yet | [Repo](https://github.com/Kaye-Arnold/campus-trust-umu) · [`firestore.rules`](https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules) |
+
+**More on GitHub** (linked from the site footer): [FlickerTV](https://github.com/Kaye-Arnold/FlickerTV), an offline-first PWA for public-domain films with bounded service-worker cache tiers, and [CampusTrust](https://github.com/Kaye-Arnold/campus-trust-umu), a Flutter app for finding trusted campus service providers, with access enforced by Firestore security rules.
 
 ---
 

@@ -24,15 +24,18 @@
 [functions]
   directory = "netlify/functions"
 
-# Keep the function source directory from being served as static content.
+# Keep build/function sources from being served as static content.
+# Unknown paths need no rule: Netlify serves /404.html with a 404 status automatically.
+# (No SPA catch-all — this is a single page, and `/* /index.html 200` would turn every
+#  mistyped URL into a soft 404 for search engines.)
 [[redirects]]
   from = "/scripts/*"
-  to = "/index.html"
+  to = "/404.html"
   status = 404
   force = true
 
 [[redirects]]
   from = "/netlify/*"
-  to = "/index.html"
+  to = "/404.html"
   status = 404
   force = true

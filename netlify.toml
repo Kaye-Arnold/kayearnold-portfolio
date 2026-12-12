@@ -12,11 +12,25 @@
 [build]
   base = "."
   publish = "."
+  # Rewrites the canonical origin in index.html / robots.txt / sitemap.xml /
+  # chat.mjs from SITE_URL below. Pure Node, no dependencies, no bundling.
+  command = "node scripts/apply-site-url.mjs"
+
+[build.environment]
+  # Canonical public origin — the ONE string to change for a custom domain.
+  # (Values in this file take precedence over the Netlify UI.)
+  SITE_URL = "https://kayearnold-portfolio.netlify.app"
 
 [functions]
   directory = "netlify/functions"
 
 # Keep the function source directory from being served as static content.
+[[redirects]]
+  from = "/scripts/*"
+  to = "/index.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/netlify/*"
   to = "/index.html"

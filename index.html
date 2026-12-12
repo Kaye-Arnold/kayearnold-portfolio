@@ -8,10 +8,34 @@
 
 <meta
   name="description"
-  content="Kaye Arnold — Backend &amp; Full-Stack Systems Engineer (BSc Computer Science). Authenticated, database-secured applications and resource-aware systems: PostgreSQL Row-Level Security, Firestore security rules, deterministic state machines and bounded caching."
+  content="Kaye Arnold, Backend &amp; Full-Stack Systems Engineer (BSc CS). Builds secure, reliable web and mobile apps that keep working on slow connections and budget phones."
 >
+<meta name="author" content="Kaye Arnold">
 
+<!-- Absolute URLs in this file are rewritten at deploy time from SITE_URL (netlify.toml)
+     by scripts/apply-site-url.mjs — change the domain there, not here. -->
 <link rel="canonical" href="https://kayearnold-portfolio.netlify.app/">
+
+<!-- Link previews (LinkedIn, Slack, ATS, X) -->
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Kaye Arnold — Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kayearnold-portfolio.netlify.app/">
+<meta property="og:title" content="Kaye Arnold | Backend &amp; Full-Stack Systems Engineer">
+<meta property="og:description" content="Secure, reliable web and mobile apps that keep working on slow connections and budget phones. Open to roles · Uganda / Remote.">
+<meta property="og:image" content="https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg">
+<meta property="og:image:width" content="562">
+<meta property="og:image:height" content="585">
+<meta property="og:image:alt" content="Portrait of Kaye Arnold">
+<meta property="profile:first_name" content="Kaye">
+<meta property="profile:last_name" content="Arnold">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@SoftDev_Kaye">
+<meta name="twitter:creator" content="@SoftDev_Kaye">
+<meta name="twitter:title" content="Kaye Arnold | Backend &amp; Full-Stack Systems Engineer">
+<meta name="twitter:description" content="Secure, reliable web and mobile apps that keep working on slow connections and budget phones. Open to roles · Uganda / Remote.">
+<meta name="twitter:image" content="https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg">
+<meta name="twitter:image:alt" content="Portrait of Kaye Arnold">
 
 <meta
   name="google-site-verification"
@@ -56,6 +80,7 @@
   "name": "Kaye Arnold",
   "alternateName": "KayeArnold",
   "jobTitle": "Backend & Full-Stack Systems Engineer",
+  "description": "Builds secure, reliable web and mobile apps that keep working on slow connections and budget phones.",
   "url": "https://kayearnold-portfolio.netlify.app/",
   "image": "https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg",
   "email": "mailto:contact.ArnoldDev@proton.me",
@@ -93,6 +118,7 @@
   <symbol id="i-mail-check" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="m3 7 9 6 9-6"/><path d="m15 18 2 2 4-4"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10.5 12.5 9 14l1.5 1.5M13.5 12.5 15 14l-1.5 1.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -161,11 +187,11 @@
         <p class="mono-tag rise" style="--i:0">BACKEND &amp; FULL-STACK SYSTEMS ENGINEER</p>
 
         <h1 class="hero-headline rise" id="hero-title" style="--i:1">
-          Authenticated, database-secured applications and resource-aware systems—built to be <em>tested, measured, and verified.</em>
+          I build secure, reliable web and mobile apps that <em>keep working on slow connections and budget phones.</em>
         </h1>
 
         <p class="hero-sub rise" style="--i:2">
-          <span class="hero-cred">BSc Computer Science</span><span class="hero-sep" aria-hidden="true"> · </span>Focused on trust boundaries, deterministic state, and constrained-environment performance.
+          <span class="hero-cred">BSc Computer Science</span><span class="hero-sep" aria-hidden="true"> · </span>Authenticated, database-secured systems—built to be tested, measured, and verified.
         </p>
 
         <div class="hero-btns rise" style="--i:3">
@@ -173,16 +199,37 @@
             Inspect Systems
             <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
           </a>
+          <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
+             aria-label="LinkedIn profile (opens in a new tab)">
+            LinkedIn
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
           <a href="https://github.com/Kaye-Arnold/" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
              aria-label="GitHub profile (opens in a new tab)">
             GitHub
             <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
-          <a href="mailto:contact.ArnoldDev@proton.me" class="btn btn-outlined"
+        </div>
+
+        <!-- Recruiter quick path: the address is visible, mail-to on click, one-tap copy (JS). -->
+        <div class="hero-contact rise" style="--i:4">
+          <a href="mailto:contact.ArnoldDev@proton.me" class="hero-email"
              aria-label="Email Kaye at contact.ArnoldDev@proton.me">
-            Email
-            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail-check"/></svg>
+            contact.ArnoldDev@proton.me
           </a>
+          <button type="button" class="btn btn-text btn-sm copy-email" data-copy="contact.ArnoldDev@proton.me" hidden>
+            <svg class="icon copy-icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="icon copied-icon" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="copy-label">Copy email</span>
+          </button>
+          <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+          <!-- TODO: add assets/docs/Kaye-Arnold-Resume.pdf, then uncomment:
+          <a href="assets/docs/Kaye-Arnold-Resume.pdf" class="btn btn-text btn-sm" download
+             aria-label="Download résumé (PDF)">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Download Résumé (PDF)
+          </a>
+          -->
         </div>
       </div>
 
@@ -208,8 +255,8 @@
         <p class="mono-tag">01 — Systems</p>
         <h2 class="section-title" id="projects-title">Four flagship systems.<br>Inspect the evidence.</h2>
         <p class="section-lede">
-          Every claim links to the source file that proves it. Deeper notes and known limits sit
-          behind each validation drawer.
+          Each project opens with what it does and who it helps. Engineers: every validation drawer
+          holds the architecture, budgets, test evidence and known limits — linked to source.
         </p>
       </header>
 
@@ -228,14 +275,15 @@
           <div>
             <h3 class="card-title" id="p-manifest">Manifest Fellowship</h3>
             <p class="card-kicker">Campus ministry operations &amp; reporting platform</p>
+            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Gives a campus ministry one place to run events, attendance and reporting — and each member, minister and admin sees only what their role allows.</p>
           </div>
 
           <div class="card-split">
             <ul class="points" role="list">
-              <li>Authorization enforced inside PostgreSQL, not only in the UI.</li>
-              <li>Row-Level Security enabled on all 15 schema tables.</li>
-              <li>Policies resolve roles via <code>get_my_role()</code> keyed on <code>auth.uid()</code>.</li>
-              <li>Three <code>CHECK</code>-constrained roles; only admins can change roles.</li>
+              <li><strong>Private by default:</strong> database-level access rules guard all 15 tables.</li>
+              <li><strong>Role-scoped workspaces</strong> for members, ministers and admins.</li>
+              <li><strong>No self-promotion:</strong> only an admin can change anyone's role.</li>
+              <li><strong>Drafts stay hidden:</strong> visitors see published public events only.</li>
             </ul>
 
             <figure class="artifact">
@@ -276,6 +324,14 @@
               <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
             </summary>
             <div class="drawer-body">
+              <section class="budget" aria-label="Measured impact and budgets">
+                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
+                <ul class="budget-list" role="list">
+                  <li><b>Security &amp; scale</b><span>Verified count: 15 tables, RLS enabled on 15 / 15, governed by 59 policies in <a href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener noreferrer">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
+                  <li><b>Reliability / speed</b><span>p95 response time: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms · initial payload: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> KB gzipped.</span></li>
+                  <li><b>Verification · P/04</b><span>Automated RLS policy tests in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — the repository has no workflow yet; policies are verified by schema inspection.</span></li>
+                </ul>
+              </section>
               <dl class="notes">
                 <div><dt>Scope</dt><dd>Events, announcements, attendance and outreach reporting, testimonies, finance, transport and media — a public site in front, role-gated workspaces behind it.</dd></div>
                 <div><dt>Row filtering</dt><dd>Public events are readable only when <code>visibility = 'public'</code> and <code>status = 'published'</code>; schedule items are filtered by audience (public / members / ministers).</dd></div>
@@ -319,14 +375,15 @@
           <div>
             <h3 class="card-title" id="p-cadence">Cadence: Voice-First Daily Accountability</h3>
             <p class="card-kicker">Offline-first Android app + Next.js release site</p>
+            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Helps people keep daily commitments through spoken check-ins and reminders that work fully offline on budget Android phones — no account, no cloud.</p>
           </div>
 
           <div class="card-split">
             <ul class="points" role="list">
-              <li>One state-machine object is the single source of transitions.</li>
-              <li>SQLite triggers abort invalid transitions, reinstalled on every open.</li>
-              <li>Database rejects completion unless a report is attached.</li>
-              <li>Fully on-device: Room, local alarms, no internet permission.</li>
+              <li><strong>Private and offline:</strong> no account, no cloud, no internet permission.</li>
+              <li><strong>Reminders recover</strong> after reboots, time-zone changes and app updates.</li>
+              <li><strong>Data stays consistent:</strong> the database rejects invalid task changes.</li>
+              <li><strong>Checked automatically:</strong> unit tests and lint run on every push.</li>
             </ul>
 
             <figure class="artifact">
@@ -354,8 +411,17 @@
               <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
             </summary>
             <div class="drawer-body">
+              <section class="budget" aria-label="Measured impact and budgets">
+                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
+                <ul class="budget-list" role="list">
+                  <li><b>Network &amp; privacy</b><span>Verified: no <code>INTERNET</code> permission declared in the app manifest — the core loop runs entirely on-device.</span></li>
+                  <li><b>Data integrity</b><span>Room schema v4 · 3 migrations · 3 integrity triggers that abort invalid writes.</span></li>
+                  <li><b>Reliability / speed</b><span>Cold start on TECNO POP 7: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms · reminder delivery rate: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> % — measured per the device validation protocol.</span></li>
+                  <li><b>Verification · P/04</b><span>CI on every push and pull request runs unit tests and lint: <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener noreferrer">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>. Migration tests run on device, not yet in CI.</span></li>
+                </ul>
+              </section>
               <dl class="notes">
-                <div><dt>Database guards</dt><dd>Room schema v4 with migrations 1→2, 2→3, 3→4. Three triggers — <code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code> — <code>RAISE(ABORT)</code> on violations and are installed in <code>onOpen</code>.</dd></div>
+                <div><dt>Database guards</dt><dd>Room schema v4, reached through three versioned migrations (v1 to v4). Three triggers — <code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code> — <code>RAISE(ABORT)</code> on violations and are installed in <code>onOpen</code>.</dd></div>
                 <div><dt>Tests</dt><dd><code>TaskStateMachineTest</code> covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped, and explicit recovery edges. Migration and reliability tests run on device.</dd></div>
                 <div><dt>Voice &amp; delivery</dt><dd>On-device speech and TTS only when the device provides them; typing is always available. The notification — not TTS — is the delivery mechanism.</dd></div>
                 <div><dt>Scheduling</dt><dd><code>AlarmManager</code> exact alarms with an inexact fallback; the receiver atomically claims each scheduled instant, and alarms reconcile after boot, time-zone change and package update.</dd></div>
@@ -402,14 +468,15 @@
           <div>
             <h3 class="card-title" id="p-flickertv">FlickerTV</h3>
             <p class="card-kicker">Resource-aware PWA for public-domain cinema</p>
+            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Lets viewers browse and stream public-domain films on slow 2G/3G connections, with hard caps on the storage and memory it may use.</p>
           </div>
 
           <div class="card-split">
             <ul class="points" role="list">
-              <li>Three service-worker cache tiers, each with an explicit strategy.</li>
-              <li>Poster and API caches are LRU-bounded at 200 and 50 entries.</li>
-              <li>Video streams bypass the service worker; a memory manager owns blobs.</li>
-              <li>2G/3G connections swap autoplay video for static posters.</li>
+              <li><strong>Built for 2G/3G:</strong> slow links get posters instead of autoplay.</li>
+              <li><strong>Opens offline:</strong> the app shell is cached on first visit.</li>
+              <li><strong>Bounded footprint:</strong> capped caches protect budget-phone storage.</li>
+              <li><strong>No video hoarding:</strong> playback memory is released after use.</li>
             </ul>
 
             <figure class="artifact">
@@ -429,6 +496,14 @@
               <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
             </summary>
             <div class="drawer-body">
+              <section class="budget" aria-label="Measured impact and budgets">
+                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
+                <ul class="budget-list" role="list">
+                  <li><b>Configured budgets</b><span>Poster cache 200 entries · API cache 50 entries · 10 s network timeout · 512 MB memory ceiling (limits in source, not measurements).</span></li>
+                  <li><b>Reliability / speed</b><span>Initial payload: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> KB gzipped · LCP on throttled 3G: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> s.</span></li>
+                  <li><b>Verification · P/04</b><span>Automated tests in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — the only workflow today is a scheduled catalog ingest, not a test run.</span></li>
+                </ul>
+              </section>
               <dl class="notes">
                 <div><dt>Memory bound</dt><dd><code>VideoCacheManager</code> ties chunk lifetime to the video element through a <code>WeakMap</code>, calls <code>URL.revokeObjectURL()</code> on consumption, and enforces a 512&nbsp;MB resident ceiling with LRU eviction.</dd></div>
                 <div><dt>Delivery</dt><dd>Statically exported Next.js build, deployable to any CDN; film data comes from the Internet Archive API with no key required.</dd></div>
@@ -472,14 +547,15 @@
           <div>
             <h3 class="card-title" id="p-campustrust">CampusTrust</h3>
             <p class="card-kicker">Trusted local service discovery for students</p>
+            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Helps students find trustworthy local service providers through reviews tied to a signed-in account that cannot be edited or deleted after posting.</p>
           </div>
 
           <div class="card-split">
             <ul class="points" role="list">
-              <li>Trust enforced server-side by Firestore rules, never by client code.</li>
-              <li>Creating a review requires auth; author UID must match <code>userId</code>.</li>
-              <li>Ratings bounded to 1–5; reviews are immutable after submission.</li>
-              <li>Provider updates limited to two rating fields via <code>affectedKeys()</code>.</li>
+              <li><strong>Accountable reviews:</strong> every review is tied to its signed-in author.</li>
+              <li><strong>Honest ratings:</strong> 1–5 only, locked once submitted.</li>
+              <li><strong>Server-enforced:</strong> security rules run on Google's side, not in the app.</li>
+              <li><strong>Tamper-resistant profiles:</strong> only rating totals can ever change.</li>
             </ul>
 
             <figure class="artifact">
@@ -503,6 +579,14 @@
               <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
             </summary>
             <div class="drawer-body">
+              <section class="budget" aria-label="Measured impact and budgets">
+                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
+                <ul class="budget-list" role="list">
+                  <li><b>Security scope</b><span>Verified: rules cover 3 collections; client deletes denied on all 3; reviews immutable after create.</span></li>
+                  <li><b>Reliability / size</b><span>Release APK size: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> MB · cold start: <span class="todo">[TODO: INSERT VERIFIED METRIC]</span> ms.</span></li>
+                  <li><b>Verification · P/04</b><span>Rules unit tests (Firebase emulator) in CI: <span class="todo">[TODO: ADD CI WORKFLOW]</span> — no workflow yet; the bundled widget test is the Flutter template.</span></li>
+                </ul>
+              </section>
               <dl class="notes">
                 <div><dt>Users</dt><dd>Owner-write, authenticated-read; client deletes are denied.</dd></div>
                 <div><dt>Providers</dt><dd>Public read; client create and delete denied; authenticated updates must satisfy <code>diff(resource.data).affectedKeys().hasOnly(['ratingAverage', 'ratingCount'])</code>.</dd></div>

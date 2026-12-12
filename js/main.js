@@ -150,3 +150,52 @@ document.addEventListener('click', (e) => {
   const link = e.target.closest('a[aria-disabled="true"]');
   if (link) e.preventDefault();
 });
+
+/* ================================================================
+   COPY EMAIL — recruiter quick path
+   The button ships `hidden`; it is revealed only where the async
+   Clipboard API is available (secure context), so it never appears
+   as a dead control. The mailto link beside it always works.
+================================================================ */
+(function initCopyEmail() {
+  const btn = document.querySelector('.copy-email');
+  if (!btn || !navigator.clipboard || !window.isSecureContext) return;
+  const label  = btn.querySelector('.copy-label');
+  const status = document.getElementById('copy-status');
+  let timer;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.classList.add('is-copied');
+      label.textContent = 'Copied';
+      if (status) status.textContent = 'Email address copied to clipboard.';
+    } catch (_) {
+      label.textContent = 'Copy failed — use the link';
+      if (status) status.textContent = 'Could not copy. Use the email link instead.';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      btn.classList.remove('is-copied');
+      label.textContent = 'Copy email';
+      if (status) status.textContent = '';
+    }, 2400);
+  });
+})();
+
+/* ================================================================
+   VALIDATION DRAWERS — native <details>/<summary>
+   <summary> already exposes expanded/collapsed state to assistive
+   tech and toggles with Enter/Space, so no ARIA role is added (a
+   disclosure is not a dialog). Enhancement: Escape closes the drawer
+   that contains focus and returns focus to its summary.
+================================================================ */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const drawer = document.activeElement && document.activeElement.closest('details.drawer[open]');
+  if (!drawer) return;
+  e.preventDefault();
+  drawer.open = false;
+  const summary = drawer.querySelector('summary');
+  if (summary) summary.focus({ preventScroll: false });
+});

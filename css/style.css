@@ -378,7 +378,8 @@ html.light .theme-icon-moon { display: inline-block; }
 .btn-outlined { border-color: var(--outline); color: var(--on-surface); }
 .btn-outlined:hover { border-color: var(--on-surface-variant); }
 .btn-tonal    { background: var(--primary-container); color: var(--on-primary-container); }
-.btn-text     { color: var(--primary); padding-inline: var(--space-4); }
+.btn-text     { color: var(--primary); background: transparent; border-color: transparent; padding-inline: var(--space-4); }
+.btn-text:hover { background: var(--state-hover); }
 
 .btn-sm { min-height: 48px; padding: 0 var(--space-4); font-size: var(--label-m); }
 .btn-file { border-color: var(--outline-variant); color: var(--on-surface); font-family: var(--font-mono); font-weight: var(--weight-medium); letter-spacing: 0; }
@@ -683,6 +684,29 @@ html.light .theme-icon-moon { display: inline-block; }
 .hero-sep { color: var(--on-surface-variant); }
 
 .hero-btns { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-3); }
+
+/* Recruiter quick path — visible address, mail-to, one-tap copy */
+.hero-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin-top: calc(var(--space-2) * -1); }
+.hero-email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  font-family: var(--font-mono);
+  font-size: var(--label-m);
+  color: var(--on-surface);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.hero-email .icon { width: 18px; height: 18px; color: var(--on-surface-variant); }
+.hero-email:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.copy-email .copied-icon { display: none; }
+@media (max-width: 399px) {
+  .hero-email .icon { display: none; }       /* keeps address + Copy on one row at 360px */
+  .copy-email { padding-inline: var(--space-3); }
+}
+.copy-email.is-copied .copy-icon { display: none; }
+.copy-email.is-copied .copied-icon { display: inline-block; color: var(--tertiary); }
 @media (max-width: 479px) {
   .hero-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
   .hero-btns .btn:first-child { grid-column: 1 / -1; }
@@ -762,6 +786,16 @@ html.light .theme-icon-moon { display: inline-block; }
   color: var(--on-surface);
 }
 .card--wide .card-title { font-size: var(--headline-m); }
+/* Problem & Outcome — plain-language lead for non-technical readers */
+.card-outcome {
+  margin-top: var(--space-3);
+  max-width: 70ch;
+  font-size: var(--body-m);
+  line-height: 1.6;
+  color: var(--on-surface);
+}
+.points strong { font-weight: var(--weight-bold); color: var(--on-surface); }
+
 .card-kicker {
   margin-top: 4px;
   font-size: var(--body-s);
@@ -951,6 +985,46 @@ code,
     transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete;
   }
   .drawer[open]::details-content { block-size: auto; }
+}
+
+/* Measured Impact & Budgets — engineer layer, inside the drawer */
+.budget {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--outline-variant);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--shape-m);
+  background: var(--artifact-surface);
+}
+.budget-title {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--label-s);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.budget-list { display: grid; gap: var(--space-3); list-style: none; }
+.budget-list li { display: grid; gap: 2px; font-size: var(--body-s); line-height: 1.6; }
+@container card (min-width: 640px) {
+  .budget-list li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-4); }
+}
+.budget-list b { font-weight: var(--weight-bold); color: var(--on-surface); }
+.budget-list span { color: var(--on-surface-variant); }
+.budget-list a { color: var(--primary); font-weight: var(--weight-medium); text-underline-offset: 3px; }
+
+/* Author placeholders — deliberately conspicuous until replaced */
+.todo {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px dashed var(--primary);
+  border-radius: var(--shape-xs);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--primary);
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .notes { display: grid; gap: var(--space-4); }

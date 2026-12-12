@@ -73,3 +73,13 @@ Even a static portfolio handles untrusted input and secret API credentials. All 
 │   ├─ Enforces rate limits & portfolio-scoped context                 │
 │   └─ Graceful Degradation: Fails over to direct email on quota/error │
 └──────────────────────────────────────────────────────────────────────┘
+
+## Custom domain (one-string change)
+All absolute URLs (canonical, Open Graph / Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, assistant facts) are rewritten at deploy time by `scripts/apply-site-url.mjs` from a single setting in `netlify.toml`:
+
+```toml
+[build.environment]
+  SITE_URL = "https://kayearnold-portfolio.netlify.app"   # ← change only this
+```
+
+Source files keep the default origin, so the site still works unbuilt on any static host. The script validates the value (bare `https://` origin) and fails the deploy on anything else.

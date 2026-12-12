@@ -72,10 +72,10 @@ const BUSY_REPLY =
 const PORTFOLIO_FACTS = `
 IDENTITY & POSITIONING
 - Name: Kaye Arnold (site brand "KayeArnold"). Role on the site: Backend & Full-Stack Systems Engineer.
-- Headline: "Authenticated, database-secured applications and resource-aware systems—built to be tested, measured, and verified."
+- Headline: "I build secure, reliable web and mobile apps that keep working on slow connections and budget phones."
+- Technical summary (site copy): "Authenticated, database-secured systems—built to be tested, measured, and verified."
 - Education: BSc Computer Science.
 - Availability (hero caption): "Open to roles · Uganda / Remote" — based in Uganda, open to remote work.
-- Focus (site copy): "Focused on trust boundaries, deterministic state, and constrained-environment performance."
 - Core positioning: backend & full-stack systems engineering, security/authorization, and resource-aware performance.
 - Availability (exact site copy): "Open to Backend, Full-Stack & Systems Engineering roles and technical collaborations."
 
@@ -88,7 +88,7 @@ ENGINEERING PILLARS (as listed on the site — there are no self-rated skill per
 FLAGSHIP PROJECTS (the only four featured on the site, in this order)
 1. Manifest Fellowship — campus ministry operations & reporting platform (web). Badge: "RBAC & RLS VERIFIED". Stack: Next.js, TypeScript, Supabase, PostgreSQL RLS.
    - Runs a campus ministry's operations: events, announcements, attendance and outreach reporting, testimonies, finance, transport and media, with a public site and role-gated workspaces.
-   - Authorization is enforced in PostgreSQL: Row-Level Security is enabled on all 15 tables; policies resolve the caller's role via a get_my_role() helper keyed on auth.uid().
+   - Authorization is enforced in PostgreSQL: Row-Level Security is enabled on all 15 tables, governed by 59 policies in supabase/schema.sql; policies resolve the caller's role via a get_my_role() helper keyed on auth.uid().
    - Three roles (member, minister, admin) constrained by a CHECK constraint. Users cannot change their own role; only admins can. Ministers and admins can file attendance reports; admins manage events and schedules; audience-scoped content (public / members / ministers) is filtered at the row level. Published public events are readable by everyone.
    - Live demo: https://manifest-fellowship.vercel.app/ — Source: https://github.com/Kaye-Arnold/manifest_fellowship
 2. Cadence: Voice-First Daily Accountability — offline-first Android app plus a Next.js release site. Badge: "VOICE PIPELINE & STATE INTEGRITY". Stack: Kotlin, Jetpack Compose, Room, AlarmManager, Next.js.
@@ -96,6 +96,7 @@ FLAGSHIP PROJECTS (the only four featured on the site, in this order)
    - Voice: uses on-device speech recognition and text-to-speech only when the device provides them; typing is always available. TTS initialization is time-boxed and is not the delivery mechanism — the notification is.
    - Task state machine (TaskStateMachine.kt, single source of truth): PENDING → IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS → COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED → PENDING (reopen); SNOOZED and RESCHEDULED → IN_PROGRESS or SKIPPED (explicit recovery edges).
    - Database guards (AppDatabase.kt): Room schema version 4 with migrations 1→2, 2→3 and 3→4. Three SQLite triggers — tasks_initial_status (new tasks must start PENDING), tasks_complete_report (completion is rejected unless a report is attached) and tasks_valid_transition (mirrors the state machine) — RAISE(ABORT) on violations and are reinstalled every time the database opens. A compare-and-set DAO rejects stale UI writes.
+   - CI: the GitHub Actions workflow .github/workflows/release-apk.yml runs unit tests and lint on every push and pull request; on-device migration tests are not part of CI.
    - Tests: TaskStateMachineTest covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped tasks, and the recovery edges; there are also on-device migration and reliability tests and a reminder dispatcher unit test.
    - Scheduling: AlarmManager exact alarms with an inexact fallback; the alarm receiver atomically claims each scheduled instant so duplicate or stale alarms cannot double-fire; alarms are reconciled on boot, time/timezone change and package update. Reminder outcome states: PENDING → CLAIMED → SUBMITTED or UNAVAILABLE, with RECOVERY for interrupted claims and MISSED outside the grace window.
    - Honesty note from the repo: delivery is not guaranteed under aggressive OEM battery management, and performance targets are explicitly marked as not yet proven; the repo includes a device-validation protocol.

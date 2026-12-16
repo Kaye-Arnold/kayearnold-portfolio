@@ -22,7 +22,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import {
   ROOT, CONTENT_FILE, FACTS_FILE, PAGE_FILE,
-  loadContent, makeContext, renderAll, applyRegions, imageSizeFromBuffer,
+  loadContent, makeContext, renderAll, applyRegions, imageSizeFromBuffer, fmtDate,
 } from './build-content.mjs';
 
 const failures = [];
@@ -210,6 +210,7 @@ async function checkPage(c, page) {
   if (!page.includes(`mailto:${c.identity.email}`)) fail(W, 'contact email not linked');
   for (const u of Object.values(c.identity.socials)) if (!page.includes(`href="${u}"`)) fail(W, `social link ${u} missing`);
   if (!page.includes(String(c.identity.education.classOf)) || !page.includes(c.identity.education.institution)) fail(W, 'education line (institution + class year) missing');
+  if (!page.includes(`Facts verified ${fmtDate(c.verifiedOn)}`)) fail(W, `footer must say "Facts verified ${fmtDate(c.verifiedOn)}" (verifiedOn in the JSON)`);
   if (!/Gemini/.test(page.slice(page.indexOf('id="chat-panel"')))) fail(W, 'assistant panel must disclose that questions go to Google Gemini');
   const ld = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   if (!ld) fail(W, 'JSON-LD missing');

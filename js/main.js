@@ -101,14 +101,21 @@ const sections = document.querySelectorAll('main section[id]');
 const dLinks   = document.querySelectorAll('.nav-link');
 const mLinks   = document.querySelectorAll('.mob-link');
 
+// Several sections can overlap the observation band at once (e.g. the end of
+// one and the start of the next); the one covering more of the band wins, so
+// exactly one link is highlighted.
+const inBand = new Map(); // section id → px of the band it covers
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const targetHref = '#' + entry.target.id;
-      [...dLinks, ...mLinks].forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === targetHref);
-      });
-    }
+    if (entry.isIntersecting) inBand.set(entry.target.id, entry.intersectionRect.height);
+    else inBand.delete(entry.target.id);
+  });
+  let bestId = null, best = -1;
+  inBand.forEach((h, id) => { if (h > best) { best = h; bestId = id; } });
+  if (!bestId) return;
+  const targetHref = '#' + bestId;
+  [...dLinks, ...mLinks].forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === targetHref);
   });
 }, { rootMargin: '-35% 0px -60% 0px' });
 

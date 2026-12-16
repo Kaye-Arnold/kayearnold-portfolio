@@ -8,7 +8,6 @@ Web and mobile apps built for real phones and patchy networks.
 [![Live site](https://img.shields.io/badge/LIVE-kayearnold--portfolio.netlify.app-0b0d0a?style=for-the-badge&logo=netlify&logoColor=c8f05a)](https://kayearnold-portfolio.netlify.app/)
 [![GitHub](https://img.shields.io/badge/GITHUB-@Kaye--Arnold-0b0d0a?style=for-the-badge&logo=github&logoColor=c8f05a)](https://github.com/Kaye-Arnold)
 [![Email](https://img.shields.io/badge/EMAIL-contact.ArnoldDev@proton.me-0b0d0a?style=for-the-badge&logo=protonmail&logoColor=c8f05a)](mailto:contact.ArnoldDev@proton.me)
-[![check](https://github.com/Kaye-Arnold/kayearnold-portfolio/actions/workflows/check.yml/badge.svg)](https://github.com/Kaye-Arnold/kayearnold-portfolio/actions/workflows/check.yml)
 
 </div>
 
@@ -43,7 +42,7 @@ content/portfolio.json          ← the ONE place facts live (projects, releases
         ├─ scripts/build-content.mjs ──▶ index.html   (regions between <!-- @generated:… --> markers)
         │                             ──▶ netlify/functions/portfolio-facts.mjs (assistant facts)
         │
-        └─ scripts/check.mjs  ← runs in the Netlify build and in GitHub Actions
+        └─ scripts/check.mjs  ← runs in the Netlify build (and in GitHub Actions once the workflow is enabled)
              • JSON shape + invariants (release history, hero numbers vs the data behind them)
              • drift: committed index.html / facts == render(JSON)
              • HTML sanity: duplicate ids, dangling #anchors, img alt/width/height, missing files,
@@ -70,6 +69,17 @@ markers and are never touched by the generator.
 | `assets/docs/Kaye-Arnold-CV.pdf` | A **Download CV** button appears in the hero and the recruiter summary (re-run `build-content`). |
 | `assets/projects/<name>-light.webp` referenced as `lightSrc` on a screenshot | The light render is shown when the visitor picks the light theme (Cadence ships both). |
 | `identity.portrait` in `portfolio.json` | The portrait appears in the hero; remove the key to drop it. |
+
+### GitHub Actions (one manual step)
+
+The CI workflow is kept at `scripts/ci/check.workflow.yml` because the integration that opened the
+pull request may not create files under `.github/workflows/`. To enable it:
+
+```
+git mv scripts/ci/check.workflow.yml .github/workflows/check.yml
+```
+
+It runs `node scripts/check.mjs` on every push and pull request.
 
 ## Runtime
 

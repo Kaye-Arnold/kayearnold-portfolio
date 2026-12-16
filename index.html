@@ -78,7 +78,7 @@
 ================================================================== -->
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Kaye Arnold, back to top">
+    <a class="brand" href="#top" title="Back to top">
       <span class="brand-mark" aria-hidden="true">KA</span>
       <span class="brand-name">Kaye Arnold</span>
     </a>
@@ -205,24 +205,24 @@
         </header>
         <div class="case-body">
           <div class="case-main">
-            <section class="case-block" aria-labelledby="manifest-problem">
-              <h4 id="manifest-problem">Problem</h4>
+            <div class="case-block">
+              <h4>Problem</h4>
               <p>A campus ministry runs events, schedules, attendance, outreach and finance reporting with volunteers in different roles. The data is sensitive (finance, follow-up and prayer records), so the hard problem is not the CRUD; it is making sure every row is readable and writable only by the roles that should see it, enforced somewhere the client cannot bypass.</p>
-            </section>
-            <section class="case-block" aria-labelledby="manifest-users">
-              <h4 id="manifest-users">Users</h4>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
               <p>Three roles: members, ministers and admins. Members read published public content; ministers and admins file attendance reports; only admins manage events and schedules or change anyone&#39;s role.</p>
-            </section>
-            <section class="case-block" aria-labelledby="manifest-constraints">
-              <h4 id="manifest-constraints">Constraints</h4>
+            </div>
+            <div class="case-block">
+              <h4>Constraints</h4>
               <ul class="constraints">
                 <li>Authorization must hold even when the Next.js layer is bypassed and PostgREST is called directly.</li>
                 <li>Three roles, no self-escalation, one shared database behind a public site and private workspaces.</li>
                 <li>Hosted on free tiers (Vercel Hobby, Supabase), so the design cannot rely on always-on infrastructure.</li>
               </ul>
-            </section>
-            <section class="case-block" aria-labelledby="manifest-decisions">
-              <h4 id="manifest-decisions">Decisions, linked to the code</h4>
+            </div>
+            <div class="case-block">
+              <h4>Decisions, linked to the code</h4>
               <ol class="decisions">
                 <li>
                   <strong>Authorization lives in PostgreSQL, not in the app</strong>
@@ -245,9 +245,9 @@
                   <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/package.json" target="_blank" rel="noopener">package.json<span class="sr-only"> (opens in a new tab)</span></a>
                 </li>
               </ol>
-            </section>
-            <section class="case-block" aria-labelledby="manifest-validated">
-              <h4 id="manifest-validated">What was actually validated</h4>
+            </div>
+            <div class="case-block">
+              <h4>What was actually validated</h4>
               <ul class="checks">
                 <li class="check check--verified">
                   <span class="check-mark" aria-hidden="true"></span>
@@ -264,19 +264,19 @@
                 </li>
               </ul>
               <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
-            </section>
-            <section class="case-block case-block--limits" aria-labelledby="manifest-limits">
-              <h4 id="manifest-limits">Known limits</h4>
+            </div>
+            <div class="case-block case-block--limits">
+              <h4>Known limits</h4>
               <ul>
                 <li>The live landing page still shows placeholder impact counters and contact details.</li>
                 <li>Free-tier Supabase pauses idle databases, which can take the demo&#39;s sign-in offline until it is resumed.</li>
                 <li>Next: RLS policy tests that assert each role&#39;s allowed and denied operations.</li>
               </ul>
-            </section>
+            </div>
           </div>
           <aside class="case-side">
             <figure class="artifact artifact--matrix">
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0" role="group" aria-label="Role permissions enforced by Row-Level Security policies (supabase/schema.sql)">
                 <table class="matrix">
                   <thead><tr><th scope="col">Action</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr></thead>
                   <tbody>
@@ -309,25 +309,25 @@
         </header>
         <div class="case-body">
           <div class="case-main">
-            <section class="case-block" aria-labelledby="cadence-problem">
-              <h4 id="cadence-problem">Problem</h4>
+            <div class="case-block">
+              <h4>Problem</h4>
               <p>Habit apps assume a fast phone, a stable connection and an account. On a 2 GB-RAM TECNO POP 7 with intermittent data, a reminder that depends on a backend or a push service simply does not arrive. Cadence treats the phone as the whole system: local storage, local alarms, local speech.</p>
-            </section>
-            <section class="case-block" aria-labelledby="cadence-users">
-              <h4 id="cadence-users">Users</h4>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
               <p>People who want one daily loop (plan, prompt, act, report, reflect) without streak-shaming or cloud sync. The reference device is a TECNO POP 7 (Android 12, HiOS, 2 GB RAM).</p>
-            </section>
-            <section class="case-block" aria-labelledby="cadence-constraints">
-              <h4 id="cadence-constraints">Constraints</h4>
+            </div>
+            <div class="case-block">
+              <h4>Constraints</h4>
               <ul class="constraints">
                 <li>No account, no hosted database and no AI endpoint anywhere in the core loop.</li>
                 <li>Budget hardware: 2 GB RAM, Android 12 with HiOS background restrictions.</li>
                 <li>Android and OEM battery management can delay or drop alarms, so delivery cannot be assumed.</li>
                 <li>Distributed as a signed APK outside the Play Store, so every update must install in place.</li>
               </ul>
-            </section>
-            <section class="case-block" aria-labelledby="cadence-decisions">
-              <h4 id="cadence-decisions">Decisions, linked to the code</h4>
+            </div>
+            <div class="case-block">
+              <h4>Decisions, linked to the code</h4>
               <ol class="decisions">
                 <li>
                   <strong>One state machine owns every task transition</strong>
@@ -355,9 +355,9 @@
                   <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
                 </li>
               </ol>
-            </section>
-            <section class="case-block" aria-labelledby="cadence-validated">
-              <h4 id="cadence-validated">What was actually validated</h4>
+            </div>
+            <div class="case-block">
+              <h4>What was actually validated</h4>
               <ul class="checks">
                 <li class="check check--verified">
                   <span class="check-mark" aria-hidden="true"></span>
@@ -382,15 +382,15 @@
                 </li>
               </ul>
               <p class="research-note">No formal user research was conducted. The daily loop and the no-streak principle are stated design positions, not findings from a study.</p>
-            </section>
-            <section class="case-block case-block--limits" aria-labelledby="cadence-limits">
-              <h4 id="cadence-limits">Known limits</h4>
+            </div>
+            <div class="case-block case-block--limits">
+              <h4>Known limits</h4>
               <ul>
                 <li>v1.1.0 adds the INTERNET permission to stream a short brand video at startup, with a local fallback when offline; v1.0.0 declared no INTERNET permission. The core loop still runs fully offline.</li>
                 <li>The device validation protocol has not been executed yet; reminder delivery under HiOS battery management is unproven.</li>
                 <li>The screens shown are rendered from the project&#39;s HTML prototypes, not captured from a device.</li>
               </ul>
-            </section>
+            </div>
           </div>
           <aside class="case-side">
             <figure class="stage stage--phone" data-stage>
@@ -409,7 +409,7 @@
               <figcaption class="stage-caption">Interface designs rendered from the project&#39;s HTML prototypes, not device captures.</figcaption>
             </figure>
             <figure class="artifact artifact--fsm">
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0" role="group" aria-label="Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger">
                 <table class="fsm">
                   <thead><tr><th scope="col">From</th><th scope="col">Allowed next states</th></tr></thead>
                   <tbody>
@@ -450,25 +450,25 @@
         </header>
         <div class="case-body">
           <div class="case-main">
-            <section class="case-block" aria-labelledby="campustrust-problem">
-              <h4 id="campustrust-problem">Problem</h4>
+            <div class="case-block">
+              <h4>Problem</h4>
               <p>Finding a reliable fundi near campus runs on word of mouth. The product problem is discovery plus trust: profiles, ratings and reviews. The engineering problem is keeping those ratings honest when the client is a sideloaded APK that anyone can modify and point at the same Firestore database.</p>
-            </section>
-            <section class="case-block" aria-labelledby="campustrust-users">
-              <h4 id="campustrust-users">Users</h4>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
               <p>Students and residents of UMU Nkozi looking for a service; providers listed by category with a verified badge, a bio, a photo and their review history.</p>
-            </section>
-            <section class="case-block" aria-labelledby="campustrust-constraints">
-              <h4 id="campustrust-constraints">Constraints</h4>
+            </div>
+            <div class="case-block">
+              <h4>Constraints</h4>
               <ul class="constraints">
                 <li>The Flutter app talks to Firestore directly, so security rules are the only server-side enforcement.</li>
                 <li>Browsing must work without sign-in; writing a review requires Google sign-in.</li>
                 <li>Sideloaded from GitHub Releases, so updates must install in place over the previous build.</li>
                 <li>Budget phones: the first release was 50.6 MiB, so APK size became a tracked release metric.</li>
               </ul>
-            </section>
-            <section class="case-block" aria-labelledby="campustrust-decisions">
-              <h4 id="campustrust-decisions">Decisions, linked to the code</h4>
+            </div>
+            <div class="case-block">
+              <h4>Decisions, linked to the code</h4>
               <ol class="decisions">
                 <li>
                   <strong>A rating can only move the way one honest review moves it</strong>
@@ -496,9 +496,9 @@
                   <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a>
                 </li>
               </ol>
-            </section>
-            <section class="case-block" aria-labelledby="campustrust-validated">
-              <h4 id="campustrust-validated">What was actually validated</h4>
+            </div>
+            <div class="case-block">
+              <h4>What was actually validated</h4>
               <ul class="checks">
                 <li class="check check--verified">
                   <span class="check-mark" aria-hidden="true"></span>
@@ -522,14 +522,14 @@
                 </li>
               </ul>
               <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
-            </section>
-            <section class="case-block case-block--limits" aria-labelledby="campustrust-limits">
-              <h4 id="campustrust-limits">Known limits</h4>
+            </div>
+            <div class="case-block case-block--limits">
+              <h4>Known limits</h4>
               <ul>
                 <li>Repeat reviews by the same user are not yet prevented (see above).</li>
                 <li>The screens shown are design mockups with sample data; the released app may differ in detail.</li>
               </ul>
-            </section>
+            </div>
           </div>
           <aside class="case-side">
             <figure class="stage stage--phone" data-stage>
@@ -546,7 +546,7 @@
               <figcaption class="stage-caption">Design mockups with sample data; the released app may differ in detail.</figcaption>
             </figure>
             <figure class="artifact artifact--rules">
-              <div class="table-wrap">
+              <div class="table-wrap" tabindex="0" role="group" aria-label="What each Firestore collection allows (firestore.rules)">
                 <table class="rules">
                   <thead><tr><th scope="col">Collection</th><th scope="col">Read</th><th scope="col">Create</th><th scope="col">Update</th><th scope="col">Delete</th></tr></thead>
                   <tbody>

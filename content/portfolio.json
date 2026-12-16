@@ -35,6 +35,10 @@
       "route": "/cv",
       "label": "Download CV (PDF)"
     },
+    "portrait": {
+      "src": "assets/images/kaye-arnold.jpg",
+      "alt": "Portrait of Kaye Arnold"
+    },
     "tools": [
       "Kotlin",
       "Jetpack Compose",
@@ -252,19 +256,17 @@
       },
       "screenshots": {
         "kind": "web",
-        "caption": "Screens captured from a local build with no live data.",
+        "caption": "Screen captures of the public landing page and the sign-in page.",
         "items": [
           {
             "src": "assets/projects/manifest-home.webp",
-            "alt": "Manifest Fellowship public home page",
-            "tab": "Home",
-            "optional": true
+            "alt": "Manifest Fellowship public landing page: \"Reaching Every Student, One Campus at a Time\" with a Sign In button",
+            "tab": "Public site"
           },
           {
             "src": "assets/projects/manifest-login.webp",
-            "alt": "Manifest Fellowship sign-in page",
-            "tab": "Sign in",
-            "optional": true
+            "alt": "Manifest Fellowship sign-in page with Google sign-in and email and password fields",
+            "tab": "Sign in"
           }
         ]
       },
@@ -488,27 +490,37 @@
       },
       "screenshots": {
         "kind": "phone",
-        "caption": "Interface designs rendered from the project's HTML prototypes, not device captures.",
+        "caption": "Interface designs rendered from the project’s HTML prototypes in both themes, not device captures.",
         "items": [
           {
             "src": "assets/projects/cadence-today.webp",
-            "alt": "Cadence Today screen: the next move, a quick check-in and the day's scheduled tasks",
+            "lightSrc": "assets/projects/cadence-today-light.webp",
+            "alt": "Cadence Today screen: the next move \"Read 10 pages\", a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks",
             "tab": "Today"
           },
           {
             "src": "assets/projects/cadence-loop.webp",
-            "alt": "Cadence Loop screen: plan a task with a time and keep it on the phone",
+            "lightSrc": "assets/projects/cadence-loop-light.webp",
+            "alt": "Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally",
             "tab": "Loop"
           },
           {
             "src": "assets/projects/cadence-reflect.webp",
-            "alt": "Cadence Reflect screen: history and a calm review of the day",
+            "lightSrc": "assets/projects/cadence-reflect-light.webp",
+            "alt": "Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device",
             "tab": "Reflect"
           },
           {
             "src": "assets/projects/cadence-setup.webp",
-            "alt": "Cadence Setup screen: reminder and device permissions checklist",
+            "lightSrc": "assets/projects/cadence-setup-light.webp",
+            "alt": "Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist",
             "tab": "Setup"
+          },
+          {
+            "src": "assets/projects/cadence-splash.webp",
+            "lightSrc": "assets/projects/cadence-splash-light.webp",
+            "alt": "Cadence splash screen: \"Daily accountability, without the noise.\"",
+            "tab": "Splash"
           }
         ]
       }
@@ -707,23 +719,28 @@
         ]
       },
       "screenshots": {
-        "kind": "phone",
-        "caption": "Design mockups with sample data; the released app may differ in detail.",
+        "kind": "framed",
+        "caption": "Design mockups with sample providers and reviews; the released app may differ in detail.",
         "items": [
           {
             "src": "assets/projects/trust-home.webp",
-            "alt": "CampusTrust home: search for verified campus services and browse categories",
+            "alt": "CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card",
             "tab": "Home"
           },
           {
             "src": "assets/projects/trust-provider-profile.webp",
-            "alt": "CampusTrust provider profile with rating, reviews and a WhatsApp button",
+            "alt": "CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews",
             "tab": "Profile"
           },
           {
             "src": "assets/projects/trust-write-review.webp",
-            "alt": "CampusTrust write-a-review screen with a 1 to 5 star rating",
+            "alt": "CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button",
             "tab": "Review"
+          },
+          {
+            "src": "assets/projects/trust-splash.webp",
+            "alt": "CampusTrust splash screen: \"Good services. Built on trust.\" for UMU Nkozi",
+            "tab": "Splash"
           }
         ]
       }
@@ -758,6 +775,22 @@
           {
             "label": "public/sw.js",
             "url": "https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js"
+          }
+        ]
+      },
+      "screenshots": {
+        "kind": "phone",
+        "caption": "Screen captures of the settings and watchlist pages.",
+        "items": [
+          {
+            "src": "assets/projects/flicker-settings.webp",
+            "alt": "Flicker.TV settings: playback, network connection and speed, film catalog cache status and storage controls",
+            "tab": "Settings"
+          },
+          {
+            "src": "assets/projects/flicker-watchlist.webp",
+            "alt": "Flicker.TV watchlist, empty, inviting the viewer to bookmark films from the discovery feed",
+            "tab": "Watchlist"
           }
         ]
       }

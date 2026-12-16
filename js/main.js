@@ -29,6 +29,21 @@ function applyTheme(t) {
   );
 
   try { localStorage.setItem('ka-theme', t); } catch (_) { /* private browsing */ }
+  swapThemedImages(isDark);
+}
+
+/**
+ * Screens that were rendered in both themes carry data-light-src;
+ * show the variant matching the site theme. The dark file is the default
+ * in markup, so the first swap stashes it in data-dark-src.
+ * @param {boolean} isDark
+ */
+function swapThemedImages(isDark) {
+  document.querySelectorAll('img[data-light-src]').forEach((img) => {
+    if (!img.dataset.darkSrc) img.dataset.darkSrc = img.getAttribute('src');
+    const want = isDark ? img.dataset.darkSrc : img.dataset.lightSrc;
+    if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+  });
 }
 
 // Restore saved preference or fall back to dark (obsidian).

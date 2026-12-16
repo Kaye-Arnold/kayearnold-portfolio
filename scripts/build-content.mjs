@@ -102,6 +102,34 @@ export function renderHero(c, ctx) {
   ]);
 }
 
+export function renderPortrait(c, ctx) {
+  const pt = c.identity.portrait;
+  if (!pt || !ctx.assetExists(pt.src)) return '<!-- no portrait file -->';
+  const d = ctx.imageSize(pt.src);
+  return `<img class="portrait" src="${esc(pt.src)}" alt="${esc(pt.alt)}" width="${d.width}" height="${d.height}" decoding="async" fetchpriority="high">`;
+}
+
+export function renderReel(c, ctx) {
+  const items = c.projects.slice().sort((a, b) => a.order - b.order).filter((p) => p.screenshots && p.screenshots.items.length);
+  return join([
+    `<ul class="reel" aria-label="Projects">`,
+    ...items.map((p) => {
+      const it = p.screenshots.items[0];
+      const d = ctx.imageSize(it.src);
+      const light = it.lightSrc && ctx.assetExists(it.lightSrc) ? ` data-light-src="${esc(it.lightSrc)}"` : '';
+      return join([
+        `  <li class="reel-item reel-item--${esc(p.screenshots.kind)}">`,
+        `    <a href="#${esc(p.id)}">`,
+        `      <span class="reel-thumb"><img src="${esc(it.src)}"${light} alt="" width="${d.width}" height="${d.height}" loading="lazy" decoding="async"></span>`,
+        `      <span class="reel-text"><span class="reel-name">${esc(p.name)}</span><span class="reel-status">${esc(p.status.label)}</span></span>`,
+        `    </a>`,
+        `  </li>`,
+      ]);
+    }),
+    `</ul>`,
+  ]);
+}
+
 export function renderProof(c) {
   return join([
     `<ul class="proof" aria-label="Verified numbers from the work below">`,
@@ -153,17 +181,22 @@ function renderStage(p, ctx) {
   const shots = items.map((it, i) => {
     const d = dims(it.src);
     const attrs = d ? ` width="${d.width}" height="${d.height}"` : '';
-    return `    <img class="shot${i === 0 ? ' is-on' : ''}" src="${esc(it.src)}" alt="${esc(it.alt)}"${attrs} loading="lazy" decoding="async"${i === 0 ? '' : ' aria-hidden="true"'}>`;
+    const light = it.lightSrc && ctx.assetExists(it.lightSrc) ? ` data-light-src="${esc(it.lightSrc)}"` : '';
+    return `      <img class="shot${i === 0 ? ' is-on' : ''}" src="${esc(it.src)}"${light} alt="${esc(it.alt)}"${attrs} loading="lazy" decoding="async"${i === 0 ? '' : ' aria-hidden="true"'}>`;
   });
   const tabs = items.length > 1 ? join([
     `  <div class="tabs" role="group" aria-label="${esc(p.name)} screens">`,
     ...items.map((it, i) => `    <button class="tab" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" data-shot="${i}">${esc(it.tab)}</button>`),
     `  </div>`,
   ]) : '';
+  const d0 = dims(items[0].src);
+  const ratio = d0 ? `${d0.width} / ${d0.height}` : '9 / 19';
   return join([
     `<figure class="stage stage--${esc(s.kind)}" data-stage>`,
-    `  <div class="shots">`,
+    `  <div class="device" style="--ratio: ${ratio}">`,
+    `    <div class="shots">`,
     ...shots,
+    `    </div>`,
     `  </div>`,
     tabs,
     `  <figcaption class="stage-caption">${esc(s.caption)}</figcaption>`,
@@ -308,25 +341,36 @@ function renderCase(p, i, ctx) {
   ]);
 }
 
-export function renderWork(c, ctx) {
-  const featured = c.projects.filter((p) => p.featured).sort((a, b) => a.order - b.order);
-  return join(featured.map((p, i) => renderCase(p, i, ctx)));
+function renderCompactCase(p, i, ctx) {
+  const stage = renderStage(p, ctx);
+  return join([
+    `<article class="case case--compact reveal" id="${esc(p.id)}" aria-labelledby="${esc(p.id)}-title">`,
+    `  <div class="case-head">`,
+    `    <div class="case-meta">`,
+    `      <span class="case-index" aria-hidden="true">${pad2(i + 1)}</span>`,
+    `      ${statusPill(p.status)}`,
+    `      <span class="case-platform">${esc(p.platform)}</span>`,
+    `    </div>`,
+    `    <h3 class="case-title" id="${esc(p.id)}-title">${esc(p.name)}</h3>`,
+    `    <p class="case-kicker">${esc(p.kicker)}</p>`,
+    `    <p class="case-summary">${inline(p.summary)}</p>`,
+    `    <p class="case-limit">${inline(p.limits[0])}</p>`,
+    `    <ul class="stack" aria-label="Stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`,
+    `    <div class="case-links">${p.links.source ? evidenceLink(p.links.source, 'btn btn--ghost btn--sm') : ''}${p.links.evidence.map((e) => evidenceLink(e, 'evidence evidence--sm')).join('')}</div>`,
+    `  </div>`,
+    stage ? indent(stage, 2) : '',
+    `</article>`,
+  ]);
 }
 
-export function renderAlso(c) {
-  const others = c.projects.filter((p) => !p.featured).sort((a, b) => a.order - b.order);
+export function renderWork(c, ctx) {
+  const sorted = c.projects.slice().sort((a, b) => a.order - b.order);
+  const featured = sorted.filter((p) => p.featured);
+  const rest = sorted.filter((p) => !p.featured);
   return join([
-    `<ul class="also-list">`,
-    ...others.map((p) => join([
-      `  <li class="also-item" id="${esc(p.id)}">`,
-      `    <div class="also-head"><h3 class="also-title">${esc(p.name)}</h3>${statusPill(p.status)}</div>`,
-      `    <p class="also-kicker">${esc(p.kicker)}</p>`,
-      `    <p>${inline(p.summary)}</p>`,
-      `    <p class="also-limit">${inline(p.limits[0])}</p>`,
-      `    <p class="also-links">${p.links.source ? evidenceLink(p.links.source, 'btn btn--ghost btn--sm') : ''} ${p.links.evidence.map((e) => evidenceLink(e, 'evidence evidence--sm')).join(' ')}</p>`,
-      `  </li>`,
-    ])),
-    `</ul>`,
+    ...featured.map((p, i) => renderCase(p, i, ctx)),
+    rest.length ? `<h3 class="work-more" id="work-more">Also in progress</h3>` : '',
+    ...rest.map((p, i) => renderCompactCase(p, featured.length + i, ctx)),
   ]);
 }
 
@@ -428,10 +472,11 @@ export function renderFactsModule(c) {
 export const REGIONS = {
   jsonld: renderJsonLd,
   hero: renderHero,
+  portrait: renderPortrait,
+  reel: renderReel,
   proof: renderProof,
   recruiter: renderRecruiter,
   work: renderWork,
-  also: renderAlso,
   pillars: renderPillars,
   tools: renderTools,
   chips: renderChips,
@@ -492,11 +537,11 @@ export async function loadContent(root = ROOT) {
 export async function makeContext(root = ROOT, content) {
   const exists = async (rel) => access(path.join(root, rel)).then(() => true, () => false);
   const sizes = new Map();
+  const measure = async (rel) => { if (rel && !sizes.has(rel) && await exists(rel)) sizes.set(rel, imageSizeFromBuffer(await readFile(path.join(root, rel)))); };
   for (const p of content.projects) {
-    for (const it of p.screenshots?.items || []) {
-      if (await exists(it.src)) sizes.set(it.src, imageSizeFromBuffer(await readFile(path.join(root, it.src))));
-    }
+    for (const it of p.screenshots?.items || []) { await measure(it.src); await measure(it.lightSrc); }
   }
+  await measure(content.identity.portrait?.src);
   return {
     cvExists: await exists(content.identity.cv.path),
     assetExists: (rel) => sizes.has(rel),

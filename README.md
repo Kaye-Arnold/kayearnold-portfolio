@@ -27,7 +27,8 @@ from the same facts the page shows.
 
 Every case study has the same shape: **Problem → Users → Constraints → Decisions (each linked
 to the code) → What was actually validated → Known limits.** Status words are literal and the
-screenshot captions say what the images are (design renders, not device captures).
+screenshot captions say what the images are: screen captures (Manifest, Flicker.TV), prototype renders in
+both themes (Cadence) or design mockups (CampusTrust).
 
 ## How the site is built
 
@@ -62,7 +63,8 @@ markers and are never touched by the generator.
 | Path | Effect |
 | :-- | :-- |
 | `assets/docs/Kaye-Arnold-CV.pdf` | A **Download CV** button appears in the hero and the recruiter summary (re-run `build-content`). |
-| `assets/projects/manifest-home.webp`, `manifest-login.webp` | A web screenshot switcher appears on the Manifest case study (640 px wide WebP, ≤ 90 KB each). |
+| `assets/projects/<name>-light.webp` referenced as `lightSrc` on a screenshot | The light render is shown when the visitor picks the light theme (Cadence ships both). |
+| `identity.portrait` in `portfolio.json` | The portrait appears in the hero; remove the key to drop it. |
 
 ## Runtime
 
@@ -98,4 +100,5 @@ accept that `/api/chat` returns 404 locally (the UI degrades to the email fallba
 ## Licence
 
 Code: [MIT](LICENSE). Fonts: Bricolage Grotesque and Instrument Sans under the SIL Open Font
-License (see `assets/fonts/`). Project screenshots are renders from my own repositories.
+License (see `assets/fonts/`). Project screenshots, mockups and the portrait are my own; each case study's
+caption says which kind of image it is (screen capture, prototype render or design mockup).

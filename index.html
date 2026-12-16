@@ -129,24 +129,59 @@
         <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span class="hero-status-item">Open to roles</span><span class="hero-status-item">Uganda <span class="clock" id="clock" data-tz="Africa/Kampala">(UTC+3)</span></span><span class="hero-status-item">remote-friendly</span></p>
         <!-- @/generated:hero -->
       </div>
-      <div class="hero-proof">
-        <!-- @generated:proof -->
-        <ul class="proof" aria-label="Verified numbers from the work below">
-          <li class="proof-item">
-            <a href="#manifest"><span class="proof-value">15/15</span><span class="proof-label">tables under PostgreSQL Row-Level Security</span></a>
-          </li>
-          <li class="proof-item">
-            <a href="#cadence"><span class="proof-value">5</span><span class="proof-label">signed Android releases, each published with a SHA-256</span></a>
-          </li>
-          <li class="proof-item">
-            <a href="#cadence"><span class="proof-value">6</span><span class="proof-label">task states, enforced in Kotlin and again in SQLite triggers</span></a>
-          </li>
-          <li class="proof-item">
-            <a href="#campustrust"><span class="proof-value">3</span><span class="proof-label">Firestore collections with every write bounded by rules</span></a>
-          </li>
-        </ul>
-        <!-- @/generated:proof -->
+      <div class="hero-visual">
+        <!-- @generated:portrait -->
+        <img class="portrait" src="assets/images/kaye-arnold.jpg" alt="Portrait of Kaye Arnold" width="562" height="585" decoding="async" fetchpriority="high">
+        <!-- @/generated:portrait -->
       </div>
+    </div>
+    <div class="container hero-proof">
+      <!-- @generated:proof -->
+      <ul class="proof" aria-label="Verified numbers from the work below">
+        <li class="proof-item">
+          <a href="#manifest"><span class="proof-value">15/15</span><span class="proof-label">tables under PostgreSQL Row-Level Security</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#cadence"><span class="proof-value">5</span><span class="proof-label">signed Android releases, each published with a SHA-256</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#cadence"><span class="proof-value">6</span><span class="proof-label">task states, enforced in Kotlin and again in SQLite triggers</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#campustrust"><span class="proof-value">3</span><span class="proof-label">Firestore collections with every write bounded by rules</span></a>
+        </li>
+      </ul>
+      <!-- @/generated:proof -->
+    </div>
+    <div class="container hero-reel">
+      <!-- @generated:reel -->
+      <ul class="reel" aria-label="Projects">
+        <li class="reel-item reel-item--web">
+          <a href="#manifest">
+            <span class="reel-thumb"><img src="assets/projects/manifest-home.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Manifest Fellowship</span><span class="reel-status">Live on the web</span></span>
+          </a>
+        </li>
+        <li class="reel-item reel-item--phone">
+          <a href="#cadence">
+            <span class="reel-thumb"><img src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" alt="" width="448" height="884" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Cadence</span><span class="reel-status">Released</span></span>
+          </a>
+        </li>
+        <li class="reel-item reel-item--framed">
+          <a href="#campustrust">
+            <span class="reel-thumb"><img src="assets/projects/trust-home.webp" alt="" width="520" height="1019" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">CampusTrust</span><span class="reel-status">Released</span></span>
+          </a>
+        </li>
+        <li class="reel-item reel-item--phone">
+          <a href="#flickertv">
+            <span class="reel-thumb"><img src="assets/projects/flicker-settings.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Flicker.TV</span><span class="reel-status">In progress</span></span>
+          </a>
+        </li>
+      </ul>
+      <!-- @/generated:reel -->
     </div>
   </section>
 
@@ -275,6 +310,19 @@
             </div>
           </div>
           <aside class="case-side">
+            <figure class="stage stage--web" data-stage>
+              <div class="device" style="--ratio: 1280 / 800">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/manifest-home.webp" alt="Manifest Fellowship public landing page: &quot;Reaching Every Student, One Campus at a Time&quot; with a Sign In button" width="1280" height="800" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/manifest-login.webp" alt="Manifest Fellowship sign-in page with Google sign-in and email and password fields" width="1280" height="800" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
+              </div>
+              <div class="tabs" role="group" aria-label="Manifest Fellowship screens">
+                <button class="tab" type="button" aria-pressed="true" data-shot="0">Public site</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="1">Sign in</button>
+              </div>
+              <figcaption class="stage-caption">Screen captures of the public landing page and the sign-in page.</figcaption>
+            </figure>
             <figure class="artifact artifact--matrix">
               <div class="table-wrap" tabindex="0" role="group" aria-label="Role permissions enforced by Row-Level Security policies (supabase/schema.sql)">
                 <table class="matrix">
@@ -394,19 +442,23 @@
           </div>
           <aside class="case-side">
             <figure class="stage stage--phone" data-stage>
-              <div class="shots">
-                <img class="shot is-on" src="assets/projects/cadence-today.webp" alt="Cadence Today screen: the next move, a quick check-in and the day&#39;s scheduled tasks" width="640" height="1224" loading="lazy" decoding="async">
-                <img class="shot" src="assets/projects/cadence-loop.webp" alt="Cadence Loop screen: plan a task with a time and keep it on the phone" width="640" height="1224" loading="lazy" decoding="async" aria-hidden="true">
-                <img class="shot" src="assets/projects/cadence-reflect.webp" alt="Cadence Reflect screen: history and a calm review of the day" width="640" height="1224" loading="lazy" decoding="async" aria-hidden="true">
-                <img class="shot" src="assets/projects/cadence-setup.webp" alt="Cadence Setup screen: reminder and device permissions checklist" width="640" height="1224" loading="lazy" decoding="async" aria-hidden="true">
+              <div class="device" style="--ratio: 448 / 884">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" alt="Cadence Today screen: the next move &quot;Read 10 pages&quot;, a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks" width="448" height="884" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/cadence-loop.webp" data-light-src="assets/projects/cadence-loop-light.webp" alt="Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-reflect.webp" data-light-src="assets/projects/cadence-reflect-light.webp" alt="Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-setup.webp" data-light-src="assets/projects/cadence-setup-light.webp" alt="Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-splash.webp" data-light-src="assets/projects/cadence-splash-light.webp" alt="Cadence splash screen: &quot;Daily accountability, without the noise.&quot;" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
               </div>
               <div class="tabs" role="group" aria-label="Cadence screens">
                 <button class="tab" type="button" aria-pressed="true" data-shot="0">Today</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="1">Loop</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="2">Reflect</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="3">Setup</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="4">Splash</button>
               </div>
-              <figcaption class="stage-caption">Interface designs rendered from the project&#39;s HTML prototypes, not device captures.</figcaption>
+              <figcaption class="stage-caption">Interface designs rendered from the project’s HTML prototypes in both themes, not device captures.</figcaption>
             </figure>
             <figure class="artifact artifact--fsm">
               <div class="table-wrap" tabindex="0" role="group" aria-label="Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger">
@@ -532,18 +584,22 @@
             </div>
           </div>
           <aside class="case-side">
-            <figure class="stage stage--phone" data-stage>
-              <div class="shots">
-                <img class="shot is-on" src="assets/projects/trust-home.webp" alt="CampusTrust home: search for verified campus services and browse categories" width="640" height="1232" loading="lazy" decoding="async">
-                <img class="shot" src="assets/projects/trust-provider-profile.webp" alt="CampusTrust provider profile with rating, reviews and a WhatsApp button" width="640" height="1232" loading="lazy" decoding="async" aria-hidden="true">
-                <img class="shot" src="assets/projects/trust-write-review.webp" alt="CampusTrust write-a-review screen with a 1 to 5 star rating" width="640" height="1232" loading="lazy" decoding="async" aria-hidden="true">
+            <figure class="stage stage--framed" data-stage>
+              <div class="device" style="--ratio: 520 / 1019">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/trust-home.webp" alt="CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card" width="520" height="1019" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/trust-provider-profile.webp" alt="CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-write-review.webp" alt="CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-splash.webp" alt="CampusTrust splash screen: &quot;Good services. Built on trust.&quot; for UMU Nkozi" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
               </div>
               <div class="tabs" role="group" aria-label="CampusTrust screens">
                 <button class="tab" type="button" aria-pressed="true" data-shot="0">Home</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="1">Profile</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="2">Review</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="3">Splash</button>
               </div>
-              <figcaption class="stage-caption">Design mockups with sample data; the released app may differ in detail.</figcaption>
+              <figcaption class="stage-caption">Design mockups with sample providers and reviews; the released app may differ in detail.</figcaption>
             </figure>
             <figure class="artifact artifact--rules">
               <div class="table-wrap" tabindex="0" role="group" aria-label="What each Firestore collection allows (firestore.rules)">
@@ -568,6 +624,35 @@
             <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a></p>
           </aside>
         </div>
+      </article>
+      <h3 class="work-more" id="work-more">Also in progress</h3>
+      <article class="case case--compact reveal" id="flickertv" aria-labelledby="flickertv-title">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-index" aria-hidden="true">04</span>
+            <span class="pill pill--progress">In progress</span>
+            <span class="case-platform">Progressive web app</span>
+          </div>
+          <h3 class="case-title" id="flickertv-title">Flicker.TV</h3>
+          <p class="case-kicker">Phone-first PWA for public-domain films, built for 2G and 3G</p>
+          <p class="case-summary">A vertical swipe feed of public-domain films from the Internet Archive. Turbo Mode activates automatically on 2G/3G connections, a three-tier service-worker cache keeps the shell and posters available with LRU bounds, and a memory manager caps video buffers at 512 MB.</p>
+          <p class="case-limit">The live deployment currently returns a server error, so it is not linked here until it is stable.</p>
+          <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Swiper</li><li>Service Worker</li></ul>
+          <div class="case-links"><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/FlickerTV" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a><a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js" target="_blank" rel="noopener">public/sw.js<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+        <figure class="stage stage--phone" data-stage>
+          <div class="device" style="--ratio: 390 / 844">
+            <div class="shots">
+              <img class="shot is-on" src="assets/projects/flicker-settings.webp" alt="Flicker.TV settings: playback, network connection and speed, film catalog cache status and storage controls" width="390" height="844" loading="lazy" decoding="async">
+              <img class="shot" src="assets/projects/flicker-watchlist.webp" alt="Flicker.TV watchlist, empty, inviting the viewer to bookmark films from the discovery feed" width="390" height="844" loading="lazy" decoding="async" aria-hidden="true">
+            </div>
+          </div>
+          <div class="tabs" role="group" aria-label="Flicker.TV screens">
+            <button class="tab" type="button" aria-pressed="true" data-shot="0">Settings</button>
+            <button class="tab" type="button" aria-pressed="false" data-shot="1">Watchlist</button>
+          </div>
+          <figcaption class="stage-caption">Screen captures of the settings and watchlist pages.</figcaption>
+        </figure>
       </article>
       <!-- @/generated:work -->
     </div>
@@ -735,21 +820,6 @@
 ================================================================== -->
 <footer class="site-footer" aria-label="Site footer">
   <div class="container">
-    <section class="also reveal" aria-labelledby="also-title">
-      <h2 class="footer-heading" id="also-title">Also building</h2>
-      <!-- @generated:also -->
-      <ul class="also-list">
-        <li class="also-item" id="flickertv">
-          <div class="also-head"><h3 class="also-title">Flicker.TV</h3><span class="pill pill--progress">In progress</span></div>
-          <p class="also-kicker">Phone-first PWA for public-domain films, built for 2G and 3G</p>
-          <p>A vertical swipe feed of public-domain films from the Internet Archive. Turbo Mode activates automatically on 2G/3G connections, a three-tier service-worker cache keeps the shell and posters available with LRU bounds, and a memory manager caps video buffers at 512 MB.</p>
-          <p class="also-limit">The live deployment currently returns a server error, so it is not linked here until it is stable.</p>
-          <p class="also-links"><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/FlickerTV" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js" target="_blank" rel="noopener">public/sw.js<span class="sr-only"> (opens in a new tab)</span></a></p>
-        </li>
-      </ul>
-      <!-- @/generated:also -->
-    </section>
-
     <section class="colophon reveal" id="colophon" aria-labelledby="colophon-title">
       <h2 class="footer-heading" id="colophon-title">About this site</h2>
       <p>

@@ -40,7 +40,7 @@ const isSlug = (s) => /^[a-z][a-z0-9-]*$/.test(s);
 /* ------------------------------------------------------------------
    1. content/portfolio.json — shape and invariants
 ------------------------------------------------------------------- */
-function checkContent(c) {
+async function checkContent(c) {
   const W = CONTENT_FILE;
   const req = (obj, keys, where) => keys.forEach((k) => { if (obj[k] === undefined || obj[k] === '') fail(W, `${where}.${k} is missing`); });
 
@@ -104,13 +104,16 @@ function checkContent(c) {
       if (!r.url.endsWith('/tag/' + r.version)) fail(w, 'release.url should point at the tag of release.version');
     }
     if (p.screenshots) {
-      if (!['phone', 'web'].includes(p.screenshots.kind)) fail(w, 'screenshots.kind must be phone or web');
-      if (!p.screenshots.caption || !/mockup|prototype|design|captured|local build/i.test(p.screenshots.caption)) fail(w, 'screenshots.caption must say what the images are (mockup / prototype / capture)');
+      if (!['phone', 'web', 'framed'].includes(p.screenshots.kind)) fail(w, 'screenshots.kind must be phone, web or framed');
+      if (!p.screenshots.caption || !/mockup|prototype|design|captur|local build/i.test(p.screenshots.caption)) fail(w, 'screenshots.caption must say what the images are (mockup / prototype / capture)');
       for (const it of p.screenshots.items) {
         if (!it.src || !it.src.startsWith('assets/projects/') || !it.src.endsWith('.webp')) fail(w, `screenshot "${it.src}" must live in assets/projects/*.webp`);
         if (!it.alt || it.alt.length < 15) fail(w, `screenshot "${it.src}" needs a descriptive alt`);
+        if (it.lightSrc && (!it.lightSrc.startsWith('assets/projects/') || !it.lightSrc.endsWith('.webp'))) fail(w, `light screenshot "${it.lightSrc}" must live in assets/projects/*.webp`);
+        for (const f of [it.src, it.lightSrc]) if (f && !(await exists(f))) fail(w, `screenshot ${f} is declared but missing`);
       }
     }
+    if (!p.featured && !p.screenshots) fail(w, 'a project needs screenshots');
   }
 
   // proof strip must be backed by the data it summarises
@@ -182,7 +185,7 @@ async function checkPage(c, page) {
 
   // local file references
   const refs = new Set();
-  for (const m of page.matchAll(/(?:src|href)="((?:assets|css|js)\/[^"#?]+)"/g)) refs.add(m[1]);
+  for (const m of page.matchAll(/(?:src|href|data-light-src)="((?:assets|css|js)\/[^"#?]+)"/g)) refs.add(m[1]);
   for (const r of refs) if (!(await exists(r))) fail(W, `references missing file ${r}`);
 
   // images
@@ -220,6 +223,13 @@ async function checkPage(c, page) {
   for (const p of c.projects) {
     if (!p.release) continue;
     if (!page.includes(p.release.version)) fail(W, `${p.name}: latest release ${p.release.version} not shown`);
+  }
+
+  // portrait
+  const pt = c.identity.portrait;
+  if (pt) {
+    if (!(await exists(pt.src))) fail(pt.src, 'identity.portrait.src is missing');
+    if (!pt.alt) fail(W, 'identity.portrait.alt is required');
   }
 
   // og image dimensions
@@ -275,7 +285,7 @@ async function checkConfig(c) {
 const started = Date.now();
 const content = await loadContent();
 const ctx = await makeContext(ROOT, content);
-checkContent(content);
+await checkContent(content);
 const page = await checkDrift(content, ctx);
 await checkPage(content, page);
 await checkBudgets(content);

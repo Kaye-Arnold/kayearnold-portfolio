@@ -1,7 +1,8 @@
 /**
- * KayeArnold Portfolio — main.js
- * Handles: theme toggle, mobile navigation, active link tracking,
- *          scroll-reveal choreography, and inert placeholder links.
+ * Kaye Arnold portfolio — main.js
+ * Handles: theme toggle, mobile navigation, active link tracking, scroll
+ * reveal, copy-email, screenshot switchers and the Kampala clock.
+ * Everything here is progressive enhancement: the page reads fine without it.
  */
 
 /* ================================================================
@@ -28,6 +29,21 @@ function applyTheme(t) {
   );
 
   try { localStorage.setItem('ka-theme', t); } catch (_) { /* private browsing */ }
+  swapThemedImages(isDark);
+}
+
+/**
+ * Screens that were rendered in both themes carry data-light-src;
+ * show the variant matching the site theme. The dark file is the default
+ * in markup, so the first swap stashes it in data-dark-src.
+ * @param {boolean} isDark
+ */
+function swapThemedImages(isDark) {
+  document.querySelectorAll('img[data-light-src]').forEach((img) => {
+    if (!img.dataset.darkSrc) img.dataset.darkSrc = img.getAttribute('src');
+    const want = isDark ? img.dataset.darkSrc : img.dataset.lightSrc;
+    if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+  });
 }
 
 // Restore saved preference or fall back to dark (obsidian).
@@ -100,14 +116,21 @@ const sections = document.querySelectorAll('main section[id]');
 const dLinks   = document.querySelectorAll('.nav-link');
 const mLinks   = document.querySelectorAll('.mob-link');
 
+// Several sections can overlap the observation band at once (e.g. the end of
+// one and the start of the next); the one covering more of the band wins, so
+// exactly one link is highlighted.
+const inBand = new Map(); // section id → px of the band it covers
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const targetHref = '#' + entry.target.id;
-      [...dLinks, ...mLinks].forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === targetHref);
-      });
-    }
+    if (entry.isIntersecting) inBand.set(entry.target.id, entry.intersectionRect.height);
+    else inBand.delete(entry.target.id);
+  });
+  let bestId = null, best = -1;
+  inBand.forEach((h, id) => { if (h > best) { best = h; bestId = id; } });
+  if (!bestId) return;
+  const targetHref = '#' + bestId;
+  [...dLinks, ...mLinks].forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === targetHref);
   });
 }, { rootMargin: '-35% 0px -60% 0px' });
 
@@ -184,18 +207,138 @@ document.addEventListener('click', (e) => {
 })();
 
 /* ================================================================
-   VALIDATION DRAWERS — native <details>/<summary>
-   <summary> already exposes expanded/collapsed state to assistive
-   tech and toggles with Enter/Space, so no ARIA role is added (a
-   disclosure is not a dialog). Enhancement: Escape closes the drawer
-   that contains focus and returns focus to its summary.
+   SCREENSHOT SWITCHERS — figure.stage[data-stage]
+   Stacked <img class="shot"> + <button class="tab" aria-pressed>.
+   Click or Left/Right arrows change the visible shot; hidden shots
+   are aria-hidden so screen readers only meet the current one.
 ================================================================ */
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented) return;
-  const drawer = document.activeElement && document.activeElement.closest('details.drawer[open]');
-  if (!drawer) return;
-  e.preventDefault();
-  drawer.open = false;
-  const summary = drawer.querySelector('summary');
-  if (summary) summary.focus({ preventScroll: false });
-});
+(function initStages() {
+  const TOUR_MS = 2600;
+  document.querySelectorAll('[data-stage]').forEach((stage) => {
+    const shots = Array.from(stage.querySelectorAll('.shot'));
+    const tabs  = Array.from(stage.querySelectorAll('.tab[data-shot]'));
+    const tourBtn = stage.querySelector('[data-tour-toggle]');
+    const lead = stage.querySelector('.stage-lead');
+    if (shots.length < 2 || tabs.length !== shots.length) return;
+    let current = 0;
+    let timer = 0;
+
+    function select(i) {
+      current = i;
+      shots.forEach((img, k) => {
+        img.classList.toggle('is-on', k === i);
+        if (k === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      if (lead) lead.textContent = shots[i].dataset.tour || '';
+    }
+
+    // Tour: the README app-tour GIFs are these same screens with a headline each,
+    // so the site plays them from the images it already loaded (0 extra bytes).
+    function stopTour() {
+      if (!timer) return;
+      clearInterval(timer); timer = 0;
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'false');
+    }
+    function startTour() {
+      if (timer) return;
+      select((current + 1) % shots.length);
+      timer = setInterval(() => select((current + 1) % shots.length), TOUR_MS);
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'true');
+    }
+    if (tourBtn) {
+      tourBtn.addEventListener('click', () => (timer ? stopTour() : startTour()));
+      // Pause when the stage scrolls away or the tab is hidden; a tour should never run unseen.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { if (!entries[0].isIntersecting) stopTour(); }, { threshold: 0.2 }).observe(stage);
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopTour(); });
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { stopTour(); select(i); });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        stopTour();
+        const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+})();
+
+/* ================================================================
+   FOLDS — the technical blocks of each case study are native <details>.
+   Enhancements only: an "Expand all" toggle per case, auto-open when a
+   link targets something inside a closed fold, and open-for-print.
+================================================================ */
+(function initFolds() {
+  const folds = Array.from(document.querySelectorAll('details.fold'));
+  if (!folds.length) return;
+
+  document.querySelectorAll('.case').forEach((article) => {
+    const own = Array.from(article.querySelectorAll('details.fold'));
+    const host = article.querySelector('.case-main [data-folds]');
+    if (own.length < 2 || !host) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fold-all';
+    btn.setAttribute('aria-expanded', 'false');
+    const label = () => {
+      const allOpen = own.every((d) => d.open);
+      btn.textContent = allOpen ? 'Collapse details' : 'Expand all details';
+      btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    };
+    btn.addEventListener('click', () => {
+      const open = !own.every((d) => d.open);
+      own.forEach((d) => { d.open = open; });
+      label();
+    });
+    own.forEach((d) => d.addEventListener('toggle', label));
+    label();
+    host.before(btn);
+  });
+
+  function openForHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const fold = target.closest('details.fold');
+    if (fold && !fold.open) { fold.open = true; target.scrollIntoView(); }
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
+
+  // Print everything; restore the reader's state afterwards.
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    opened = folds.filter((d) => !d.open);
+    opened.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    opened.forEach((d) => { d.open = false; });
+    opened = [];
+  });
+})();
+
+/* ================================================================
+   LOCAL TIME — #clock[data-tz]
+   Shows Kaye's current time next to the availability line. Falls back
+   to the static "(UTC+3)" text when Intl time zones are unavailable.
+================================================================ */
+(function initClock() {
+  const el = document.getElementById('clock');
+  if (!el || !window.Intl || !Intl.DateTimeFormat) return;
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+  } catch (_) { return; }
+  function tick() {
+    el.textContent = '(' + fmt.format(new Date()) + ' local)';
+  }
+  tick();
+  setInterval(tick, 30000);
+})();

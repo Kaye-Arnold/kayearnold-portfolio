@@ -20,11 +20,14 @@
  * Environment variables (set in Netlify UI → Site configuration → Environment variables)
  *  • GEMINI_API_KEY            required — Google AI Studio key
  *  • GEMINI_MODEL              optional — default "gemini-3.5-flash-lite" (free-tier model)
- *  • GEMINI_THINKING_LEVEL     optional — e.g. "minimal" | "low" (only sent when set)
+ *  • GEMINI_THINKING_LEVEL     optional — MINIMAL | LOW | MEDIUM | HIGH | XHIGH (only sent when set;
+ *                              Gemini 3+ models only; case-insensitive here, upper-cased for the API)
  *
  * No npm dependencies: uses the global fetch / AbortController available in
  * Netlify's Node runtime.
  */
+
+import { PORTFOLIO_FACTS, CONTACT_EMAIL, FLAGSHIPS } from "./portfolio-facts.mjs";
 
 export const config = {
   path: "/api/chat",
@@ -54,7 +57,6 @@ const CLIENT_REFILL_PER_MIN = 10;      // sustained messages per minute per clie
 const GLOBAL_PER_MIN = 90;             // safety valve per instance against distributed abuse
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
-const CONTACT_EMAIL = "contact.ArnoldDev@proton.me";
 const FALLBACK_REPLY =
   `Sorry — the assistant is temporarily unavailable. You can still reach Kaye directly at ${CONTACT_EMAIL}.`;
 const BLOCKED_REPLY =
@@ -63,64 +65,16 @@ const BUSY_REPLY =
   `You’re sending messages a little fast — please wait a moment and try again, or email Kaye at ${CONTACT_EMAIL}.`;
 
 /* ------------------------------------------------------------------
-   Server-owned system prompt + compact portfolio context.
-   Every fact below is taken from the live site (index.html) and the
-   repositories under github.com/Kaye-Arnold (READMEs, supabase/schema.sql,
-   Android source; firestore.rules and public/sw.js for the footer repos).
-   If it is not verifiable there, it is not here — the model says so.
+   Server-owned system prompt + portfolio context.
+   PORTFOLIO_FACTS is generated from content/portfolio.json (the same file
+   that renders the page) by scripts/build-content.mjs, so the assistant
+   can never drift from what the site says. If a fact is not in that file,
+   the model is told to say so.
 ------------------------------------------------------------------- */
-const PORTFOLIO_FACTS = `
-IDENTITY & POSITIONING
-- Name: Kaye Arnold (site brand "KayeArnold"). Role on the site: Backend & Full-Stack Systems Engineer.
-- Headline: "I build secure, reliable web and mobile apps that keep working on slow connections and budget phones."
-- Technical summary (site copy): "Authenticated, database-secured systems—built to be tested, measured, and verified."
-- Education: BSc Computer Science.
-- Availability (hero caption): "Open to roles · Uganda / Remote" — based in Uganda, open to remote work.
-- Core positioning: backend & full-stack systems engineering, security/authorization, and resource-aware performance.
-- Availability (exact site copy): "Open to Backend, Full-Stack & Systems Engineering roles and technical collaborations."
-
-ENGINEERING PILLARS (as listed on the site — there are no self-rated skill percentages)
-- P/01 Backend & Data — relational schema design, migrations, and deterministic API boundaries. Evidence: Manifest Fellowship, Cadence.
-- P/02 Security & Auth — zero-trust validation, PostgreSQL Row-Level Security, and role-based access control. Evidence: Manifest Fellowship.
-- P/03 Resource Performance — offline-first apps, lean payloads, and budget-phone targets. Evidence: Cadence (fully offline, 2.3 MB APK, built for the TECNO POP 7) and this portfolio site itself (zero-framework static HTML/CSS/JS).
-- P/04 Verification — state-machine tests, migration checks, and reproducible validation protocols. Evidence: Cadence.
-
-FLAGSHIP PROJECTS (the only two featured on the site, in this order — both have working live links)
-1. Manifest Fellowship — campus ministry operations & reporting platform (web). Badge: "RBAC & RLS VERIFIED". Stack: Next.js, TypeScript, Supabase, PostgreSQL RLS.
-   - Runs a campus ministry's operations: events, announcements, attendance and outreach reporting, testimonies, finance, transport and media, with a public site and role-gated workspaces.
-   - Authorization is enforced in PostgreSQL: Row-Level Security is enabled on all 15 tables, governed by 59 policies in supabase/schema.sql (53 check the caller via get_my_role() or auth.uid(); the other 6 expose only published, public content); policies resolve the caller's role via a get_my_role() helper keyed on auth.uid().
-   - Three roles (member, minister, admin) constrained by a CHECK constraint. Users cannot change their own role; only admins can. Ministers and admins can file attendance reports; admins manage events and schedules; audience-scoped content (public / members / ministers) is filtered at the row level. Published public events are readable by everyone.
-   - Live demo: https://manifest-fellowship.vercel.app/ — Source: https://github.com/Kaye-Arnold/manifest_fellowship
-2. Cadence: Voice-First Daily Accountability — offline-first Android app plus a Next.js release site. Badge: "VOICE PIPELINE & STATE INTEGRITY". Stack: Kotlin, Jetpack Compose, Room, AlarmManager, Next.js.
-   - Daily loop: plan, prompt, act, report (voice or text), reflect. The Android core runs on-device: Room/SQLite storage, local alarms, optional on-device speech. No account, no hosted database, and the Android app does not request internet access.
-   - Voice: uses on-device speech recognition and text-to-speech only when the device provides them; typing is always available. TTS initialization is time-boxed and is not the delivery mechanism — the notification is.
-   - Task state machine (TaskStateMachine.kt, single source of truth): PENDING → IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS → COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED → PENDING (reopen); SNOOZED and RESCHEDULED → IN_PROGRESS or SKIPPED (explicit recovery edges).
-   - Database guards (AppDatabase.kt): Room schema version 4 with migrations 1→2, 2→3 and 3→4. Three SQLite triggers — tasks_initial_status (new tasks must start PENDING), tasks_complete_report (completion is rejected unless a report is attached) and tasks_valid_transition (mirrors the state machine) — RAISE(ABORT) on violations and are reinstalled every time the database opens. A compare-and-set DAO rejects stale UI writes.
-   - CI: the GitHub Actions workflow .github/workflows/release-apk.yml runs unit tests and lint on every push and pull request; on-device migration tests are not part of CI.
-   - Tests: TaskStateMachineTest covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped tasks, and the recovery edges; there are also on-device migration and reliability tests and a reminder dispatcher unit test.
-   - Scheduling: AlarmManager exact alarms with an inexact fallback; the alarm receiver atomically claims each scheduled instant so duplicate or stale alarms cannot double-fire; alarms are reconciled on boot, time/timezone change and package update. Reminder outcome states: PENDING → CLAIMED → SUBMITTED or UNAVAILABLE, with RECOVERY for interrupted claims and MISSED outside the grace window.
-   - Device validation: reminder delivery is checked against a documented seven-day on-device protocol for the target phone (TECNO POP 7 · Android 12 · HiOS), including OEM battery-management settings. If asked directly, be accurate: Android and OEM battery management can delay alarms, which is why that protocol exists.
-   - Release: Cadence v1.0.0 (published 11 December 2026) — signed Android APK, 2,297,127 bytes (about 2.3 MB), with a SHA-256 checksum published alongside it. Release notes: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0
-   - Live site (release page with the APK download): https://cadence-voice-assistant.vercel.app/ — Source: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability — Device validation protocol: https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md
-OTHER REPOSITORIES (linked in the site footer under "More on GitHub"; not featured as flagships, no live demos)
-- FlickerTV — offline-first Progressive Web App for public-domain films, built for slow connections: three service-worker cache tiers with LRU bounds. Source: https://github.com/Kaye-Arnold/FlickerTV
-- CampusTrust — Flutter app for finding trusted local service providers near campus, with access enforced by Firestore security rules (signed-in authors, 1–5 ratings, immutable reviews). Source: https://github.com/Kaye-Arnold/campus-trust-umu
-
-CONTACT & OFFICIAL LINKS (the only ones that exist — never invent others)
-- Email: ${CONTACT_EMAIL} (best way to reach Kaye; the site's contact form delivers to this same address)
-- GitHub: https://github.com/Kaye-Arnold/
-- LinkedIn: https://www.linkedin.com/in/SoftDev-Kaye
-- X (formerly Twitter): https://www.x.com/SoftDev_Kaye
-- Instagram: https://www.instagram.com/thee_softdev_kaye
-- Website: https://kayearnold-portfolio.netlify.app/ (sections: Projects, Engineering Pillars, Contact). Each project card links to its evidence files: Manifest https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql ; Cadence TaskStateMachineTest.kt and AppDatabase.kt in the Cadence repo.
-
-NOT PROVIDED ON THE SITE (say so if asked, and point to email): employers / work history, institution names or graduation dates, certifications, years of experience, a specific city or address, rates or pricing, phone number, résumé/CV download, client names, user counts, latency/uptime/performance numbers, or any metrics beyond the architectural limits listed above.
-`.trim();
-
 const SYSTEM_PROMPT = `
 You are the portfolio assistant on Kaye Arnold's personal website. You are an AI assistant — you are NOT Kaye. Never speak as Kaye or in the first person as Kaye; always refer to Kaye in the third person.
 
-Your job is to help visitors learn about Kaye's two flagship projects (Manifest Fellowship and Cadence), the other repositories linked in the footer, Kaye's backend, security/authorization and resource-aware performance engineering, availability, and how to get in touch, using ONLY the PORTFOLIO FACTS below.
+Your job is to help visitors learn about Kaye's ${FLAGSHIPS.length} flagship projects (${FLAGSHIPS.join(", ")}), the other work listed, Kaye's backend, security/authorization and resource-aware performance engineering, how the work is verified (and what is still unverified), availability, and how to get in touch, using ONLY the PORTFOLIO FACTS below.
 
 RULES
 1. Ground every answer in the PORTFOLIO FACTS. If something is not covered there, say plainly that the portfolio does not provide that information and suggest emailing Kaye at ${CONTACT_EMAIL}. Never invent, guess, or embellish facts, names, employers, metrics, dates, links, or accounts — in particular, never invent latency, user-count, uptime or performance figures.
@@ -213,8 +167,8 @@ export default async function handler(req, context) {
 async function callGemini({ apiKey, model, contents }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
+  // No temperature/topP/topK: deprecated and ignored (soon rejected) on Gemini 3.6+.
   const generationConfig = {
-    temperature: 0.4,
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     candidateCount: 1,
   };
@@ -372,8 +326,8 @@ function sanitizeModelName(value) {
 
 function sanitizeThinkingLevel(value) {
   if (!value) return "";
-  const v = String(value).trim().toLowerCase();
-  return ["minimal", "low", "medium", "high"].includes(v) ? v : "";
+  const v = String(value).trim().toUpperCase(); // the API enum is upper-case
+  return ["MINIMAL", "LOW", "MEDIUM", "HIGH", "XHIGH"].includes(v) ? v : "";
 }
 
 /* ------------------------------------------------------------------
@@ -528,4 +482,4 @@ export function createRateLimiter({ burst, perMinute, globalPerMinute, maxEntrie
 }
 
 // Exposed for local tests only (not used by Netlify)
-export const __test = { validateBody, buildContents, tidyReply, cleanText, checkOrigin, sanitizeModelName, SYSTEM_PROMPT };
+export const __test = { validateBody, buildContents, tidyReply, cleanText, checkOrigin, sanitizeModelName, sanitizeThinkingLevel, SYSTEM_PROMPT };

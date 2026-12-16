@@ -19,7 +19,7 @@
 
   var ENDPOINT = "/api/chat";
   var CONTACT_EMAIL = "contact.ArnoldDev@proton.me";
-  var GREETING = "Hi — I’m Kaye’s portfolio assistant. Ask me about Manifest Fellowship, Cadence, FlickerTV or CampusTrust — trust boundaries, state machines, caching — or how to get in touch.";
+  var DEFAULT_GREETING = "Hi, I'm Kaye's portfolio assistant. Ask me about the projects, how the work is verified, or how to get in touch.";
   var FALLBACK = "Sorry — the assistant is temporarily unavailable. You can still reach Kaye directly at " + CONTACT_EMAIL + ".";
   var MAX_MESSAGE_CHARS = 1000;   // mirrors the server limit
   var MAX_HISTORY_TURNS = 10;     // messages (not pairs) sent to the server
@@ -35,6 +35,9 @@
   var sendBtn = document.getElementById("chat-send");
 
   if (!fab || !panel || !log || !form || !input || !sendBtn || !window.fetch) return;
+
+  // The greeting is content, so it lives in the markup (generated from content/portfolio.json).
+  var GREETING = (panel.getAttribute("data-greeting") || "").trim() || DEFAULT_GREETING;
 
   // Signals to the inline FAB fallback that the assistant is live.
   window.KA_CHAT = true;

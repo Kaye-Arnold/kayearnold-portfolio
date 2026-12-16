@@ -19,8 +19,10 @@ export const DEFAULT_SITE_URL = 'https://kayearnold-portfolio.netlify.app';
 
 // Every file that embeds the absolute origin (canonical, OG/Twitter, JSON-LD,
 // robots, sitemap, assistant facts). Functions are bundled after the build
-// command, so the rewritten chat.mjs is what ships.
-const FILES = ['index.html', 'robots.txt', 'sitemap.xml', 'netlify/functions/chat.mjs'];
+// command, so the rewritten portfolio-facts.mjs is what ships.
+// (content/portfolio.json is deliberately not rewritten: it is the source the
+//  check compares against, and it is never served.)
+const FILES = ['index.html', 'robots.txt', 'sitemap.xml', 'netlify/functions/portfolio-facts.mjs'];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const raw = (process.env.SITE_URL || '').trim();

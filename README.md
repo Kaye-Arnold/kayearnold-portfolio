@@ -1,87 +1,119 @@
 <div align="center">
 
-# KAYE ARNOLD
+# Kaye Arnold
 ### Backend & Full-Stack Systems Engineer
 
-`Security & Authorization` • `Resource-Aware Performance` • `Resilient Architecture`
+Web and mobile apps built for real phones and patchy networks.
 
-[![Live Portfolio](https://img.shields.io/badge/LIVE_SYSTEM-kayearnold--portfolio.netlify.app-090D16?style=for-the-badge&logo=netlify&logoColor=00C7B7)](https://kayearnold-portfolio.netlify.app/)
-[![GitHub](https://img.shields.io/badge/GITHUB-@Kaye--Arnold-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Kaye-Arnold)
-[![Contact](https://img.shields.io/badge/EMAIL-contact.ArnoldDev@proton.me-1E293B?style=for-the-badge&logo=protonmail&logoColor=8B5CF6)](mailto:contact.ArnoldDev@proton.me)
+[![Live site](https://img.shields.io/badge/LIVE-kayearnold--portfolio.netlify.app-0b0d0a?style=for-the-badge&logo=netlify&logoColor=c8f05a)](https://kayearnold-portfolio.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GITHUB-@Kaye--Arnold-0b0d0a?style=for-the-badge&logo=github&logoColor=c8f05a)](https://github.com/Kaye-Arnold)
+[![Email](https://img.shields.io/badge/EMAIL-contact.ArnoldDev@proton.me-0b0d0a?style=for-the-badge&logo=protonmail&logoColor=c8f05a)](mailto:contact.ArnoldDev@proton.me)
 
-## Engineering pillars
-| | Pillar | Evidence |
-|---|---|---|
-| P/01 | Backend & Data — relational schema design, migrations, deterministic API boundaries | Manifest, Cadence |
-| P/02 | Security & Auth — zero-trust validation, PostgreSQL Row-Level Security, role-based access control | Manifest Fellowship |
-| P/03 | Resource Performance — offline-first apps, lean payloads, budget-phone targets | Cadence · this site |
-| P/04 | Verification — state-machine tests, migration checks, reproducible validation protocols | Cadence |
+</div>
 
-## Features
-* **Semantic Design Tokens:** `css/style.css` starts with a centralized token layer — Material Design 3 roles (`--surface`, `--surface-container-*`, `--on-surface`, `--primary`, `--outline-variant`, …) for an obsidian dark theme (`#090D16`) and a light theme, plus type (Space Grotesk / Plus Jakarta Sans / JetBrains Mono), shape and motion tokens. Contrast is WCAG AA in both themes.
-* **Evidence-first case studies:** Each project card pairs ~10-word bullets with a recessed artifact excerpted from the real source (RLS matrix, FSM transition table, service-worker cache tiers, Firestore rules) and links straight to the evidence file. Deeper notes and known limits sit in a native `<details>` drawer.
-* **Card-width layout:** Card internals switch to a 55/45 split via CSS container queries once the *card* is ≥640px wide; the project grid only goes multi-column at ≥1200px. Single column down to 360px.
-* **Inline SVG icons:** A small sprite in `index.html` replaces the icon font — no extra font request and no missing-glyph boxes. Interactive targets are ≥48×48px.
-* **Motion with restraint:** Staggered reveals on `cubic-bezier(0.16, 1, 0.3, 1)`, fully disabled under `prefers-reduced-motion`; content stays visible without JavaScript.
-* **Theme Persistence:** Vanilla JS and `localStorage` to remember user Dark/Light mode preferences.
-* **Performance First:** Zero framework bloat. 100% semantic HTML5, modern CSS3, and Vanilla JS.
-* **Scroll-Spy Navigation:** Built using the native `IntersectionObserver` API for smooth, accurate active-state tracking.
-* **Fully Responsive:** Fluid layouts designed to work flawlessly from mobile to desktop.
+This repository is the source of my portfolio: a zero-dependency static site with
+three evidence-linked case studies and a server-side AI assistant that can only answer
+from the same facts the page shows.
 
----
+## What is on the page
 
-## 01 // Selected Systems
+| # | System | Status | Evidence the page links to |
+| :-- | :-- | :-- | :-- |
+| 01 | **Manifest Fellowship**, campus-ministry operations platform (Next.js · Supabase) | Live | `supabase/schema.sql`: 15/15 tables under PostgreSQL Row-Level Security, 59 policies, 53 of them caller-checked |
+| 02 | **Cadence**, offline-first voice-first daily planner (Kotlin · Room) | Released, v1.1.0 | `TaskStateMachine.kt` + unit tests, Room v4 with SQLite transition triggers, CI with signed-release upgrade check, a device-validation protocol whose log honestly reads *NOT RUN* |
+| 03 | **CampusTrust**, trust-based campus service finder (Flutter · Firestore) | Released, v1.0.2 | `firestore.rules` that bound every rating write, tag-driven release pipeline with SHA-256, SECURITY.md |
+| – | **Flicker.TV**, phone-first PWA for public-domain films | In progress | Source only; the live deployment is not linked while it errors |
 
-This repository hosts the source for my engineering portfolio, a zero-dependency static site. It features two flagship projects, both with working live links; the links below match the ones on the portfolio's project cards.
+Every case study has the same shape: **Problem → Users → Constraints → Decisions (each linked
+to the code) → What was actually validated → Known limits.** Problem and Users are always visible;
+the technical blocks, the permission/transition tables and the release details are native
+`<details>` folds (closed by default, "Expand all details" per case, opened automatically for
+printing and when a link targets something inside them). Status words are literal and the
+screenshot captions say what the images are: screen captures (Manifest, Flicker.TV), prototype renders in
+both themes (Cadence) or design mockups (CampusTrust). The **Tour** button on a case study cycles
+through those same screens with the headline from the project's README tour, instead of embedding the
+1–1.5 MB GIFs.
 
-| Project | What it does | Live demo | Source & evidence |
-| :--- | :--- | :--- | :--- |
-| **Manifest Fellowship** · web | One place for a campus ministry to run events, attendance and reporting — each member, minister and admin sees only what their role allows. PostgreSQL Row-Level Security on all 15 tables (59 policies). `Next.js` `TypeScript` `Supabase` | [manifest-fellowship.vercel.app](https://manifest-fellowship.vercel.app/) | [Repo](https://github.com/Kaye-Arnold/manifest_fellowship) · [`supabase/schema.sql`](https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql) |
-| **Cadence** · Android | Voice-first daily accountability that works fully offline on budget Android phones — no account, no cloud. Task state machine enforced by SQLite triggers; unit tests and lint in CI. `Kotlin` `Jetpack Compose` `Room` `AlarmManager` | [cadence-voice-assistant.vercel.app](https://cadence-voice-assistant.vercel.app/) — release site with the [v1.0.0 APK](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0) | [Repo](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability) · [`TaskStateMachineTest.kt`](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt) · [`AppDatabase.kt`](https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt) |
+## How the site is built
 
-**More on GitHub** (linked from the site footer): [FlickerTV](https://github.com/Kaye-Arnold/FlickerTV), an offline-first PWA for public-domain films with bounded service-worker cache tiers, and [CampusTrust](https://github.com/Kaye-Arnold/campus-trust-umu), a Flutter app for finding trusted campus service providers, with access enforced by Firestore security rules.
-
----
-
-## 02 // Why Zero-Framework?
-
-Most developer portfolios ship 200KB–1MB of hydration runtime to display static text. This codebase treats the browser as a constrained target—eliminating build pipelines, bundlers, and virtual DOM overhead in favor of native platform primitives.
-
-| Layer | Implementation | Engineering Rationale |
-| :--- | :--- | :--- |
-| **Design Tokens** | `css/style.css` (`--surface`, `--primary`, `--outline-variant`) | Centralized Material Design 3 token layer supporting an obsidian dark theme (`#090D16`) and light mode at WCAG AA contrast. |
-| **Layout Engine** | CSS Grid + `color-mix()` | Asymmetric 12-column bento grid collapsing cleanly to 2-column and single-column (`360px+`) viewports without media-query bloat. |
-| **Interactivity** | Native `IntersectionObserver` + `localStorage` | Hardware-friendly scroll-spy navigation, persistent theme state, and `cubic-bezier(0.16, 1, 0.3, 1)` reveals that respect `prefers-reduced-motion`. |
-| **Resilience** | Progressive Enhancement | Core content, navigation, and form submission remain 100% functional if JavaScript is blocked or fails. |
-
----
-
-## 03 // Runtime Topology & Security Boundaries
-
-Even a static portfolio handles untrusted input and secret API credentials. All external integrations are isolated behind strict failure and security boundaries:
-
-```text
-┌──────────────────────────────────────────────────────────────────────┐
-│  CLIENT (Static HTML5 / CSS3 / ES6+ Vanilla JS)                      │
-│   ├─ UI State ────▶ localStorage + IntersectionObserver (Zero-net)   │
-│   ├─ Contact  ────▶ AJAX POST to FormSubmit (Falls back to HTML POST)│
-│   └─ Chat UI  ────▶ POST /api/chat (Same-origin boundary)            │
-└───────────────────────────────┬──────────────────────────────────────┘
-                                │
-                                ▼
-┌──────────────────────────────────────────────────────────────────────┐
-│  SERVERLESS EDGE (netlify/functions/chat.mjs)                        │
-│   ├─ Holds GEMINI_API_KEY & system prompt strictly server-side       │
-│   ├─ Enforces rate limits & portfolio-scoped context                 │
-│   └─ Graceful Degradation: Fails over to direct email on quota/error │
-└──────────────────────────────────────────────────────────────────────┘
-
-## Custom domain (one-string change)
-All absolute URLs (canonical, Open Graph / Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`, assistant facts) are rewritten at deploy time by `scripts/apply-site-url.mjs` from a single setting in `netlify.toml`:
-
-```toml
-[build.environment]
-  SITE_URL = "https://kayearnold-portfolio.netlify.app"   # ← change only this
+```
+content/portfolio.json          ← the ONE place facts live (projects, releases, links, copy)
+        │
+        ├─ scripts/build-content.mjs ──▶ index.html   (regions between <!-- @generated:… --> markers)
+        │                             ──▶ netlify/functions/portfolio-facts.mjs (assistant facts)
+        │
+        └─ scripts/check.mjs  ← runs in the Netlify build (and in GitHub Actions once the workflow is enabled)
+             • JSON shape + invariants (release history, hero numbers vs the data behind them)
+             • drift: committed index.html / facts == render(JSON)
+             • HTML sanity: duplicate ids, dangling #anchors, img alt/width/height, missing files,
+               insecure URLs, third-party fonts, placeholder text, JSON-LD, Gemini disclosure
+             • byte budgets (html, css, js, fonts, each screenshot)
+             • assistant function: no deprecated Gemini params, facts imported, nothing logged
 ```
 
-Source files keep the default origin, so the site still works unbuilt on any static host. The script validates the value (bare `https://` origin) and fails the deploy on anything else.
+No npm, no bundler, no framework. `node scripts/check.mjs` runs in well under a second.
+
+### Editing content
+
+1. Edit `content/portfolio.json`.
+2. `node scripts/build-content.mjs` (regenerates the marked regions of `index.html` and the facts module).
+3. `node scripts/check.mjs` must print `ok`. Commit all three.
+
+Hand-written parts of `index.html` (head, header, about, contact, footer) are outside the
+markers and are never touched by the generator.
+
+### Optional files the page picks up automatically
+
+| Path | Effect |
+| :-- | :-- |
+| `assets/docs/Kaye-Arnold-CV.pdf` | A **Download CV** button appears in the hero and the recruiter summary (re-run `build-content`). |
+| `assets/projects/<name>-light.webp` referenced as `lightSrc` on a screenshot | The light render is shown when the visitor picks the light theme (Cadence ships both). |
+| `identity.portrait` in `portfolio.json` | The portrait appears in the hero; remove the key to drop it. |
+
+### GitHub Actions (one manual step)
+
+The CI workflow is kept at `scripts/ci/check.workflow.yml` because the integration that opened the
+pull request may not create files under `.github/workflows/`. To enable it:
+
+```
+git mv scripts/ci/check.workflow.yml .github/workflows/check.yml
+```
+
+It runs `node scripts/check.mjs` on every push and pull request.
+
+## Runtime
+
+```
+CLIENT  (static HTML/CSS/JS, self-hosted fonts, no trackers)
+  ├─ contact form ──▶ FormSubmit AJAX (falls back to a plain HTML POST without JS)
+  └─ assistant    ──▶ POST /api/chat  (same-origin only)
+                          │
+                          ▼
+NETLIFY FUNCTION  netlify/functions/chat.mjs
+  ├─ GEMINI_API_KEY and the system prompt stay server-side
+  ├─ facts imported from the generated portfolio-facts.mjs
+  ├─ strict input validation, edge + in-memory rate limits, 15 s upstream timeout
+  └─ nothing persisted; logs contain event names and status codes only
+```
+
+Environment variables (Netlify UI → Site configuration → Environment variables):
+`GEMINI_API_KEY` (required), `GEMINI_MODEL` (optional, default `gemini-3.5-flash-lite`),
+`GEMINI_THINKING_LEVEL` (optional: `MINIMAL | LOW | MEDIUM | HIGH | XHIGH`).
+
+## Custom domain
+
+All absolute URLs (canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`, assistant facts)
+are rewritten at deploy time by `scripts/apply-site-url.mjs` from `SITE_URL` in `netlify.toml`.
+Change that string and `identity.site` in `content/portfolio.json` (the check keeps them equal).
+
+## Local preview
+
+Any static server works, e.g. `python3 -m http.server 8080` from the repository root.
+The assistant needs the Netlify Function; run `netlify dev` with `GEMINI_API_KEY` set, or
+accept that `/api/chat` returns 404 locally (the UI degrades to the email fallback).
+
+## Licence
+
+Code: [MIT](LICENSE). Fonts: Bricolage Grotesque and Instrument Sans under the SIL Open Font
+License (see `assets/fonts/`). Project screenshots, mockups and the portrait are my own; each case study's
+caption says which kind of image it is (screen capture, prototype render or design mockup).

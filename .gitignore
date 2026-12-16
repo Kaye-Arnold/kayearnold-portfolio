@@ -23,3 +23,6 @@ Thumbs.db
 .env
 .env.*
 .netlify/
+
+# Local export bundles (never part of the site)
+_export-do-not-commit/

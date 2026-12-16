@@ -2,566 +2,821 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Kaye Arnold | Backend &amp; Full-Stack Systems Engineer</title>
-
-<meta
-  name="description"
-  content="Kaye Arnold, Backend &amp; Full-Stack Systems Engineer (BSc CS). Builds secure, reliable web and mobile apps that keep working on slow connections and budget phones."
->
+<meta name="description" content="Kaye Arnold, Backend &amp; Full-Stack Systems Engineer. Web and mobile apps built for real phones and patchy networks: PostgreSQL Row-Level Security, state machines enforced in SQLite, signed Android releases with CI gates. BSc Computer Science, Uganda Martyrs University, Class of 2027.">
 <meta name="author" content="Kaye Arnold">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f1" media="(prefers-color-scheme: light)">
 
 <!-- Absolute URLs in this file are rewritten at deploy time from SITE_URL (netlify.toml)
-     by scripts/apply-site-url.mjs — change the domain there, not here. -->
+     by scripts/apply-site-url.mjs. Change the domain there, not here. -->
 <link rel="canonical" href="https://kayearnold-portfolio.netlify.app/">
 
 <!-- Link previews (LinkedIn, Slack, ATS, X) -->
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="Kaye Arnold — Portfolio">
-<meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://kayearnold-portfolio.netlify.app/">
+<meta property="og:site_name" content="Kaye Arnold">
 <meta property="og:title" content="Kaye Arnold | Backend &amp; Full-Stack Systems Engineer">
-<meta property="og:description" content="Secure, reliable web and mobile apps that keep working on slow connections and budget phones. Open to roles · Uganda / Remote.">
-<meta property="og:image" content="https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg">
-<meta property="og:image:width" content="562">
-<meta property="og:image:height" content="585">
-<meta property="og:image:alt" content="Portrait of Kaye Arnold">
+<meta property="og:description" content="Web and mobile apps built for real phones and patchy networks. Three shipped systems with public source, signed releases and evidence-linked case studies.">
+<meta property="og:url" content="https://kayearnold-portfolio.netlify.app/">
+<meta property="og:image" content="https://kayearnold-portfolio.netlify.app/assets/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaye Arnold. Web and mobile apps for real-world connections. Uganda, open to remote work.">
 <meta property="profile:first_name" content="Kaye">
 <meta property="profile:last_name" content="Arnold">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@SoftDev_Kaye">
 <meta name="twitter:creator" content="@SoftDev_Kaye">
 <meta name="twitter:title" content="Kaye Arnold | Backend &amp; Full-Stack Systems Engineer">
-<meta name="twitter:description" content="Secure, reliable web and mobile apps that keep working on slow connections and budget phones. Open to roles · Uganda / Remote.">
-<meta name="twitter:image" content="https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg">
-<meta name="twitter:image:alt" content="Portrait of Kaye Arnold">
+<meta name="twitter:description" content="Web and mobile apps built for real phones and patchy networks. Three shipped systems with public source, signed releases and evidence-linked case studies.">
+<meta name="twitter:image" content="https://kayearnold-portfolio.netlify.app/assets/images/og.jpg">
 
-<meta
-  name="google-site-verification"
-  content="I1xbl-2mrj92372qCiP-feeqV2LRLGzXkEzA0_51vZs"
-/>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-<meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<!-- Self-hosted fonts (SIL OFL, licences in assets/fonts). Only the display face is
+     preloaded: it paints the headline; body text falls back to the system stack until
+     Instrument Sans arrives (font-display: swap). -->
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 
-<!-- Apply the saved theme before first paint (no flash) and flag JS for reveal motion. -->
+<!-- Theme before first paint: saved preference wins, otherwise the dark brand theme. -->
 <script>
   (function () {
     var d = document.documentElement, t = "dark";
-    d.classList.add("js");
     try { t = localStorage.getItem("ka-theme") === "light" ? "light" : "dark"; } catch (e) {}
-    d.classList.remove("dark", "light");
-    d.classList.add(t);
+    d.classList.remove("dark", "light"); d.classList.add(t, "js");
   })();
 </script>
 
-<!-- Hero portrait (LCP image) -->
-<link rel="preload" as="image" href="assets/images/newportfolio.jpg" fetchpriority="high">
-
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-
-<!-- Fonts: Space Grotesk (display) · Plus Jakarta Sans (body) · JetBrains Mono (tags).
-     Icons are inline SVG (sprite below) — no icon font, no missing-glyph boxes. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
-<!-- Stylesheet (design tokens + components) -->
-<link rel="stylesheet" href="css/style.css">
-
-<!-- Structured data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://kayearnold-portfolio.netlify.app/#person",
-  "name": "Kaye Arnold",
-  "alternateName": "KayeArnold",
-  "jobTitle": "Backend & Full-Stack Systems Engineer",
-  "description": "Builds secure, reliable web and mobile apps that keep working on slow connections and budget phones.",
-  "url": "https://kayearnold-portfolio.netlify.app/",
-  "image": "https://kayearnold-portfolio.netlify.app/assets/images/newportfolio.jpg",
-  "email": "mailto:contact.ArnoldDev@proton.me",
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "degree",
-    "name": "BSc Computer Science"
-  },
-  "knowsAbout": [
-    "Backend engineering",
-    "PostgreSQL Row-Level Security",
-    "Role-based access control",
-    "Firestore security rules",
-    "Finite-state machines",
-    "Service-worker caching"
-  ],
-  "sameAs": [
-    "https://github.com/Kaye-Arnold",
-    "https://www.linkedin.com/in/SoftDev-Kaye",
-    "https://x.com/SoftDev_Kaye",
-    "https://www.instagram.com/thee_softdev_kaye"
-  ]
-}
-</script>
+<!-- @generated:jsonld -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kaye Arnold","url":"https://kayearnold-portfolio.netlify.app/","jobTitle":"Backend & Full-Stack Systems Engineer","email":"mailto:contact.ArnoldDev@proton.me","image":"https://kayearnold-portfolio.netlify.app/assets/images/og.jpg","sameAs":["https://github.com/Kaye-Arnold","https://www.linkedin.com/in/SoftDev-Kaye","https://www.x.com/SoftDev_Kaye","https://www.instagram.com/thee_softdev_kaye"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Uganda Martyrs University"},"address":{"@type":"PostalAddress","addressCountry":"UG"},"knowsAbout":["Kotlin","Jetpack Compose","Room","Flutter","Dart","Firebase Auth","Cloud Firestore","TypeScript","Next.js","React","PostgreSQL","Row-Level Security","Supabase","Tailwind CSS","Service Workers / PWA","GitHub Actions","Netlify Functions"]}</script>
+<!-- @/generated:jsonld -->
 </head>
+
 <body>
-
-<!-- =================================================================
-     ICON SPRITE — 24×24, stroke-based, inherits currentColor
-================================================================== -->
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
-  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
-  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
-  <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-  <symbol id="i-mail-check" viewBox="0 0 24 24"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><path d="m3 7 9 6 9-6"/><path d="m15 18 2 2 4-4"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M10.5 12.5 9 14l1.5 1.5M13.5 12.5 15 14l-1.5 1.5"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21s7-3.5 7-9V5.5L12 3 5 5.5V12c0 5.5 7 9 7 9z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13"/><path d="M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></symbol>
-  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 14 4-4"/></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-</svg>
-
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12Z"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-mail-check" viewBox="0 0 24 24"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  </defs>
+</svg>
+
 <!-- =================================================================
-     TOP APP BAR
+     HEADER
 ================================================================== -->
-<header class="nav-root">
-  <nav class="container nav-inner" aria-label="Main navigation">
-    <a href="#top" class="nav-logo" aria-label="KayeArnold — back to top">
-      <span class="nav-logo-mark" aria-hidden="true">KA</span>
-      <span>Kaye<span class="nav-logo-accent">Arnold</span></span>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" title="Back to top">
+      <span class="brand-mark" aria-hidden="true">KA</span>
+      <span class="brand-name">Kaye Arnold</span>
     </a>
 
-    <div class="nav-desktop-links">
-      <a href="#projects" class="nav-link active">Projects</a>
-      <a href="#pillars"  class="nav-link">Engineering Pillars</a>
-      <a href="#contact"  class="nav-link">Contact</a>
-    </div>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#approach">Approach</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
 
-    <div class="nav-actions">
+    <div class="header-actions">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
         <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
-      <button class="hamburger" id="hamburger" type="button"
-              aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <span class="h-line"></span>
-        <span class="h-line"></span>
-        <span class="h-line"></span>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
       </button>
     </div>
+  </div>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <a class="mob-link" href="#work" onclick="closeMenu()">Work</a>
+    <a class="mob-link" href="#approach" onclick="closeMenu()">Approach</a>
+    <a class="mob-link" href="#about" onclick="closeMenu()">About</a>
+    <a class="mob-link" href="#contact" onclick="closeMenu()">Contact</a>
   </nav>
 </header>
 
-<!-- Mobile navigation drawer -->
-<nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
-  <a href="#projects" class="mob-link active" data-index="01" onclick="closeMenu()">Projects</a>
-  <a href="#pillars"  class="mob-link"        data-index="02" onclick="closeMenu()">Engineering Pillars</a>
-  <a href="#contact"  class="mob-link"        data-index="03" onclick="closeMenu()">Contact</a>
-</nav>
-
-<!-- =================================================================
-     MAIN
-================================================================== -->
 <main id="main">
-  <span id="top" aria-hidden="true"></span>
 
-  <!-- ── HERO ─────────────────────────────────────────────────── -->
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- ===============================================================
+       HERO
+  ================================================================ -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="mono-tag rise" style="--i:0">BACKEND &amp; FULL-STACK SYSTEMS ENGINEER</p>
-
-        <h1 class="hero-headline rise" id="hero-title" style="--i:1">
-          I build secure, reliable web and mobile apps that <em>keep working on slow connections and budget phones.</em>
-        </h1>
-
-        <p class="hero-sub rise" style="--i:2">
-          <span class="hero-cred">BSc Computer Science</span><span class="hero-sep" aria-hidden="true"> · </span>Authenticated, database-secured systems—built to be tested, measured, and verified.
-        </p>
-
-        <div class="hero-btns rise" style="--i:3">
-          <a href="#projects" class="btn btn-filled">
-            Inspect Systems
-            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
-             aria-label="LinkedIn profile (opens in a new tab)">
-            LinkedIn
-            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-          </a>
-          <a href="https://github.com/Kaye-Arnold/" class="btn btn-outlined" target="_blank" rel="noopener noreferrer"
-             aria-label="GitHub profile (opens in a new tab)">
-            GitHub
-            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-          </a>
+        <!-- @generated:hero -->
+        <p class="hero-eyebrow">Backend &amp; Full-Stack Systems Engineer</p>
+        <h1 class="hero-title" id="hero-heading">I build web and mobile apps for real phones and patchy networks.</h1>
+        <p class="hero-lede">Authenticated, database-secured web and mobile systems that keep working on budget Android phones and slow connections, built to be tested, measured and verified.</p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#work">See the work</a>
+          <a class="btn btn--ghost" href="mailto:contact.ArnoldDev@proton.me">Email Kaye</a>
+          <a class="btn btn--link" href="https://github.com/Kaye-Arnold" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-
-        <!-- Recruiter quick path: the address is visible, mail-to on click, one-tap copy (JS). -->
-        <div class="hero-contact rise" style="--i:4">
-          <a href="mailto:contact.ArnoldDev@proton.me" class="hero-email"
-             aria-label="Email Kaye at contact.ArnoldDev@proton.me">
-            <svg class="icon" aria-hidden="true"><use href="#i-mail-check"/></svg>
-            contact.ArnoldDev@proton.me
+        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span class="hero-status-item">Open to roles</span><span class="hero-status-item">Uganda <span class="clock" id="clock" data-tz="Africa/Kampala">(UTC+3)</span></span><span class="hero-status-item">remote-friendly</span></p>
+        <!-- @/generated:hero -->
+      </div>
+      <div class="hero-visual">
+        <!-- @generated:portrait -->
+        <img class="portrait" src="assets/images/kaye-arnold.jpg" alt="Portrait of Kaye Arnold" width="562" height="585" decoding="async" fetchpriority="high">
+        <!-- @/generated:portrait -->
+      </div>
+    </div>
+    <div class="container hero-proof">
+      <!-- @generated:proof -->
+      <ul class="proof" aria-label="Verified numbers from the work below">
+        <li class="proof-item">
+          <a href="#manifest"><span class="proof-value">15/15</span><span class="proof-label">tables under PostgreSQL Row-Level Security</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#cadence"><span class="proof-value">5</span><span class="proof-label">signed Android releases, each published with a SHA-256</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#cadence"><span class="proof-value">6</span><span class="proof-label">task states, enforced in Kotlin and again in SQLite triggers</span></a>
+        </li>
+        <li class="proof-item">
+          <a href="#campustrust"><span class="proof-value">3</span><span class="proof-label">Firestore collections with every write bounded by rules</span></a>
+        </li>
+      </ul>
+      <!-- @/generated:proof -->
+    </div>
+    <div class="container hero-reel">
+      <!-- @generated:reel -->
+      <ul class="reel" aria-label="Projects">
+        <li class="reel-item reel-item--web">
+          <a href="#manifest">
+            <span class="reel-thumb"><img src="assets/projects/manifest-home.webp" alt="" width="1280" height="800" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Manifest Fellowship</span><span class="reel-status">Live on the web</span></span>
           </a>
-          <button type="button" class="btn btn-text btn-sm copy-email" data-copy="contact.ArnoldDev@proton.me" hidden>
-            <svg class="icon copy-icon" aria-hidden="true"><use href="#i-copy"/></svg>
-            <svg class="icon copied-icon" aria-hidden="true"><use href="#i-check"/></svg>
-            <span class="copy-label">Copy email</span>
-          </button>
+        </li>
+        <li class="reel-item reel-item--phone">
+          <a href="#cadence">
+            <span class="reel-thumb"><img src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" alt="" width="448" height="884" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Cadence</span><span class="reel-status">Released</span></span>
+          </a>
+        </li>
+        <li class="reel-item reel-item--framed">
+          <a href="#campustrust">
+            <span class="reel-thumb"><img src="assets/projects/trust-home.webp" alt="" width="520" height="1019" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">CampusTrust</span><span class="reel-status">Released</span></span>
+          </a>
+        </li>
+        <li class="reel-item reel-item--phone">
+          <a href="#flickertv">
+            <span class="reel-thumb"><img src="assets/projects/flicker-settings.webp" alt="" width="390" height="844" loading="lazy" decoding="async"></span>
+            <span class="reel-text"><span class="reel-name">Flicker.TV</span><span class="reel-status">In progress</span></span>
+          </a>
+        </li>
+      </ul>
+      <!-- @/generated:reel -->
+    </div>
+  </section>
+
+  <!-- ===============================================================
+       RECRUITER SUMMARY
+  ================================================================ -->
+  <section class="recruiter reveal" id="summary" aria-labelledby="recruiter-title">
+    <div class="container">
+      <!-- @generated:recruiter -->
+      <div class="recruiter-head">
+        <h2 class="section-title" id="recruiter-title">The 30-second read</h2>
+        <div class="recruiter-actions">
+          <a class="btn btn--ghost btn--sm" href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a>
+          <button class="btn btn--ghost btn--sm copy-email" type="button" data-copy="contact.ArnoldDev@proton.me" hidden><span class="copy-label">Copy email</span></button>
           <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
-          <!-- TODO: add assets/docs/Kaye-Arnold-Resume.pdf, then uncomment:
-          <a href="assets/docs/Kaye-Arnold-Resume.pdf" class="btn btn-text btn-sm" download
-             aria-label="Download résumé (PDF)">
-            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Download Résumé (PDF)
-          </a>
-          -->
         </div>
       </div>
-
-      <figure class="hero-portrait rise" style="--i:2">
-        <div class="hero-portrait-frame">
-          <img src="assets/images/newportfolio.jpg"
-               alt="Portrait of Kaye Arnold"
-               width="562" height="585"
-               fetchpriority="high" decoding="async">
-        </div>
-        <figcaption class="hero-portrait-cap">
-          <span class="status-dot" aria-hidden="true"></span> <span>OPEN TO ROLES · UGANDA / REMOTE</span>
-        </figcaption>
-      </figure>
+      <dl class="recruiter-grid">
+        <div class="recruiter-row"><dt>Role</dt><dd>Backend &amp; Full-Stack Systems Engineer, final-year BSc Computer Science student at Uganda Martyrs University (Class of 2027).</dd></div>
+        <div class="recruiter-row"><dt>Looking for</dt><dd>Backend, full-stack or systems engineering roles and technical collaborations. Based in Uganda (UTC+3), open to remote.</dd></div>
+        <div class="recruiter-row"><dt>Proof</dt><dd>Three shipped systems with public source: a role-secured web platform (15 of 15 tables under PostgreSQL Row-Level Security), and two signed Android apps with five GitHub releases between them, each published with a SHA-256 checksum.</dd></div>
+        <div class="recruiter-row"><dt>How I work</dt><dd>Authorization enforced in the database, state machines enforced twice (code and triggers), CI gates on every release, and honest status labels: what is verified, what is pending.</dd></div>
+      </dl>
+      <!-- @/generated:recruiter -->
     </div>
   </section>
 
-  <!-- ── FLAGSHIP CASE STUDIES ──────────────────────────────────── -->
-  <section class="section" id="projects" aria-labelledby="projects-title">
+  <!-- ===============================================================
+       WORK — three case studies
+  ================================================================ -->
+  <section class="work" id="work" aria-labelledby="work-title">
     <div class="container">
-
       <header class="section-head reveal">
-        <p class="mono-tag">01 — Systems</p>
-        <h2 class="section-title" id="projects-title">Two flagship systems.<br>Both live — inspect the evidence.</h2>
+        <p class="section-eyebrow">Selected work</p>
+        <h2 class="section-title" id="work-title">Three systems, with the receipts.</h2>
         <p class="section-lede">
-          Each project opens with what it does and who it helps, with a working demo one click away.
-          Engineers: every validation drawer holds the architecture, test evidence and source links.
+          Each case study follows the same shape: the problem, who it is for, the constraints,
+          the decisions (each linked to the code that implements it), what was actually validated,
+          and what is still unproven. Status labels are literal: <em>Released</em> means a signed
+          build is published, <em>Live</em> means the URL works today.
         </p>
       </header>
 
-      <div class="bento">
-
-        <!-- ── 01 · MANIFEST FELLOWSHIP ─────────────────────────── -->
-        <article class="card card--wide reveal" aria-labelledby="p-manifest">
-          <div class="card-head">
-            <span class="card-index">01 · Web platform</span>
-            <span class="verify-badge">
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              RBAC &amp; RLS VERIFIED
-            </span>
+      <!-- @generated:work -->
+      <article class="case reveal" id="manifest" aria-labelledby="manifest-title">
+        <header class="case-head">
+          <div class="case-meta">
+            <span class="case-index" aria-hidden="true">01</span>
+            <span class="pill pill--live">Live on the web</span>
+            <span class="case-platform">Web platform</span>
           </div>
-
-          <div>
-            <h3 class="card-title" id="p-manifest">Manifest Fellowship</h3>
-            <p class="card-kicker">Campus ministry operations &amp; reporting platform</p>
-            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Gives a campus ministry one place to run events, attendance and reporting — and each member, minister and admin sees only what their role allows.</p>
-          </div>
-
-          <div class="card-split">
-            <ul class="points" role="list">
-              <li><strong>Private by default:</strong> database-level access rules guard all 15 tables.</li>
-              <li><strong>Role-scoped workspaces</strong> for members, ministers and admins.</li>
-              <li><strong>No self-promotion:</strong> only an admin can change anyone's role.</li>
-              <li><strong>Drafts stay hidden:</strong> visitors see published public events only.</li>
-            </ul>
-
-            <figure class="artifact">
-              <figcaption class="artifact-cap"><span>supabase/schema.sql</span><span>RLS</span></figcaption>
-              <div class="artifact-body">
-                <table class="matrix">
-                  <caption class="sr-only">Role permissions enforced by Row-Level Security policies</caption>
-                  <thead>
-                    <tr><th scope="col">Capability</th><th scope="col">Mbr</th><th scope="col">Min</th><th scope="col">Adm</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Read published public events</th>
-                      <td><svg class="icon m-yes" role="img" aria-label="Member: allowed"><use href="#i-check"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Minister: allowed"><use href="#i-check"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
-                    <tr><th scope="row">File attendance reports</th>
-                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Minister: allowed"><use href="#i-check"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
-                    <tr><th scope="row">Manage events</th>
-                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
-                      <td><svg class="icon m-no" role="img" aria-label="Minister: denied"><use href="#i-minus"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
-                    <tr><th scope="row">Change a user's role</th>
-                      <td><svg class="icon m-no" role="img" aria-label="Member: denied"><use href="#i-minus"/></svg></td>
-                      <td><svg class="icon m-no" role="img" aria-label="Minister: denied"><use href="#i-minus"/></svg></td>
-                      <td><svg class="icon m-yes" role="img" aria-label="Admin: allowed"><use href="#i-check"/></svg></td></tr>
-                  </tbody>
-                </table>
-                <p class="artifact-legend" aria-hidden="true">Mbr member · Min minister · Adm admin</p>
-              </div>
-            </figure>
-          </div>
-
-          <details class="drawer">
-            <summary>
-              <span>Inspect Architecture &amp; Validation Protocol</span>
-              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <section class="budget" aria-label="Measured impact and budgets">
-                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
-                <ul class="budget-list" role="list">
-                  <li><b>Security &amp; scale</b><span>Verified count: 15 tables, RLS enabled on 15 / 15, governed by 59 policies in <a href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener noreferrer">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>.</span></li>
-                  <li><b>Verification · P/04</b><span>Schema audit: every one of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. 53 of the 59 policies check the caller (<code>get_my_role()</code> or <code>auth.uid()</code>); the other 6 expose only published, public content.</span></li>
+          <h3 class="case-title" id="manifest-title">Manifest Fellowship</h3>
+          <p class="case-kicker">Campus ministry operations &amp; reporting platform</p>
+          <p class="case-summary">Gives a campus ministry one place to run events, schedules, attendance and outreach reporting, and each member, minister and admin sees only what their role allows.</p>
+          <div class="case-links"><a class="btn btn--primary btn--sm" href="https://manifest-fellowship.vercel.app/" target="_blank" rel="noopener">Live site<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/manifest_fellowship" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </header>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>A campus ministry runs events, schedules, attendance, outreach and finance reporting with volunteers in different roles. The data is sensitive (finance, follow-up and prayer records), so the hard problem is not the CRUD; it is making sure every row is readable and writable only by the roles that should see it, enforced somewhere the client cannot bypass.</p>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
+              <p>Three roles: members, ministers and admins. Members read published public content; ministers and admins file attendance reports; only admins manage events and schedules or change anyone&#39;s role.</p>
+            </div>
+            <div class="folds" data-folds>
+            <details class="fold" id="manifest-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>Authorization must hold even when the Next.js layer is bypassed and PostgREST is called directly.</li>
+                  <li>Three roles, no self-escalation, one shared database behind a public site and private workspaces.</li>
+                  <li>Hosted on free tiers (Vercel, Supabase), so the design cannot rely on always-on infrastructure.</li>
                 </ul>
-              </section>
-              <dl class="notes">
-                <div><dt>Scope</dt><dd>Events, announcements, attendance and outreach reporting, testimonies, finance, transport and media — a public site in front, role-gated workspaces behind it.</dd></div>
-                <div><dt>Row filtering</dt><dd>Public events are readable only when <code>visibility = 'public'</code> and <code>status = 'published'</code>; schedule items are filtered by audience (public / members / ministers).</dd></div>
-                <div><dt>Escalation guard</dt><dd>The <code>profiles</code> update policy keeps <code>role</code> unchanged unless the caller is an admin.</dd></div>
-                <div><dt>Validation</dt><dd>Verified by inspecting the schema: each of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>.</dd></div>
-              </dl>
-            </div>
-          </details>
-
-          <div class="card-foot">
-            <ul class="stack" role="list" aria-label="Tech stack">
-              <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL RLS</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://github.com/Kaye-Arnold/manifest_fellowship" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Manifest Fellowship — GitHub repository (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
-              </a>
-              <a href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Evidence: supabase/schema.sql on GitHub (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> schema.sql
-              </a>
-              <a href="https://manifest-fellowship.vercel.app/" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Manifest Fellowship — live demo (opens in a new tab)">
-                Live Demo <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ── 02 · CADENCE ─────────────────────────────────────── -->
-        <article class="card card--wide reveal" aria-labelledby="p-cadence">
-          <div class="card-head">
-            <span class="card-index">02 · Android</span>
-            <span class="verify-badge">
-              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              VOICE PIPELINE &amp; STATE INTEGRITY
-            </span>
-          </div>
-
-          <div>
-            <h3 class="card-title" id="p-cadence">Cadence: Voice-First Daily Accountability</h3>
-            <p class="card-kicker">Offline-first Android app + Next.js release site</p>
-            <p class="card-outcome"><span class="sr-only">Problem and outcome: </span>Helps people keep daily commitments through spoken check-ins and reminders that work fully offline on budget Android phones — no account, no cloud.</p>
-          </div>
-
-          <div class="card-split">
-            <ul class="points" role="list">
-              <li><strong>Private and offline:</strong> no account, no cloud, no internet permission.</li>
-              <li><strong>Reminders recover</strong> after reboots, time-zone changes and app updates.</li>
-              <li><strong>Data stays consistent:</strong> the database rejects invalid task changes.</li>
-              <li><strong>Checked automatically:</strong> unit tests and lint run on every push.</li>
-            </ul>
-
-            <figure class="artifact">
-              <figcaption class="artifact-cap"><span>TaskStateMachine.kt · allowed transitions</span><span>FSM</span></figcaption>
-              <div class="artifact-body">
-                <table class="fsm">
-                  <caption class="sr-only">Allowed task status transitions</caption>
-                  <thead><tr><th scope="col">From</th><th scope="col">To</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">PENDING</th><td>IN_PROGRESS · SKIPPED · RESCHEDULED</td></tr>
-                    <tr><th scope="row">IN_PROGRESS</th><td>COMPLETED · SNOOZED · SKIPPED</td></tr>
-                    <tr><th scope="row">COMPLETED</th><td>PENDING <span class="fsm-tag">reopen</span></td></tr>
-                    <tr><th scope="row">SKIPPED</th><td>PENDING <span class="fsm-tag">reopen</span></td></tr>
-                    <tr><th scope="row">SNOOZED</th><td>IN_PROGRESS · SKIPPED <span class="fsm-tag">recovery</span></td></tr>
-                    <tr><th scope="row">RESCHEDULED</th><td>IN_PROGRESS · SKIPPED <span class="fsm-tag">recovery</span></td></tr>
-                  </tbody>
-                </table>
               </div>
-            </figure>
-          </div>
-
-          <details class="drawer">
-            <summary>
-              <span>Inspect Architecture &amp; Validation Protocol</span>
-              <svg class="icon drawer-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </summary>
-            <div class="drawer-body">
-              <section class="budget" aria-label="Measured impact and budgets">
-                <h4 class="budget-title">Measured Impact &amp; Budgets</h4>
-                <ul class="budget-list" role="list">
-                  <li><b>Network &amp; privacy</b><span>Verified: no <code>INTERNET</code> permission declared in the app manifest — the core loop runs entirely on-device.</span></li>
-                  <li><b>Data integrity</b><span>Room schema v4 · 3 migrations · 3 integrity triggers that abort invalid writes.</span></li>
-                  <li><b>Release &amp; size</b><span>Signed <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0 APK<span class="sr-only"> (opens in a new tab)</span></a> at 2.3&nbsp;MB (2,297,127 bytes), shipped with a published SHA-256 checksum.</span></li>
-                  <li><b>Verification · P/04</b><span>CI on every push and pull request runs unit tests and lint: <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener noreferrer">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>. Migration and reliability suites run as on-device instrumented tests.</span></li>
+            </details>
+            <details class="fold" id="manifest-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>Authorization lives in PostgreSQL, not in the app</strong>
+                    <p>Row-Level Security is enabled on all 15 tables and governed by 59 policies. Policies resolve the caller&#39;s role through a <code>security definer</code> helper, <code>get_my_role()</code>, keyed on <code>auth.uid()</code>, so the same rules apply to the web app, the REST API and any future client.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">supabase/schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Roles are a database constraint, and only admins can change them</strong>
+                    <p><code>profiles.role</code> is limited to member, minister or admin by a CHECK constraint, and the update policy keeps <code>role</code> unchanged unless the caller is an admin, which closes the self-promotion path.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">profiles policies<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Publishing is a row filter, not a UI state</strong>
+                    <p>Public events are readable only when <code>visibility = &#39;public&#39;</code> and <code>status = &#39;published&#39;</code>; schedule items are filtered by audience (public, members, ministers). Drafts never leave the database.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">event &amp; schedule policies<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Server-side Supabase client in the Next.js App Router</strong>
+                    <p><code>@supabase/ssr</code> keeps the session on the server, Tailwind and Radix primitives keep the UI small, and <code>next-pwa</code> adds an installable shell.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/package.json" target="_blank" rel="noopener">package.json<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="manifest-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">1 verified · 1 none yet</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>Schema audit, re-run 16 Dec 2026</strong>
+                    <p>Every one of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. 53 of the 59 policies check the caller via <code>get_my_role()</code> or <code>auth.uid()</code>; the remaining 6 expose only published, public content.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--none">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">None yet</span> <strong>Automated tests</strong>
+                    <p>None yet. The repository runs ESLint only; authorization is verified by schema inspection, not by policy tests.</p>
+                    </div>
+                  </li>
                 </ul>
-              </section>
-              <dl class="notes">
-                <div><dt>Database guards</dt><dd>Room schema v4, reached through three versioned migrations (v1 to v4). Three triggers — <code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code> — <code>RAISE(ABORT)</code> on violations and are installed in <code>onOpen</code>.</dd></div>
-                <div><dt>Tests</dt><dd><code>TaskStateMachineTest</code> covers constrained pending and in-progress transitions, reopen-but-not-snooze for completed/skipped, and explicit recovery edges. Migration and reliability tests run on device.</dd></div>
-                <div><dt>Voice &amp; delivery</dt><dd>On-device speech and TTS only when the device provides them; typing is always available. The notification — not TTS — is the delivery mechanism.</dd></div>
-                <div><dt>Scheduling</dt><dd><code>AlarmManager</code> exact alarms with an inexact fallback; the receiver atomically claims each scheduled instant, and alarms reconcile after boot, time-zone change and package update.</dd></div>
-                <div><dt>Device validation</dt><dd>Reminder delivery is checked against a documented seven-day on-device protocol for the target phone (TECNO POP 7 · Android 12 · HiOS), including OEM battery-management settings. See the <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener noreferrer">device validation protocol<span class="sr-only"> (opens in a new tab)</span></a>.</dd></div>
-              </dl>
-            </div>
-          </details>
-
-          <div class="card-foot">
-            <ul class="stack" role="list" aria-label="Tech stack">
-              <li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>AlarmManager</li><li>Next.js</li>
-            </ul>
-            <div class="card-actions">
-              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability" class="btn btn-tonal btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Cadence — GitHub repository (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> GitHub Source
-              </a>
-              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Evidence: TaskStateMachineTest.kt on GitHub (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> TaskStateMachineTest.kt
-              </a>
-              <a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" class="btn btn-file btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Evidence: AppDatabase.kt on GitHub (opens in a new tab)">
-                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> AppDatabase.kt
-              </a>
-              <a href="https://cadence-voice-assistant.vercel.app/" class="btn btn-outlined btn-sm" target="_blank" rel="noopener noreferrer"
-                 aria-label="Cadence — live release site with v1.0.0 APK download (opens in a new tab)">
-                Live Demo <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-              </a>
+                <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="manifest-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>The live landing page still shows placeholder impact counters and contact details.</li>
+                  <li>Free-tier Supabase pauses idle databases, which can take the demo&#39;s sign-in offline until it is resumed.</li>
+                  <li>Next: RLS policy tests that assert each role&#39;s allowed and denied operations.</li>
+                </ul>
+              </div>
+            </details>
             </div>
           </div>
-        </article>
-
-      </div>
+          <aside class="case-side">
+            <figure class="stage stage--web" data-stage>
+              <div class="device" style="--ratio: 1280 / 800">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/manifest-home.webp" alt="Manifest Fellowship public landing page: &quot;Reaching Every Student, One Campus at a Time&quot; with a Sign In button" width="1280" height="800" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/manifest-login.webp" alt="Manifest Fellowship sign-in page with Google sign-in and email and password fields" width="1280" height="800" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
+              </div>
+              <div class="tabs" role="group" aria-label="Manifest Fellowship screens">
+                <button class="tab" type="button" aria-pressed="true" data-shot="0">Public site</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="1">Sign in</button>
+              </div>
+              <figcaption class="stage-caption">Screen captures of the public landing page and the sign-in page.</figcaption>
+            </figure>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="manifest-artifact">
+                <summary class="fold-summary"><h4>Who can do what</h4><span class="fold-meta">4 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--matrix">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="Role permissions enforced by Row-Level Security policies (supabase/schema.sql)">
+                      <table class="matrix">
+                        <thead><tr><th scope="col">Action</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row">Read published public events</th><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">File attendance reports</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">Manage events and schedules</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">Change a user&#39;s role</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>Role permissions enforced by Row-Level Security policies (supabase/schema.sql)</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </div>
+            <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL RLS</li><li>Tailwind CSS</li><li>next-pwa</li></ul>
+            <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </aside>
+        </div>
+      </article>
+      <article class="case reveal" id="cadence" aria-labelledby="cadence-title">
+        <header class="case-head">
+          <div class="case-meta">
+            <span class="case-index" aria-hidden="true">02</span>
+            <span class="pill pill--released">Released</span>
+            <span class="case-platform">Android app + release site</span>
+            <span class="case-release">v1.1.0 · 16 Dec 2026</span>
+          </div>
+          <h3 class="case-title" id="cadence-title">Cadence <span class="case-subtitle">Voice-First Daily Accountability</span></h3>
+          <p class="case-kicker">Offline-first daily planner you can talk to, with a Next.js release site</p>
+          <p class="case-summary">Helps people keep one meaningful daily commitment through spoken or typed check-ins and reminders that run entirely on the phone: no account, no hosted database.</p>
+          <div class="case-links"><a class="btn btn--primary btn--sm" href="https://cadence-voice-assistant.vercel.app/" target="_blank" rel="noopener">Release site<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/latest" target="_blank" rel="noopener">Latest APK<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </header>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>Habit apps assume a fast phone, a stable connection and an account. On a 2 GB-RAM TECNO POP 7 with intermittent data, a reminder that depends on a backend or a push service simply does not arrive. Cadence treats the phone as the whole system: local storage, local alarms, local speech.</p>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
+              <p>People who want one daily loop (plan, prompt, act, report, reflect) without streak-shaming or cloud sync. The reference device is a TECNO POP 7 (Android 12, HiOS, 2 GB RAM).</p>
+            </div>
+            <div class="folds" data-folds>
+            <details class="fold" id="cadence-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>No account, no hosted database and no AI endpoint anywhere in the core loop.</li>
+                  <li>Budget hardware: 2 GB RAM, Android 12 with HiOS background restrictions.</li>
+                  <li>Android and OEM battery management can delay or drop alarms, so delivery cannot be assumed.</li>
+                  <li>Distributed as a signed APK outside the Play Store, so every update must install in place.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="fold" id="cadence-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">5</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>One state machine owns every task transition</strong>
+                    <p><code>TaskStateMachine.kt</code> is the single source of truth: PENDING to IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS to COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED reopen to PENDING; SNOOZED and RESCHEDULED recover to IN_PROGRESS or SKIPPED.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/domain/TaskStateMachine.kt" target="_blank" rel="noopener">TaskStateMachine.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The database refuses what the code would refuse</strong>
+                    <p>Room schema v4, reached through three versioned migrations. Three SQLite triggers (<code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code>) <code>RAISE(ABORT)</code> on invalid writes and are reinstalled every time the database opens, so a stale UI cannot corrupt a task.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" target="_blank" rel="noopener">AppDatabase.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The notification is the delivery mechanism; speech is optional</strong>
+                    <p>On-device recognition and text-to-speech are used only when the device provides them, and typing is always available. TTS is time-boxed and never the thing a reminder depends on.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">docs/DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Exact alarms with an inexact fallback, re-registered after reboot</strong>
+                    <p><code>SCHEDULE_EXACT_ALARM</code> is requested but not assumed; when it is denied the app falls back to inexact scheduling and says so. <code>RECEIVE_BOOT_COMPLETED</code> lets the receiver read Room and re-register alarms after a restart or a time-zone change.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/AndroidManifest.xml" target="_blank" rel="noopener">AndroidManifest.xml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Releases are checked for in-place upgrade before they are published</strong>
+                    <p>On a version tag, CI builds the signed APK, publishes its SHA-256 and verifies the signing certificate against the previous release&#39;s APK, so an update never fails with a certificate mismatch.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="cadence-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">2 verified · 1 not yet run</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>CI on every push and pull request</strong>
+                    <p><code>./gradlew testDebugUnitTest lintDebug</code> plus Python unit tests for the release scripts, in GitHub Actions.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>State-machine unit tests</strong>
+                    <p><code>TaskStateMachineTest</code> covers the constrained pending and in-progress transitions, reopen-but-not-snooze for completed and skipped tasks, and the explicit recovery edges.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" target="_blank" rel="noopener">TaskStateMachineTest.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--pending">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Not yet run</span> <strong>On-device validation: documented, not yet run</strong>
+                    <p>A seven-day protocol for the TECNO POP 7 (offline for the whole window; reboot, time-zone change, DND, denied permissions, HiOS battery controls) is written down with acceptance criteria. As of v1.1.0 its sign-off log reads NOT RUN, so alarm delivery on that device is still unproven.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                </ul>
+                <p class="research-note">No formal user research was conducted. The daily loop and the no-streak principle are stated design positions, not findings from a study.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="cadence-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>v1.1.0 adds the INTERNET permission to stream a short brand video at startup, with a local fallback when offline; v1.0.0 declared no INTERNET permission. The core loop still runs fully offline.</li>
+                  <li>The device validation protocol has not been executed yet; reminder delivery under HiOS battery management is unproven.</li>
+                  <li>The screens shown are rendered from the project&#39;s HTML prototypes, not captured from a device.</li>
+                </ul>
+              </div>
+            </details>
+            </div>
+          </div>
+          <aside class="case-side">
+            <figure class="stage stage--phone" data-stage>
+              <div class="device" style="--ratio: 448 / 884">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" data-tour="Your next move" alt="Cadence Today screen: the next move &quot;Read 10 pages&quot;, a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks" width="448" height="884" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/cadence-loop.webp" data-light-src="assets/projects/cadence-loop-light.webp" data-tour="Plan it" alt="Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-reflect.webp" data-light-src="assets/projects/cadence-reflect-light.webp" data-tour="Look back calmly" alt="Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-setup.webp" data-light-src="assets/projects/cadence-setup-light.webp" data-tour="Set up once" alt="Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-splash.webp" data-light-src="assets/projects/cadence-splash-light.webp" data-tour="Daily accountability, without the noise." alt="Cadence splash screen: &quot;Daily accountability, without the noise.&quot;" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
+              </div>
+              <p class="stage-lead" aria-live="polite">Your next move</p>
+              <div class="tabs" role="group" aria-label="Cadence screens">
+                <button class="tab" type="button" aria-pressed="true" data-shot="0">Today</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="1">Loop</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="2">Reflect</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="3">Setup</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="4">Splash</button>
+                <button class="tab tab--tour" type="button" aria-pressed="false" data-tour-toggle><span class="tour-icon" aria-hidden="true"></span>Tour</button>
+              </div>
+              <figcaption class="stage-caption">Interface designs rendered from the project’s HTML prototypes in both themes, not device captures.</figcaption>
+            </figure>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="cadence-artifact">
+                <summary class="fold-summary"><h4>Allowed task transitions</h4><span class="fold-meta">6 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--fsm">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger">
+                      <table class="fsm">
+                        <thead><tr><th scope="col">From</th><th scope="col">Allowed next states</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row"><code>PENDING</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <code>RESCHEDULED</code></td></tr>
+                          <tr><th scope="row"><code>IN_PROGRESS</code></th><td><code>COMPLETED</code> <code>SNOOZED</code> <code>SKIPPED</code></td></tr>
+                          <tr><th scope="row"><code>COMPLETED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
+                          <tr><th scope="row"><code>SKIPPED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
+                          <tr><th scope="row"><code>SNOOZED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
+                          <tr><th scope="row"><code>RESCHEDULED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <details class="fold" id="cadence-release">
+                <summary class="fold-summary"><h4>Release details</h4><span class="fold-meta">v1.1.0 · 2.4 MiB</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <dl class="release">
+                    <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
+                    <div><dt>APK</dt><dd>2.4 MiB · SHA-256 published</dd></div>
+                    <div><dt>Requires</dt><dd>Android 12 or newer</dd></div>
+                    <div><dt>Releases</dt><dd>v1.0.0 2.2 MiB → v1.1.0 2.4 MiB</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+            <ul class="stack" aria-label="Stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>AlarmManager</li><li>Next.js</li><li>GitHub Actions</li></ul>
+            <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" target="_blank" rel="noopener">TaskStateMachineTest.kt<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" target="_blank" rel="noopener">AppDatabase.kt<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </aside>
+        </div>
+      </article>
+      <article class="case reveal" id="campustrust" aria-labelledby="campustrust-title">
+        <header class="case-head">
+          <div class="case-meta">
+            <span class="case-index" aria-hidden="true">03</span>
+            <span class="pill pill--released">Released</span>
+            <span class="case-platform">Android app + download portal</span>
+            <span class="case-release">v1.0.2 · 16 Dec 2026</span>
+          </div>
+          <h3 class="case-title" id="campustrust-title">CampusTrust</h3>
+          <p class="case-kicker">Trust-based local service finder for the UMU Nkozi community</p>
+          <p class="case-summary">Helps students at Uganda Martyrs University find electricians, plumbers, boda riders, peer tutors and general fundis, read community reviews and message a provider on WhatsApp, with no account needed to browse.</p>
+          <div class="case-links"><a class="btn btn--primary btn--sm" href="https://campus-trust-portal.vercel.app/" target="_blank" rel="noopener">Download portal<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/releases/latest" target="_blank" rel="noopener">Latest APK<span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </header>
+        <div class="case-body">
+          <div class="case-main">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>Finding a reliable fundi near campus runs on word of mouth. The product problem is discovery plus trust: profiles, ratings and reviews. The engineering problem is keeping those ratings honest when the client is a sideloaded APK that anyone can modify and point at the same Firestore database.</p>
+            </div>
+            <div class="case-block">
+              <h4>Users</h4>
+              <p>Students and residents of UMU Nkozi looking for a service; providers listed by category with a verified badge, a bio, a photo and their review history.</p>
+            </div>
+            <div class="folds" data-folds>
+            <details class="fold" id="campustrust-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>The Flutter app talks to Firestore directly, so security rules are the only server-side enforcement.</li>
+                  <li>Browsing must work without sign-in; writing a review requires Google sign-in.</li>
+                  <li>Sideloaded from GitHub Releases, so updates must install in place over the previous build.</li>
+                  <li>Budget phones: the first release was 50.6 MiB, so APK size became a tracked release metric.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="fold" id="campustrust-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">5</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>A rating can only move the way one honest review moves it</strong>
+                    <p>The providers update rule allows only <code>ratingAverage</code> and <code>ratingCount</code> to change, requires the count to increase by exactly one, and keeps the new average inside the band a single 1 to 5 star review can produce from the previous state. A hostile client cannot write <code>ratingCount = 99999</code>.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Reviews are owned and immutable</strong>
+                    <p>Creating a review requires a signed-in user whose uid matches the review&#39;s <code>userId</code> and a rating between 1 and 5; update and delete are denied for everyone, so a review cannot be edited away later.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Tag-driven release pipeline with a fixed signing key</strong>
+                    <p>Pushing a <code>v*</code> tag runs <code>flutter analyze</code>, <code>flutter test</code>, builds the release APK, writes a SHA-256 next to it and publishes a GitHub Release. A pinned release keystore keeps updates installing in place.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The download portal cannot lie about builds</strong>
+                    <p>The Next.js portal reads releases, sizes and checksums from the GitHub Releases API, so the page can only ever advertise a build that actually exists.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/campus-trust-portal" target="_blank" rel="noopener">campus-trust-portal<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>APK size as a release metric</strong>
+                    <p>v1.0.0 shipped at 50.6 MiB; v1.0.1 cut it to 9.6 MiB with an arm64-only build and compressed packaging; v1.0.2 ships one 16.6 MiB APK that installs on both 32-bit and 64-bit phones.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="campustrust-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">2 verified · 1 known gap</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>CI gate on every tagged release</strong>
+                    <p><code>flutter analyze</code> and <code>flutter test</code> must pass before the APK is built. Unit tests cover search matching and the user model.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/test" target="_blank" rel="noopener">test/<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>Security review follow-ups shipped in v1.0.2</strong>
+                    <p>Truthful search copy, a SECURITY.md with private vulnerability reporting, and the bounded rating writes described above.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--gap">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Known gap</span> <strong>Known gap, documented in the rules</strong>
+                    <p>A signed-in user can still post repeat reviews, because rules cannot query for prior reviews. Fixing it needs a deterministic review document ID in the app.</p>
+                    </div>
+                  </li>
+                </ul>
+                <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="campustrust-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">2</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>Repeat reviews by the same user are not yet prevented (see above).</li>
+                  <li>The screens shown are design mockups with sample data; the released app may differ in detail.</li>
+                </ul>
+              </div>
+            </details>
+            </div>
+          </div>
+          <aside class="case-side">
+            <figure class="stage stage--framed" data-stage>
+              <div class="device" style="--ratio: 520 / 1019">
+                <div class="shots">
+                  <img class="shot is-on" src="assets/projects/trust-home.webp" data-tour="Find a service" alt="CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card" width="520" height="1019" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/trust-provider-profile.webp" data-tour="Check the reviews" alt="CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-write-review.webp" data-tour="Share your experience" alt="CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-splash.webp" data-tour="Good services. Built on trust." alt="CampusTrust splash screen: &quot;Good services. Built on trust.&quot; for UMU Nkozi" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                </div>
+              </div>
+              <p class="stage-lead" aria-live="polite">Find a service</p>
+              <div class="tabs" role="group" aria-label="CampusTrust screens">
+                <button class="tab" type="button" aria-pressed="true" data-shot="0">Home</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="1">Profile</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="2">Review</button>
+                <button class="tab" type="button" aria-pressed="false" data-shot="3">Splash</button>
+                <button class="tab tab--tour" type="button" aria-pressed="false" data-tour-toggle><span class="tour-icon" aria-hidden="true"></span>Tour</button>
+              </div>
+              <figcaption class="stage-caption">Design mockups with sample providers and reviews; the released app may differ in detail.</figcaption>
+            </figure>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="campustrust-artifact">
+                <summary class="fold-summary"><h4>What each collection allows</h4><span class="fold-meta">3 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--rules">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="What each Firestore collection allows (firestore.rules)">
+                      <table class="rules">
+                        <thead><tr><th scope="col">Collection</th><th scope="col">Read</th><th scope="col">Create</th><th scope="col">Update</th><th scope="col">Delete</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row"><code>users</code></th><td class="yes">signed-in</td><td class="yes">owner</td><td class="yes">owner</td><td class="no">never</td></tr>
+                          <tr><th scope="row"><code>providers</code></th><td class="yes">public</td><td class="no">never</td><td class="yes">rating fields only, +1 review, bounded average</td><td class="no">never</td></tr>
+                          <tr><th scope="row"><code>reviews</code></th><td class="yes">public</td><td class="yes">signed-in, own uid, 1–5 stars</td><td class="no">never</td><td class="no">never</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>What each Firestore collection allows (firestore.rules)</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <details class="fold" id="campustrust-release">
+                <summary class="fold-summary"><h4>Release details</h4><span class="fold-meta">v1.0.2 · 16.6 MiB</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <dl class="release">
+                    <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/campus-trust-umu/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
+                    <div><dt>APK</dt><dd>16.6 MiB · SHA-256 published</dd></div>
+                    <div><dt>Requires</dt><dd>Android 5.0 or newer (32- and 64-bit)</dd></div>
+                    <div><dt>Releases</dt><dd>v1.0.0 50.6 MiB → v1.0.1 9.6 MiB → v1.0.2 16.6 MiB</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
+            <ul class="stack" aria-label="Stack"><li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Next.js</li><li>GitHub Actions</li></ul>
+            <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a></p>
+          </aside>
+        </div>
+      </article>
+      <h3 class="work-more" id="work-more">Also in progress</h3>
+      <article class="case case--compact reveal" id="flickertv" aria-labelledby="flickertv-title">
+        <div class="case-head">
+          <div class="case-meta">
+            <span class="case-index" aria-hidden="true">04</span>
+            <span class="pill pill--progress">In progress</span>
+            <span class="case-platform">Progressive web app</span>
+          </div>
+          <h3 class="case-title" id="flickertv-title">Flicker.TV</h3>
+          <p class="case-kicker">Phone-first PWA for public-domain films, built for 2G and 3G</p>
+          <p class="case-summary">A vertical swipe feed of public-domain films from the Internet Archive. Turbo Mode activates automatically on 2G/3G connections, a three-tier service-worker cache keeps the shell and posters available with LRU bounds, and a memory manager caps video buffers at 512 MB.</p>
+          <p class="case-limit">The live deployment currently returns a server error, so it is not linked here until it is stable.</p>
+          <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Swiper</li><li>Service Worker</li></ul>
+          <div class="case-links"><a class="btn btn--ghost btn--sm" href="https://github.com/Kaye-Arnold/FlickerTV" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in a new tab)</span></a><a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/FlickerTV/blob/main/public/sw.js" target="_blank" rel="noopener">public/sw.js<span class="sr-only"> (opens in a new tab)</span></a></div>
+        </div>
+        <figure class="stage stage--phone" data-stage>
+          <div class="device" style="--ratio: 390 / 844">
+            <div class="shots">
+              <img class="shot is-on" src="assets/projects/flicker-settings.webp" alt="Flicker.TV settings: playback, network connection and speed, film catalog cache status and storage controls" width="390" height="844" loading="lazy" decoding="async">
+              <img class="shot" src="assets/projects/flicker-watchlist.webp" alt="Flicker.TV watchlist, empty, inviting the viewer to bookmark films from the discovery feed" width="390" height="844" loading="lazy" decoding="async" aria-hidden="true">
+            </div>
+          </div>
+          <div class="tabs" role="group" aria-label="Flicker.TV screens">
+            <button class="tab" type="button" aria-pressed="true" data-shot="0">Settings</button>
+            <button class="tab" type="button" aria-pressed="false" data-shot="1">Watchlist</button>
+          </div>
+          <figcaption class="stage-caption">Screen captures of the settings and watchlist pages.</figcaption>
+        </figure>
+      </article>
+      <!-- @/generated:work -->
     </div>
   </section>
 
-  <!-- ── ENGINEERING PILLARS ────────────────────────────────────── -->
-  <section class="section pillars-section" id="pillars" aria-labelledby="pillars-title">
+  <!-- ===============================================================
+       APPROACH
+  ================================================================ -->
+  <section class="approach" id="approach" aria-labelledby="approach-title">
     <div class="container">
-
       <header class="section-head reveal">
-        <p class="mono-tag">02 — Engineering Pillars</p>
-        <h2 class="section-title" id="pillars-title">How the work gets built.</h2>
-        <p class="section-lede">Four principles, each traceable to shipped code — no self-rated percentages.</p>
+        <p class="section-eyebrow">How I build</p>
+        <h2 class="section-title" id="approach-title">Four habits, each visible in the work above.</h2>
       </header>
-
-      <ol class="pillars" role="list">
-        <li class="pillar reveal" style="--i:0">
-          <div class="pillar-top">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>
-            <span class="pillar-num">P/01</span>
-          </div>
+      <!-- @generated:pillars -->
+      <ol class="pillars">
+        <li class="pillar reveal">
+          <span class="pillar-num" aria-hidden="true">P/01</span>
           <h3 class="pillar-title">Backend &amp; Data</h3>
-          <p class="pillar-text">Relational schema design, migrations, and deterministic API boundaries.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship · Cadence</p>
+          <p>Relational schema design, versioned migrations and deterministic API boundaries.</p>
+          <p class="pillar-evidence"><span>Shown in:</span> <a href="#manifest">Manifest Fellowship</a> <a href="#cadence">Cadence</a> <a href="#campustrust">CampusTrust</a></p>
         </li>
-
-        <li class="pillar reveal" style="--i:1">
-          <div class="pillar-top">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
-            <span class="pillar-num">P/02</span>
-          </div>
+        <li class="pillar reveal">
+          <span class="pillar-num" aria-hidden="true">P/02</span>
           <h3 class="pillar-title">Security &amp; Auth</h3>
-          <p class="pillar-text">Zero-trust validation, PostgreSQL Row-Level Security, and role-based access control.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Manifest Fellowship</p>
+          <p>Zero-trust validation: PostgreSQL Row-Level Security, role-based access control, Firestore rules that bound every write.</p>
+          <p class="pillar-evidence"><span>Shown in:</span> <a href="#manifest">Manifest Fellowship</a> <a href="#campustrust">CampusTrust</a></p>
         </li>
-
-        <li class="pillar reveal" style="--i:2">
-          <div class="pillar-top">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span>
-            <span class="pillar-num">P/03</span>
-          </div>
+        <li class="pillar reveal">
+          <span class="pillar-num" aria-hidden="true">P/03</span>
           <h3 class="pillar-title">Resource Performance</h3>
-          <p class="pillar-text">Offline-first apps, lean payloads, and budget-phone targets.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Cadence · this site</p>
+          <p>Offline-first apps, small signed APKs, lean payloads and budget-phone targets.</p>
+          <p class="pillar-evidence"><span>Shown in:</span> <a href="#cadence">Cadence</a> <a href="#campustrust">CampusTrust</a> <a href="#colophon">this site</a></p>
         </li>
-
-        <li class="pillar reveal" style="--i:3">
-          <div class="pillar-top">
-            <span class="pillar-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
-            <span class="pillar-num">P/04</span>
-          </div>
+        <li class="pillar reveal">
+          <span class="pillar-num" aria-hidden="true">P/04</span>
           <h3 class="pillar-title">Verification</h3>
-          <p class="pillar-text">State-machine tests, migration checks, and reproducible validation protocols.</p>
-          <p class="pillar-evidence"><b>Evidence</b><br>Cadence</p>
+          <p>State-machine tests, CI gates on every release, schema audits and validation protocols that say plainly what has and has not been run.</p>
+          <p class="pillar-evidence"><span>Shown in:</span> <a href="#cadence">Cadence</a> <a href="#campustrust">CampusTrust</a> <a href="#manifest">Manifest Fellowship</a> <a href="#colophon">this site</a></p>
         </li>
       </ol>
-
+      <!-- @/generated:pillars -->
     </div>
   </section>
 
-  <!-- ── CONTACT ────────────────────────────────────────────────── -->
-  <section class="section" id="contact" aria-labelledby="contact-title">
-    <div class="container contact-grid">
-
-      <div class="contact-intro reveal">
-        <p class="mono-tag">03 — Contact</p>
-        <h2 class="section-title" id="contact-title">Let's talk systems.</h2>
-
-        <p class="availability">
-          <span class="availability-dot" aria-hidden="true"></span>
-          <span>Open to Backend, Full-Stack &amp; Systems Engineering roles and technical collaborations.</span>
+  <!-- ===============================================================
+       ABOUT
+  ================================================================ -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <header class="section-head reveal">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-title" id="about-title">Final-year computer scientist, already shipping.</h2>
+      </header>
+      <div class="about-body reveal">
+        <p>
+          I am Kaye Arnold, a Backend &amp; Full-Stack Systems Engineer studying for a
+          <strong>BSc in Computer Science at Uganda Martyrs University (Class of 2027)</strong>.
+          I build for the phones and networks people around me actually have: budget Android devices,
+          2 GB of RAM, data that comes and goes. That shapes everything from where authorization lives
+          (the database) to how big an APK is allowed to be.
         </p>
+        <p>
+          The three systems above are mine end to end: schema and security rules, app code, release
+          pipelines and the honest documentation of what has and has not been verified. I am looking
+          for backend, full-stack or systems engineering roles and collaborations, in Uganda or remote.
+        </p>
+        <!-- @generated:tools -->
+        <ul class="tools" aria-label="Tools and technologies"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>TypeScript</li><li>Next.js</li><li>React</li><li>PostgreSQL</li><li>Row-Level Security</li><li>Supabase</li><li>Tailwind CSS</li><li>Service Workers / PWA</li><li>GitHub Actions</li><li>Netlify Functions</li></ul>
+        <!-- @/generated:tools -->
+      </div>
+    </div>
+  </section>
 
-        <ul class="direct-list" role="list" aria-label="Direct contact">
-          <li>
-            <a href="mailto:contact.ArnoldDev@proton.me" class="direct-link">
-              <span class="dl-label">Email</span>
-              <span class="dl-value">contact.ArnoldDev@proton.me</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/Kaye-Arnold/" class="direct-link" target="_blank" rel="noopener noreferrer">
-              <span class="dl-label">GitHub</span>
-              <span class="dl-value">github.com/Kaye-Arnold</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/SoftDev-Kaye" class="direct-link" target="_blank" rel="noopener noreferrer">
-              <span class="dl-label">LinkedIn</span>
-              <span class="dl-value">in/SoftDev-Kaye</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-              <span class="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
+  <!-- ===============================================================
+       CONTACT
+  ================================================================ -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact-grid">
+      <div class="contact-copy reveal">
+        <p class="section-eyebrow">Contact</p>
+        <h2 class="section-title" id="contact-title">Let's talk systems.</h2>
+        <p class="section-lede">
+          Hiring for a backend or full-stack role, or building something that has to survive a slow
+          network? Email is the fastest route; the form below delivers to the same inbox.
+        </p>
+        <ul class="contact-list">
+          <li><a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a></li>
+          <li><a href="https://github.com/Kaye-Arnold" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>github.com/Kaye-Arnold<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://www.linkedin.com/in/SoftDev-Kaye" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/SoftDev-Kaye<span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
 
-      <div class="form-panel reveal" id="contact-panel" style="--i:1">
-        <p class="form-panel-title">Send a message</p>
-
-        <!-- FormSubmit: native POST works without JS; js/contact.js upgrades it to an
-             in-page AJAX submission (https://formsubmit.co/ajax/…) with inline feedback. -->
+      <div class="contact-form-wrap reveal">
         <form id="contact-form" class="contact-form"
               method="POST" action="https://formsubmit.co/contact.ArnoldDev@proton.me"
               aria-label="Contact form">
 
-          <!-- FormSubmit configuration — keep at the top of the form -->
+          <!-- FormSubmit configuration: keep at the top of the form -->
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_subject" value="New message from kayearnold-portfolio">
@@ -588,41 +843,38 @@
           <div class="form-field">
             <label class="form-label" for="f-msg">Message</label>
             <textarea class="form-input form-ta" id="f-msg" name="message" rows="5"
-                      placeholder="The role, the system, or the problem you're working on…"
+                      placeholder="The role, the system, or the problem you're working on"
                       required minlength="10" maxlength="3000"
                       aria-describedby="f-msg-error"></textarea>
             <p class="form-error" id="f-msg-error" aria-live="polite"></p>
           </div>
 
-          <!-- Global status banner (network / server errors) -->
           <div class="form-status" id="contact-status" role="alert" aria-live="assertive"></div>
 
           <div class="form-footer">
-            <p class="form-note">Delivered to contact.ArnoldDev@proton.me.</p>
-            <button type="submit" class="btn btn-filled form-submit" id="contact-submit">
+            <p class="form-note">Delivered to contact.ArnoldDev@proton.me. No tracking, no mailing list.</p>
+            <button type="submit" class="btn btn--primary form-submit" id="contact-submit">
               <span class="form-spinner" aria-hidden="true"></span>
-              <span class="form-submit-label">Send Message</span>
+              <span class="form-submit-label">Send message</span>
             </button>
           </div>
         </form>
 
-        <!-- Success state — a <template> is inert: not rendered, not in page text. js/contact.js
-             clones it in only after FormSubmit confirms delivery. -->
+        <!-- Success state. A <template> is inert; js/contact.js clones it in after FormSubmit confirms delivery. -->
         <template id="contact-success-tpl">
         <div class="form-success" id="contact-success" role="status" aria-live="polite" tabindex="-1">
           <div class="form-success-icon" aria-hidden="true">
             <svg class="icon"><use href="#i-mail-check"/></svg>
           </div>
-          <h3 class="form-success-title">Thank you, your message has been sent successfully!</h3>
+          <h3 class="form-success-title">Thank you, your message has been sent.</h3>
           <p class="form-success-text">
-            Your message is on its way to Kaye. Need to add something? Send another message
-            or email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> directly.
+            It is on its way to Kaye. Need to add something? Send another message or email
+            <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a> directly.
           </p>
-          <button type="button" class="btn btn-outlined" id="contact-reset">Send another message</button>
+          <button type="button" class="btn btn--ghost" id="contact-reset">Send another message</button>
         </div>
         </template>
       </div>
-
     </div>
   </section>
 
@@ -633,56 +885,35 @@
 ================================================================== -->
 <footer class="site-footer" aria-label="Site footer">
   <div class="container">
-    <div class="footer-top">
-      <div>
-        <p class="footer-brand">KayeArnold</p>
-        <p class="footer-desc">
-          Backend &amp; full-stack systems engineering — authenticated, database-secured applications
-          and resource-aware systems. Open to Backend, Full-Stack &amp; Systems Engineering roles and
-          technical collaborations.
-        </p>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <span class="footer-col-title">Navigation</span>
-          <ul class="footer-nav" role="list">
-            <li><a href="#projects" class="f-link">Projects</a></li>
-            <li><a href="#pillars"  class="f-link">Engineering Pillars</a></li>
-            <li><a href="#contact"  class="f-link">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <span class="footer-col-title">More on GitHub</span>
-          <ul class="footer-nav" role="list">
-            <li><a href="https://github.com/Kaye-Arnold/FlickerTV" class="f-link" target="_blank" rel="noopener noreferrer">FlickerTV<span class="sr-only"> — offline-first video PWA (opens in a new tab)</span></a></li>
-            <li><a href="https://github.com/Kaye-Arnold/campus-trust-umu" class="f-link" target="_blank" rel="noopener noreferrer">CampusTrust<span class="sr-only"> — Flutter app with Firestore security rules (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <span class="footer-col-title">Elsewhere</span>
-          <ul class="footer-nav" role="list">
-            <li><a href="https://github.com/Kaye-Arnold/" class="f-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/SoftDev-Kaye" class="f-link" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://www.x.com/SoftDev_Kaye" class="f-link" target="_blank" rel="noopener noreferrer">X</a></li>
-            <li><a href="https://www.instagram.com/thee_softdev_kaye" class="f-link" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-            <li><a href="mailto:contact.ArnoldDev@proton.me" class="f-link">Email</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <section class="colophon reveal" id="colophon" aria-labelledby="colophon-title">
+      <h2 class="footer-heading" id="colophon-title">About this site</h2>
+      <p>
+        Zero frameworks: hand-written HTML, CSS and vanilla JavaScript, self-hosted fonts, no trackers.
+        The case studies and the assistant's facts are generated from one file,
+        <a href="https://github.com/Kaye-Arnold/kayearnold-portfolio/blob/main/content/portfolio.json" target="_blank" rel="noopener"><code>content/portfolio.json</code><span class="sr-only"> (opens in a new tab)</span></a>,
+        and <a href="https://github.com/Kaye-Arnold/kayearnold-portfolio/blob/main/scripts/check.mjs" target="_blank" rel="noopener">a dependency-free check<span class="sr-only"> (opens in a new tab)</span></a>
+        fails the deploy if the page drifts from it, a link target is missing, or a file exceeds its byte budget.
+        The assistant runs in a Netlify Function so the Gemini key never reaches the browser.
+        <a href="https://github.com/Kaye-Arnold/kayearnold-portfolio" target="_blank" rel="noopener">Source on GitHub<span class="sr-only"> (opens in a new tab)</span></a>.
+      </p>
+    </section>
+
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 KayeArnold · Static HTML, CSS &amp; vanilla JS on Netlify</p>
-      <a href="#top" class="back-top">
-        Back to top
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
-      </a>
+      <p class="footer-brand">Kaye Arnold · Backend &amp; Full-Stack Systems Engineer · Uganda</p>
+      <ul class="footer-social" aria-label="Profiles">
+        <li><a href="https://github.com/Kaye-Arnold" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.linkedin.com/in/SoftDev-Kaye" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.x.com/SoftDev_Kaye" target="_blank" rel="noopener">X<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://www.instagram.com/thee_softdev_kaye" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+      <p class="footer-meta">Facts verified 16 Dec 2026 · <a href="https://github.com/Kaye-Arnold/kayearnold-portfolio/blob/main/LICENSE" target="_blank" rel="noopener">MIT<span class="sr-only"> (opens in a new tab)</span></a></p>
     </div>
   </div>
 </footer>
 
 <!-- =================================================================
-     PORTFOLIO ASSISTANT (AI chat) — js/chat.js
-     The FAB toggles the panel. Without JS the button simply scrolls
+     PORTFOLIO ASSISTANT
+     The FAB works before js/chat.js loads: without the script it scrolls
      to the contact section, so the page never shows a dead control.
 ================================================================== -->
 <button class="fab" id="chat-fab" type="button"
@@ -694,13 +925,14 @@
 </button>
 
 <section class="chat-panel" id="chat-panel" role="dialog"
-         aria-labelledby="chat-title" aria-describedby="chat-subtitle" tabindex="-1" hidden>
+         aria-labelledby="chat-title" aria-describedby="chat-subtitle" tabindex="-1" hidden
+         data-greeting="Hi, I'm Kaye's portfolio assistant. Ask me about Manifest Fellowship, Cadence or CampusTrust, how the work is verified, or how to get in touch.">
   <header class="chat-head">
     <div class="chat-head-text">
       <span class="chat-status-dot" aria-hidden="true"></span>
       <div>
-        <h2 class="chat-title" id="chat-title">Portfolio Assistant</h2>
-        <p class="chat-subtitle" id="chat-subtitle">AI · grounded in Kaye’s portfolio</p>
+        <h2 class="chat-title" id="chat-title">Portfolio assistant</h2>
+        <p class="chat-subtitle" id="chat-subtitle">AI · answers only from this portfolio</p>
       </div>
     </div>
     <button type="button" class="chat-close" id="chat-close" aria-label="Close assistant">
@@ -711,21 +943,27 @@
   <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation"></div>
 
   <div class="chat-chips" id="chat-chips" aria-label="Suggested questions">
-    <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye's two flagship projects">Flagship projects</button>
-    <button type="button" class="chat-chip" data-chat-prompt="How does Manifest Fellowship use Row-Level Security?">How is RLS used?</button>
-    <button type="button" class="chat-chip" data-chat-prompt="How does Cadence enforce its task state machine?">Cadence state machine</button>
+    <!-- @generated:chips -->
+    <button type="button" class="chat-chip" data-chat-prompt="Summarize Kaye&#39;s three flagship projects">Flagship projects</button>
+    <button type="button" class="chat-chip" data-chat-prompt="How does Manifest Fellowship enforce Row-Level Security?">How is RLS used?</button>
+    <button type="button" class="chat-chip" data-chat-prompt="How does Cadence keep task state consistent?">Cadence state machine</button>
     <button type="button" class="chat-chip" data-chat-prompt="How can I contact Kaye?">How can I contact Kaye?</button>
+    <!-- @/generated:chips -->
   </div>
 
   <form class="chat-form" id="chat-form" autocomplete="off">
     <label class="sr-only" for="chat-input">Your question</label>
     <textarea class="chat-input" id="chat-input" rows="1" maxlength="1000"
-              placeholder="Ask about a project…" enterkeyhint="send"></textarea>
+              placeholder="Ask about a project" enterkeyhint="send"></textarea>
     <button type="submit" class="chat-send" id="chat-send" aria-label="Send message" disabled>
       <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
     </button>
   </form>
-  <p class="chat-foot" id="chat-foot">Answers come from this portfolio. For anything else, email <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a>.</p>
+  <p class="chat-foot" id="chat-foot">
+    Answers come from this portfolio only. Your questions are sent to Google Gemini to generate a reply and
+    are not stored by this site; please don't include personal data. For anything else, email
+    <a href="mailto:contact.ArnoldDev@proton.me">contact.ArnoldDev@proton.me</a>.
+  </p>
 </section>
 
 <!-- Scripts -->

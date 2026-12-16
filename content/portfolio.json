@@ -122,12 +122,12 @@
       "constraints": [
         "Authorization must hold even when the Next.js layer is bypassed and PostgREST is called directly.",
         "Three roles, no self-escalation, one shared database behind a public site and private workspaces.",
-        "Hosted on free tiers (Vercel Hobby, Supabase), so the design cannot rely on always-on infrastructure."
+        "Hosted on free tiers (Vercel, Supabase), so the design cannot rely on always-on infrastructure."
       ],
       "decisions": [
         {
           "title": "Authorization lives in PostgreSQL, not in the app",
-          "text": "Row-Level Security is enabled on all 15 tables and governed by 59 policies. Policies resolve the caller's role through a `get_my_role()` helper keyed on `auth.uid()`, so the same rules apply to the web app, the REST API and any future client.",
+          "text": "Row-Level Security is enabled on all 15 tables and governed by 59 policies. Policies resolve the caller's role through a `security definer` helper, `get_my_role()`, keyed on `auth.uid()`, so the same rules apply to the web app, the REST API and any future client.",
           "evidence": {
             "label": "supabase/schema.sql",
             "url": "https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql"

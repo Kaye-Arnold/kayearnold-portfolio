@@ -2,11 +2,12 @@
 <html class="dark" lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Kaye Arnold</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#090D16" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f1" media="(prefers-color-scheme: light)">
 
 <!-- Netlify serves this file with a real 404 status for any unknown path.
      Asset URLs are root-absolute so they resolve from any depth (e.g. /a/b/c). -->
@@ -14,32 +15,32 @@
   (function () {
     var d = document.documentElement, t = "dark";
     try { t = localStorage.getItem("ka-theme") === "light" ? "light" : "dark"; } catch (e) {}
-    d.classList.remove("dark", "light");
-    d.classList.add(t);
+    d.classList.remove("dark", "light"); d.classList.add(t, "js");
   })();
 </script>
-
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
+<style>
+  .notfound { min-height: 100dvh; display: grid; place-items: center; background: var(--glow); }
+  .notfound-inner { max-width: 40rem; padding: 3rem 0; }
+  .notfound-code { font-family: var(--font-display); font-size: clamp(5rem, 18vw, 10rem); line-height: .9; letter-spacing: -.04em; color: var(--accent-ink); opacity: .9; margin-bottom: 1rem; }
+</style>
 </head>
 <body>
 <main class="notfound" id="main">
   <div class="container">
     <div class="notfound-inner">
-      <p class="mono-tag">Error 404 · Page not found</p>
+      <p class="section-eyebrow">Error 404 · Page not found</p>
       <p class="notfound-code" aria-hidden="true">404</p>
       <h1 class="section-title">This page doesn't exist.</h1>
       <p class="section-lede">
-        The link may be mistyped or out of date. Everything on this portfolio lives on one page —
-        start there, or jump straight to the projects or contact details.
+        The link may be mistyped or out of date. Everything on this portfolio lives on one page:
+        start there, or jump straight to the work or the contact details.
       </p>
-      <div class="hero-btns">
-        <a href="/" class="btn btn-filled">Back to homepage</a>
-        <a href="/#projects" class="btn btn-outlined">View projects</a>
-        <a href="/#contact" class="btn btn-outlined">Contact Kaye</a>
+      <div class="hero-cta">
+        <a href="/" class="btn btn--primary">Back to the homepage</a>
+        <a href="/#work" class="btn btn--ghost">See the work</a>
+        <a href="/#contact" class="btn btn--ghost">Contact Kaye</a>
       </div>
     </div>
   </div>

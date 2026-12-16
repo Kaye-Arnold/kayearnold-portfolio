@@ -1,7 +1,8 @@
 /**
- * KayeArnold Portfolio — main.js
- * Handles: theme toggle, mobile navigation, active link tracking,
- *          scroll-reveal choreography, and inert placeholder links.
+ * Kaye Arnold portfolio — main.js
+ * Handles: theme toggle, mobile navigation, active link tracking, scroll
+ * reveal, copy-email, screenshot switchers and the Kampala clock.
+ * Everything here is progressive enhancement: the page reads fine without it.
  */
 
 /* ================================================================
@@ -184,18 +185,53 @@ document.addEventListener('click', (e) => {
 })();
 
 /* ================================================================
-   VALIDATION DRAWERS — native <details>/<summary>
-   <summary> already exposes expanded/collapsed state to assistive
-   tech and toggles with Enter/Space, so no ARIA role is added (a
-   disclosure is not a dialog). Enhancement: Escape closes the drawer
-   that contains focus and returns focus to its summary.
+   SCREENSHOT SWITCHERS — figure.stage[data-stage]
+   Stacked <img class="shot"> + <button class="tab" aria-pressed>.
+   Click or Left/Right arrows change the visible shot; hidden shots
+   are aria-hidden so screen readers only meet the current one.
 ================================================================ */
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || e.defaultPrevented) return;
-  const drawer = document.activeElement && document.activeElement.closest('details.drawer[open]');
-  if (!drawer) return;
-  e.preventDefault();
-  drawer.open = false;
-  const summary = drawer.querySelector('summary');
-  if (summary) summary.focus({ preventScroll: false });
-});
+(function initStages() {
+  document.querySelectorAll('[data-stage]').forEach((stage) => {
+    const shots = Array.from(stage.querySelectorAll('.shot'));
+    const tabs  = Array.from(stage.querySelectorAll('.tab'));
+    if (shots.length < 2 || tabs.length !== shots.length) return;
+
+    function select(i) {
+      shots.forEach((img, k) => {
+        img.classList.toggle('is-on', k === i);
+        if (k === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+})();
+
+/* ================================================================
+   LOCAL TIME — #clock[data-tz]
+   Shows Kaye's current time next to the availability line. Falls back
+   to the static "(UTC+3)" text when Intl time zones are unavailable.
+================================================================ */
+(function initClock() {
+  const el = document.getElementById('clock');
+  if (!el || !window.Intl || !Intl.DateTimeFormat) return;
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false });
+  } catch (_) { return; }
+  function tick() {
+    el.textContent = '(' + fmt.format(new Date()) + ' local)';
+  }
+  tick();
+  setInterval(tick, 30000);
+})();

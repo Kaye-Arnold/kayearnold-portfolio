@@ -213,29 +213,114 @@ document.addEventListener('click', (e) => {
    are aria-hidden so screen readers only meet the current one.
 ================================================================ */
 (function initStages() {
+  const TOUR_MS = 2600;
   document.querySelectorAll('[data-stage]').forEach((stage) => {
     const shots = Array.from(stage.querySelectorAll('.shot'));
-    const tabs  = Array.from(stage.querySelectorAll('.tab'));
+    const tabs  = Array.from(stage.querySelectorAll('.tab[data-shot]'));
+    const tourBtn = stage.querySelector('[data-tour-toggle]');
+    const lead = stage.querySelector('.stage-lead');
     if (shots.length < 2 || tabs.length !== shots.length) return;
+    let current = 0;
+    let timer = 0;
 
     function select(i) {
+      current = i;
       shots.forEach((img, k) => {
         img.classList.toggle('is-on', k === i);
         if (k === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
       });
       tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      if (lead) lead.textContent = shots[i].dataset.tour || '';
+    }
+
+    // Tour: the README app-tour GIFs are these same screens with a headline each,
+    // so the site plays them from the images it already loaded (0 extra bytes).
+    function stopTour() {
+      if (!timer) return;
+      clearInterval(timer); timer = 0;
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'false');
+    }
+    function startTour() {
+      if (timer) return;
+      select((current + 1) % shots.length);
+      timer = setInterval(() => select((current + 1) % shots.length), TOUR_MS);
+      if (tourBtn) tourBtn.setAttribute('aria-pressed', 'true');
+    }
+    if (tourBtn) {
+      tourBtn.addEventListener('click', () => (timer ? stopTour() : startTour()));
+      // Pause when the stage scrolls away or the tab is hidden; a tour should never run unseen.
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => { if (!entries[0].isIntersecting) stopTour(); }, { threshold: 0.2 }).observe(stage);
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopTour(); });
     }
 
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('click', () => { stopTour(); select(i); });
       tab.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
+        stopTour();
         const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
         select(next);
         tabs[next].focus();
       });
     });
+  });
+})();
+
+/* ================================================================
+   FOLDS — the technical blocks of each case study are native <details>.
+   Enhancements only: an "Expand all" toggle per case, auto-open when a
+   link targets something inside a closed fold, and open-for-print.
+================================================================ */
+(function initFolds() {
+  const folds = Array.from(document.querySelectorAll('details.fold'));
+  if (!folds.length) return;
+
+  document.querySelectorAll('.case').forEach((article) => {
+    const own = Array.from(article.querySelectorAll('details.fold'));
+    const host = article.querySelector('.case-main [data-folds]');
+    if (own.length < 2 || !host) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fold-all';
+    btn.setAttribute('aria-expanded', 'false');
+    const label = () => {
+      const allOpen = own.every((d) => d.open);
+      btn.textContent = allOpen ? 'Collapse details' : 'Expand all details';
+      btn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    };
+    btn.addEventListener('click', () => {
+      const open = !own.every((d) => d.open);
+      own.forEach((d) => { d.open = open; });
+      label();
+    });
+    own.forEach((d) => d.addEventListener('toggle', label));
+    label();
+    host.before(btn);
+  });
+
+  function openForHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const fold = target.closest('details.fold');
+    if (fold && !fold.open) { fold.open = true; target.scrollIntoView(); }
+  }
+  openForHash();
+  window.addEventListener('hashchange', openForHash);
+
+  // Print everything; restore the reader's state afterwards.
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    opened = folds.filter((d) => !d.open);
+    opened.forEach((d) => { d.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    opened.forEach((d) => { d.open = false; });
+    opened = [];
   });
 })();
 

@@ -182,11 +182,15 @@ function renderStage(p, ctx) {
     const d = dims(it.src);
     const attrs = d ? ` width="${d.width}" height="${d.height}"` : '';
     const light = it.lightSrc && ctx.assetExists(it.lightSrc) ? ` data-light-src="${esc(it.lightSrc)}"` : '';
-    return `      <img class="shot${i === 0 ? ' is-on' : ''}" src="${esc(it.src)}"${light} alt="${esc(it.alt)}"${attrs} loading="lazy" decoding="async"${i === 0 ? '' : ' aria-hidden="true"'}>`;
+    const tour = it.tour ? ` data-tour="${esc(it.tour)}"` : '';
+    return `      <img class="shot${i === 0 ? ' is-on' : ''}" src="${esc(it.src)}"${light}${tour} alt="${esc(it.alt)}"${attrs} loading="lazy" decoding="async"${i === 0 ? '' : ' aria-hidden="true"'}>`;
   });
+  const hasTour = items.some((it) => it.tour);
   const tabs = items.length > 1 ? join([
+    hasTour ? `  <p class="stage-lead" aria-live="polite">${esc(items[0].tour || '')}</p>` : '',
     `  <div class="tabs" role="group" aria-label="${esc(p.name)} screens">`,
     ...items.map((it, i) => `    <button class="tab" type="button" aria-pressed="${i === 0 ? 'true' : 'false'}" data-shot="${i}">${esc(it.tab)}</button>`),
+    items.length > 2 ? `    <button class="tab tab--tour" type="button" aria-pressed="false" data-tour-toggle><span class="tour-icon" aria-hidden="true"></span>Tour</button>` : '',
     `  </div>`,
   ]) : '';
   const d0 = dims(items[0].src);
@@ -236,30 +240,49 @@ function renderArtifact(p) {
       `  </table>`,
     ]);
   }
-  return join([
+  return fold(`${p.id}-artifact`, a.title, `${a.rows.length} rows`, join([
     `<figure class="artifact artifact--${esc(a.type)}">`,
     `  <div class="table-wrap" tabindex="0" role="group" aria-label="${esc(a.caption)}">`,
     indent(table, 2),
     `  </div>`,
     `  <figcaption>${esc(a.caption)}</figcaption>`,
     `</figure>`,
+  ]));
+}
+
+/** Native disclosure: works without JS, prints open (main.js), opens when a hash points inside. */
+function fold(id, title, meta, body, extra = '') {
+  return join([
+    `<details class="fold${extra ? ' ' + extra : ''}" id="${esc(id)}">`,
+    `  <summary class="fold-summary"><h4>${esc(title)}</h4>${meta ? `<span class="fold-meta">${esc(meta)}</span>` : ''}<span class="fold-chevron" aria-hidden="true"></span></summary>`,
+    `  <div class="fold-body">`,
+    indent(body, 4),
+    `  </div>`,
+    `</details>`,
   ]);
 }
 
 function renderRelease(p) {
   const r = p.release;
   if (!r) return '';
-  return join([
+  return fold(`${p.id}-release`, 'Release details', `${r.version} · ${fmtBytes(r.bytes)}`, join([
     `<dl class="release">`,
     `  <div><dt>Latest release</dt><dd><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.version)}<span class="sr-only"> (opens in a new tab)</span></a> · ${esc(fmtDate(r.date))}</dd></div>`,
     `  <div><dt>APK</dt><dd>${esc(fmtBytes(r.bytes))} · SHA-256 published</dd></div>`,
     `  <div><dt>Requires</dt><dd>${esc(r.requires)}</dd></div>`,
     `  <div><dt>Releases</dt><dd>${r.history.map((h) => `${esc(h.version)} ${esc(fmtBytes(h.bytes))}`).join(' → ')}</dd></div>`,
     `</dl>`,
-  ]);
+  ]));
 }
 
 const CHECK_LABEL = { verified: 'Verified', pending: 'Not yet run', gap: 'Known gap', none: 'None yet' };
+
+/** "2 verified · 1 not yet run" — the honest count shown before the fold is opened. */
+function validationMeta(items) {
+  const n = {};
+  for (const v of items) n[v.status] = (n[v.status] || 0) + 1;
+  return Object.keys(CHECK_LABEL).filter((k) => n[k]).map((k) => `${n[k]} ${CHECK_LABEL[k].toLowerCase()}`).join(' · ');
+}
 
 function renderCase(p, i, ctx) {
   const idx = pad2(i + 1);
@@ -289,50 +312,52 @@ function renderCase(p, i, ctx) {
     `        <h4>Users</h4>`,
     `        <p>${inline(p.users)}</p>`,
     `      </div>`,
-    `      <div class="case-block">`,
-    `        <h4>Constraints</h4>`,
-    `        <ul class="constraints">`,
-    ...p.constraints.map((t) => `          <li>${inline(t)}</li>`),
-    `        </ul>`,
-    `      </div>`,
-    `      <div class="case-block">`,
-    `        <h4>Decisions, linked to the code</h4>`,
-    `        <ol class="decisions">`,
-    ...p.decisions.map((d) => join([
-      `          <li>`,
-      `            <strong>${inline(d.title)}</strong>`,
-      `            <p>${inline(d.text)}</p>`,
-      d.evidence ? `            ${evidenceLink(d.evidence)}` : '',
-      `          </li>`,
-    ])),
-    `        </ol>`,
-    `      </div>`,
-    `      <div class="case-block">`,
-    `        <h4>What was actually validated</h4>`,
-    `        <ul class="checks">`,
-    ...p.validation.map((v) => join([
-      `          <li class="check check--${esc(v.status)}">`,
-      `            <span class="check-mark" aria-hidden="true"></span>`,
-      `            <div><span class="check-state">${CHECK_LABEL[v.status]}</span> <strong>${inline(v.title)}</strong>`,
-      `            <p>${inline(v.text)}</p>`,
-      v.evidence ? `            ${evidenceLink(v.evidence)}` : '',
-      `            </div>`,
-      `          </li>`,
-    ])),
-    `        </ul>`,
-    `        <p class="research-note">${esc(p.research.note)}</p>`,
-    `      </div>`,
-    `      <div class="case-block case-block--limits">`,
-    `        <h4>Known limits</h4>`,
-    `        <ul>`,
-    ...p.limits.map((t) => `          <li>${inline(t)}</li>`),
-    `        </ul>`,
+    `      <div class="folds" data-folds>`,
+    indent(fold(`${p.id}-constraints`, 'Constraints', `${p.constraints.length}`, join([
+      `<ul class="constraints">`,
+      ...p.constraints.map((t) => `  <li>${inline(t)}</li>`),
+      `</ul>`,
+    ])), 6),
+    indent(fold(`${p.id}-decisions`, 'Decisions, linked to the code', `${p.decisions.length}`, join([
+      `<ol class="decisions">`,
+      ...p.decisions.map((d) => join([
+        `  <li>`,
+        `    <strong>${inline(d.title)}</strong>`,
+        `    <p>${inline(d.text)}</p>`,
+        d.evidence ? `    ${evidenceLink(d.evidence)}` : '',
+        `  </li>`,
+      ])),
+      `</ol>`,
+    ])), 6),
+    indent(fold(`${p.id}-validation`, 'What was actually validated', validationMeta(p.validation), join([
+      `<ul class="checks">`,
+      ...p.validation.map((v) => join([
+        `  <li class="check check--${esc(v.status)}">`,
+        `    <span class="check-mark" aria-hidden="true"></span>`,
+        `    <div><span class="check-state">${CHECK_LABEL[v.status]}</span> <strong>${inline(v.title)}</strong>`,
+        `    <p>${inline(v.text)}</p>`,
+        v.evidence ? `    ${evidenceLink(v.evidence)}` : '',
+        `    </div>`,
+        `  </li>`,
+      ])),
+      `</ul>`,
+      `<p class="research-note">${esc(p.research.note)}</p>`,
+    ])), 6),
+    indent(fold(`${p.id}-limits`, 'Known limits', `${p.limits.length}`, join([
+      `<ul>`,
+      ...p.limits.map((t) => `  <li>${inline(t)}</li>`),
+      `</ul>`,
+    ]), 'fold--limits'), 6),
     `      </div>`,
     `    </div>`,
     `    <aside class="case-side">`,
     stage ? indent(stage, 6) : '',
-    artifact ? indent(artifact, 6) : '',
-    p.release ? indent(renderRelease(p), 6) : '',
+    (artifact || p.release) ? join([
+      `      <div class="folds folds--side" data-folds>`,
+      artifact ? indent(artifact, 8) : '',
+      p.release ? indent(renderRelease(p), 8) : '',
+      `      </div>`,
+    ]) : '',
     `      <ul class="stack" aria-label="Stack">${p.stack.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`,
     `      <p class="evidence-row"><span>Evidence:</span> ${p.links.evidence.map((e) => evidenceLink(e, 'evidence evidence--sm')).join(' ')}</p>`,
     `    </aside>`,

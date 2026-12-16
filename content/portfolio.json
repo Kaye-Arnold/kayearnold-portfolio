@@ -252,7 +252,8 @@
               true
             ]
           }
-        ]
+        ],
+        "title": "Who can do what"
       },
       "screenshots": {
         "kind": "web",
@@ -486,7 +487,8 @@
             ],
             "tag": "recovery"
           }
-        ]
+        ],
+        "title": "Allowed task transitions"
       },
       "screenshots": {
         "kind": "phone",
@@ -496,31 +498,36 @@
             "src": "assets/projects/cadence-today.webp",
             "lightSrc": "assets/projects/cadence-today-light.webp",
             "alt": "Cadence Today screen: the next move \"Read 10 pages\", a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks",
-            "tab": "Today"
+            "tab": "Today",
+            "tour": "Your next move"
           },
           {
             "src": "assets/projects/cadence-loop.webp",
             "lightSrc": "assets/projects/cadence-loop-light.webp",
             "alt": "Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally",
-            "tab": "Loop"
+            "tab": "Loop",
+            "tour": "Plan it"
           },
           {
             "src": "assets/projects/cadence-reflect.webp",
             "lightSrc": "assets/projects/cadence-reflect-light.webp",
             "alt": "Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device",
-            "tab": "Reflect"
+            "tab": "Reflect",
+            "tour": "Look back calmly"
           },
           {
             "src": "assets/projects/cadence-setup.webp",
             "lightSrc": "assets/projects/cadence-setup-light.webp",
             "alt": "Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist",
-            "tab": "Setup"
+            "tab": "Setup",
+            "tour": "Set up once"
           },
           {
             "src": "assets/projects/cadence-splash.webp",
             "lightSrc": "assets/projects/cadence-splash-light.webp",
             "alt": "Cadence splash screen: \"Daily accountability, without the noise.\"",
-            "tab": "Splash"
+            "tab": "Splash",
+            "tour": "Daily accountability, without the noise."
           }
         ]
       }
@@ -716,7 +723,8 @@
               "never"
             ]
           }
-        ]
+        ],
+        "title": "What each collection allows"
       },
       "screenshots": {
         "kind": "framed",
@@ -725,22 +733,26 @@
           {
             "src": "assets/projects/trust-home.webp",
             "alt": "CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card",
-            "tab": "Home"
+            "tab": "Home",
+            "tour": "Find a service"
           },
           {
             "src": "assets/projects/trust-provider-profile.webp",
             "alt": "CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews",
-            "tab": "Profile"
+            "tab": "Profile",
+            "tour": "Check the reviews"
           },
           {
             "src": "assets/projects/trust-write-review.webp",
             "alt": "CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button",
-            "tab": "Review"
+            "tab": "Review",
+            "tour": "Share your experience"
           },
           {
             "src": "assets/projects/trust-splash.webp",
             "alt": "CampusTrust splash screen: \"Good services. Built on trust.\" for UMU Nkozi",
-            "tab": "Splash"
+            "tab": "Splash",
+            "tour": "Good services. Built on trust."
           }
         ]
       }

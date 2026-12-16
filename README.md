@@ -26,9 +26,14 @@ from the same facts the page shows.
 | – | **Flicker.TV**, phone-first PWA for public-domain films | In progress | Source only; the live deployment is not linked while it errors |
 
 Every case study has the same shape: **Problem → Users → Constraints → Decisions (each linked
-to the code) → What was actually validated → Known limits.** Status words are literal and the
+to the code) → What was actually validated → Known limits.** Problem and Users are always visible;
+the technical blocks, the permission/transition tables and the release details are native
+`<details>` folds (closed by default, "Expand all details" per case, opened automatically for
+printing and when a link targets something inside them). Status words are literal and the
 screenshot captions say what the images are: screen captures (Manifest, Flicker.TV), prototype renders in
-both themes (Cadence) or design mockups (CampusTrust).
+both themes (Cadence) or design mockups (CampusTrust). The **Tour** button on a case study cycles
+through those same screens with the headline from the project's README tour, instead of embedding the
+1–1.5 MB GIFs.
 
 ## How the site is built
 

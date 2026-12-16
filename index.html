@@ -248,65 +248,75 @@
               <h4>Users</h4>
               <p>Three roles: members, ministers and admins. Members read published public content; ministers and admins file attendance reports; only admins manage events and schedules or change anyone&#39;s role.</p>
             </div>
-            <div class="case-block">
-              <h4>Constraints</h4>
-              <ul class="constraints">
-                <li>Authorization must hold even when the Next.js layer is bypassed and PostgREST is called directly.</li>
-                <li>Three roles, no self-escalation, one shared database behind a public site and private workspaces.</li>
-                <li>Hosted on free tiers (Vercel, Supabase), so the design cannot rely on always-on infrastructure.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h4>Decisions, linked to the code</h4>
-              <ol class="decisions">
-                <li>
-                  <strong>Authorization lives in PostgreSQL, not in the app</strong>
-                  <p>Row-Level Security is enabled on all 15 tables and governed by 59 policies. Policies resolve the caller&#39;s role through a <code>security definer</code> helper, <code>get_my_role()</code>, keyed on <code>auth.uid()</code>, so the same rules apply to the web app, the REST API and any future client.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">supabase/schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Roles are a database constraint, and only admins can change them</strong>
-                  <p><code>profiles.role</code> is limited to member, minister or admin by a CHECK constraint, and the update policy keeps <code>role</code> unchanged unless the caller is an admin, which closes the self-promotion path.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">profiles policies<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Publishing is a row filter, not a UI state</strong>
-                  <p>Public events are readable only when <code>visibility = &#39;public&#39;</code> and <code>status = &#39;published&#39;</code>; schedule items are filtered by audience (public, members, ministers). Drafts never leave the database.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">event &amp; schedule policies<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Server-side Supabase client in the Next.js App Router</strong>
-                  <p><code>@supabase/ssr</code> keeps the session on the server, Tailwind and Radix primitives keep the UI small, and <code>next-pwa</code> adds an installable shell.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/package.json" target="_blank" rel="noopener">package.json<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-              </ol>
-            </div>
-            <div class="case-block">
-              <h4>What was actually validated</h4>
-              <ul class="checks">
-                <li class="check check--verified">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Verified</span> <strong>Schema audit, re-run 16 Dec 2026</strong>
-                  <p>Every one of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. 53 of the 59 policies check the caller via <code>get_my_role()</code> or <code>auth.uid()</code>; the remaining 6 expose only published, public content.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-                <li class="check check--none">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">None yet</span> <strong>Automated tests</strong>
-                  <p>None yet. The repository runs ESLint only; authorization is verified by schema inspection, not by policy tests.</p>
-                  </div>
-                </li>
-              </ul>
-              <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
-            </div>
-            <div class="case-block case-block--limits">
-              <h4>Known limits</h4>
-              <ul>
-                <li>The live landing page still shows placeholder impact counters and contact details.</li>
-                <li>Free-tier Supabase pauses idle databases, which can take the demo&#39;s sign-in offline until it is resumed.</li>
-                <li>Next: RLS policy tests that assert each role&#39;s allowed and denied operations.</li>
-              </ul>
+            <div class="folds" data-folds>
+            <details class="fold" id="manifest-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>Authorization must hold even when the Next.js layer is bypassed and PostgREST is called directly.</li>
+                  <li>Three roles, no self-escalation, one shared database behind a public site and private workspaces.</li>
+                  <li>Hosted on free tiers (Vercel, Supabase), so the design cannot rely on always-on infrastructure.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="fold" id="manifest-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>Authorization lives in PostgreSQL, not in the app</strong>
+                    <p>Row-Level Security is enabled on all 15 tables and governed by 59 policies. Policies resolve the caller&#39;s role through a <code>security definer</code> helper, <code>get_my_role()</code>, keyed on <code>auth.uid()</code>, so the same rules apply to the web app, the REST API and any future client.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">supabase/schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Roles are a database constraint, and only admins can change them</strong>
+                    <p><code>profiles.role</code> is limited to member, minister or admin by a CHECK constraint, and the update policy keeps <code>role</code> unchanged unless the caller is an admin, which closes the self-promotion path.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">profiles policies<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Publishing is a row filter, not a UI state</strong>
+                    <p>Public events are readable only when <code>visibility = &#39;public&#39;</code> and <code>status = &#39;published&#39;</code>; schedule items are filtered by audience (public, members, ministers). Drafts never leave the database.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">event &amp; schedule policies<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Server-side Supabase client in the Next.js App Router</strong>
+                    <p><code>@supabase/ssr</code> keeps the session on the server, Tailwind and Radix primitives keep the UI small, and <code>next-pwa</code> adds an installable shell.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/package.json" target="_blank" rel="noopener">package.json<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="manifest-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">1 verified · 1 none yet</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>Schema audit, re-run 16 Dec 2026</strong>
+                    <p>Every one of the 15 <code>create table</code> statements is paired with <code>enable row level security</code>. 53 of the 59 policies check the caller via <code>get_my_role()</code> or <code>auth.uid()</code>; the remaining 6 expose only published, public content.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--none">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">None yet</span> <strong>Automated tests</strong>
+                    <p>None yet. The repository runs ESLint only; authorization is verified by schema inspection, not by policy tests.</p>
+                    </div>
+                  </li>
+                </ul>
+                <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="manifest-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>The live landing page still shows placeholder impact counters and contact details.</li>
+                  <li>Free-tier Supabase pauses idle databases, which can take the demo&#39;s sign-in offline until it is resumed.</li>
+                  <li>Next: RLS policy tests that assert each role&#39;s allowed and denied operations.</li>
+                </ul>
+              </div>
+            </details>
             </div>
           </div>
           <aside class="case-side">
@@ -323,20 +333,27 @@
               </div>
               <figcaption class="stage-caption">Screen captures of the public landing page and the sign-in page.</figcaption>
             </figure>
-            <figure class="artifact artifact--matrix">
-              <div class="table-wrap" tabindex="0" role="group" aria-label="Role permissions enforced by Row-Level Security policies (supabase/schema.sql)">
-                <table class="matrix">
-                  <thead><tr><th scope="col">Action</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Read published public events</th><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
-                    <tr><th scope="row">File attendance reports</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
-                    <tr><th scope="row">Manage events and schedules</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
-                    <tr><th scope="row">Change a user&#39;s role</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <figcaption>Role permissions enforced by Row-Level Security policies (supabase/schema.sql)</figcaption>
-            </figure>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="manifest-artifact">
+                <summary class="fold-summary"><h4>Who can do what</h4><span class="fold-meta">4 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--matrix">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="Role permissions enforced by Row-Level Security policies (supabase/schema.sql)">
+                      <table class="matrix">
+                        <thead><tr><th scope="col">Action</th><th scope="col">Member</th><th scope="col">Minister</th><th scope="col">Admin</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row">Read published public events</th><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">File attendance reports</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">Manage events and schedules</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                          <tr><th scope="row">Change a user&#39;s role</th><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="no"><span aria-hidden="true">—</span><span class="sr-only">denied</span></td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">allowed</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>Role permissions enforced by Row-Level Security policies (supabase/schema.sql)</figcaption>
+                  </figure>
+                </div>
+              </details>
+            </div>
             <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL RLS</li><li>Tailwind CSS</li><li>next-pwa</li></ul>
             <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/manifest_fellowship/blob/main/supabase/schema.sql" target="_blank" rel="noopener">schema.sql<span class="sr-only"> (opens in a new tab)</span></a></p>
           </aside>
@@ -365,123 +382,147 @@
               <h4>Users</h4>
               <p>People who want one daily loop (plan, prompt, act, report, reflect) without streak-shaming or cloud sync. The reference device is a TECNO POP 7 (Android 12, HiOS, 2 GB RAM).</p>
             </div>
-            <div class="case-block">
-              <h4>Constraints</h4>
-              <ul class="constraints">
-                <li>No account, no hosted database and no AI endpoint anywhere in the core loop.</li>
-                <li>Budget hardware: 2 GB RAM, Android 12 with HiOS background restrictions.</li>
-                <li>Android and OEM battery management can delay or drop alarms, so delivery cannot be assumed.</li>
-                <li>Distributed as a signed APK outside the Play Store, so every update must install in place.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h4>Decisions, linked to the code</h4>
-              <ol class="decisions">
-                <li>
-                  <strong>One state machine owns every task transition</strong>
-                  <p><code>TaskStateMachine.kt</code> is the single source of truth: PENDING to IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS to COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED reopen to PENDING; SNOOZED and RESCHEDULED recover to IN_PROGRESS or SKIPPED.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/domain/TaskStateMachine.kt" target="_blank" rel="noopener">TaskStateMachine.kt<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>The database refuses what the code would refuse</strong>
-                  <p>Room schema v4, reached through three versioned migrations. Three SQLite triggers (<code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code>) <code>RAISE(ABORT)</code> on invalid writes and are reinstalled every time the database opens, so a stale UI cannot corrupt a task.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" target="_blank" rel="noopener">AppDatabase.kt<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>The notification is the delivery mechanism; speech is optional</strong>
-                  <p>On-device recognition and text-to-speech are used only when the device provides them, and typing is always available. TTS is time-boxed and never the thing a reminder depends on.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">docs/DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Exact alarms with an inexact fallback, re-registered after reboot</strong>
-                  <p><code>SCHEDULE_EXACT_ALARM</code> is requested but not assumed; when it is denied the app falls back to inexact scheduling and says so. <code>RECEIVE_BOOT_COMPLETED</code> lets the receiver read Room and re-register alarms after a restart or a time-zone change.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/AndroidManifest.xml" target="_blank" rel="noopener">AndroidManifest.xml<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Releases are checked for in-place upgrade before they are published</strong>
-                  <p>On a version tag, CI builds the signed APK, publishes its SHA-256 and verifies the signing certificate against the previous release&#39;s APK, so an update never fails with a certificate mismatch.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-              </ol>
-            </div>
-            <div class="case-block">
-              <h4>What was actually validated</h4>
-              <ul class="checks">
-                <li class="check check--verified">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Verified</span> <strong>CI on every push and pull request</strong>
-                  <p><code>./gradlew testDebugUnitTest lintDebug</code> plus Python unit tests for the release scripts, in GitHub Actions.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-                <li class="check check--verified">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Verified</span> <strong>State-machine unit tests</strong>
-                  <p><code>TaskStateMachineTest</code> covers the constrained pending and in-progress transitions, reopen-but-not-snooze for completed and skipped tasks, and the explicit recovery edges.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" target="_blank" rel="noopener">TaskStateMachineTest.kt<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-                <li class="check check--pending">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Not yet run</span> <strong>On-device validation: documented, not yet run</strong>
-                  <p>A seven-day protocol for the TECNO POP 7 (offline for the whole window; reboot, time-zone change, DND, denied permissions, HiOS battery controls) is written down with acceptance criteria. As of v1.1.0 its sign-off log reads NOT RUN, so alarm delivery on that device is still unproven.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-              </ul>
-              <p class="research-note">No formal user research was conducted. The daily loop and the no-streak principle are stated design positions, not findings from a study.</p>
-            </div>
-            <div class="case-block case-block--limits">
-              <h4>Known limits</h4>
-              <ul>
-                <li>v1.1.0 adds the INTERNET permission to stream a short brand video at startup, with a local fallback when offline; v1.0.0 declared no INTERNET permission. The core loop still runs fully offline.</li>
-                <li>The device validation protocol has not been executed yet; reminder delivery under HiOS battery management is unproven.</li>
-                <li>The screens shown are rendered from the project&#39;s HTML prototypes, not captured from a device.</li>
-              </ul>
+            <div class="folds" data-folds>
+            <details class="fold" id="cadence-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>No account, no hosted database and no AI endpoint anywhere in the core loop.</li>
+                  <li>Budget hardware: 2 GB RAM, Android 12 with HiOS background restrictions.</li>
+                  <li>Android and OEM battery management can delay or drop alarms, so delivery cannot be assumed.</li>
+                  <li>Distributed as a signed APK outside the Play Store, so every update must install in place.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="fold" id="cadence-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">5</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>One state machine owns every task transition</strong>
+                    <p><code>TaskStateMachine.kt</code> is the single source of truth: PENDING to IN_PROGRESS, SKIPPED or RESCHEDULED; IN_PROGRESS to COMPLETED, SNOOZED or SKIPPED; COMPLETED and SKIPPED reopen to PENDING; SNOOZED and RESCHEDULED recover to IN_PROGRESS or SKIPPED.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/domain/TaskStateMachine.kt" target="_blank" rel="noopener">TaskStateMachine.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The database refuses what the code would refuse</strong>
+                    <p>Room schema v4, reached through three versioned migrations. Three SQLite triggers (<code>tasks_initial_status</code>, <code>tasks_complete_report</code>, <code>tasks_valid_transition</code>) <code>RAISE(ABORT)</code> on invalid writes and are reinstalled every time the database opens, so a stale UI cannot corrupt a task.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" target="_blank" rel="noopener">AppDatabase.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The notification is the delivery mechanism; speech is optional</strong>
+                    <p>On-device recognition and text-to-speech are used only when the device provides them, and typing is always available. TTS is time-boxed and never the thing a reminder depends on.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">docs/DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Exact alarms with an inexact fallback, re-registered after reboot</strong>
+                    <p><code>SCHEDULE_EXACT_ALARM</code> is requested but not assumed; when it is denied the app falls back to inexact scheduling and says so. <code>RECEIVE_BOOT_COMPLETED</code> lets the receiver read Room and re-register alarms after a restart or a time-zone change.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/AndroidManifest.xml" target="_blank" rel="noopener">AndroidManifest.xml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Releases are checked for in-place upgrade before they are published</strong>
+                    <p>On a version tag, CI builds the signed APK, publishes its SHA-256 and verifies the signing certificate against the previous release&#39;s APK, so an update never fails with a certificate mismatch.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="cadence-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">2 verified · 1 not yet run</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>CI on every push and pull request</strong>
+                    <p><code>./gradlew testDebugUnitTest lintDebug</code> plus Python unit tests for the release scripts, in GitHub Actions.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>State-machine unit tests</strong>
+                    <p><code>TaskStateMachineTest</code> covers the constrained pending and in-progress transitions, reopen-but-not-snooze for completed and skipped tasks, and the explicit recovery edges.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" target="_blank" rel="noopener">TaskStateMachineTest.kt<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--pending">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Not yet run</span> <strong>On-device validation: documented, not yet run</strong>
+                    <p>A seven-day protocol for the TECNO POP 7 (offline for the whole window; reboot, time-zone change, DND, denied permissions, HiOS battery controls) is written down with acceptance criteria. As of v1.1.0 its sign-off log reads NOT RUN, so alarm delivery on that device is still unproven.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                </ul>
+                <p class="research-note">No formal user research was conducted. The daily loop and the no-streak principle are stated design positions, not findings from a study.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="cadence-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">3</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>v1.1.0 adds the INTERNET permission to stream a short brand video at startup, with a local fallback when offline; v1.0.0 declared no INTERNET permission. The core loop still runs fully offline.</li>
+                  <li>The device validation protocol has not been executed yet; reminder delivery under HiOS battery management is unproven.</li>
+                  <li>The screens shown are rendered from the project&#39;s HTML prototypes, not captured from a device.</li>
+                </ul>
+              </div>
+            </details>
             </div>
           </div>
           <aside class="case-side">
             <figure class="stage stage--phone" data-stage>
               <div class="device" style="--ratio: 448 / 884">
                 <div class="shots">
-                  <img class="shot is-on" src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" alt="Cadence Today screen: the next move &quot;Read 10 pages&quot;, a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks" width="448" height="884" loading="lazy" decoding="async">
-                  <img class="shot" src="assets/projects/cadence-loop.webp" data-light-src="assets/projects/cadence-loop-light.webp" alt="Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
-                  <img class="shot" src="assets/projects/cadence-reflect.webp" data-light-src="assets/projects/cadence-reflect-light.webp" alt="Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
-                  <img class="shot" src="assets/projects/cadence-setup.webp" data-light-src="assets/projects/cadence-setup-light.webp" alt="Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
-                  <img class="shot" src="assets/projects/cadence-splash.webp" data-light-src="assets/projects/cadence-splash-light.webp" alt="Cadence splash screen: &quot;Daily accountability, without the noise.&quot;" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot is-on" src="assets/projects/cadence-today.webp" data-light-src="assets/projects/cadence-today-light.webp" data-tour="Your next move" alt="Cadence Today screen: the next move &quot;Read 10 pages&quot;, a quick check-in with I’m ready, Need 10m and Skip, and the day’s scheduled tasks" width="448" height="884" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/cadence-loop.webp" data-light-src="assets/projects/cadence-loop-light.webp" data-tour="Plan it" alt="Cadence Loop screen: the five-part daily rhythm and a form to plan one task with a time, saved locally" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-reflect.webp" data-light-src="assets/projects/cadence-reflect-light.webp" data-tour="Look back calmly" alt="Cadence Reflect screen: calm review with days returned, moves completed and recent check-ins, all stored on the device" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-setup.webp" data-light-src="assets/projects/cadence-setup-light.webp" data-tour="Set up once" alt="Cadence Setup screen: notifications, on-time reminders and voice input permissions checklist" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/cadence-splash.webp" data-light-src="assets/projects/cadence-splash-light.webp" data-tour="Daily accountability, without the noise." alt="Cadence splash screen: &quot;Daily accountability, without the noise.&quot;" width="448" height="884" loading="lazy" decoding="async" aria-hidden="true">
                 </div>
               </div>
+              <p class="stage-lead" aria-live="polite">Your next move</p>
               <div class="tabs" role="group" aria-label="Cadence screens">
                 <button class="tab" type="button" aria-pressed="true" data-shot="0">Today</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="1">Loop</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="2">Reflect</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="3">Setup</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="4">Splash</button>
+                <button class="tab tab--tour" type="button" aria-pressed="false" data-tour-toggle><span class="tour-icon" aria-hidden="true"></span>Tour</button>
               </div>
               <figcaption class="stage-caption">Interface designs rendered from the project’s HTML prototypes in both themes, not device captures.</figcaption>
             </figure>
-            <figure class="artifact artifact--fsm">
-              <div class="table-wrap" tabindex="0" role="group" aria-label="Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger">
-                <table class="fsm">
-                  <thead><tr><th scope="col">From</th><th scope="col">Allowed next states</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row"><code>PENDING</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <code>RESCHEDULED</code></td></tr>
-                    <tr><th scope="row"><code>IN_PROGRESS</code></th><td><code>COMPLETED</code> <code>SNOOZED</code> <code>SKIPPED</code></td></tr>
-                    <tr><th scope="row"><code>COMPLETED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
-                    <tr><th scope="row"><code>SKIPPED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
-                    <tr><th scope="row"><code>SNOOZED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
-                    <tr><th scope="row"><code>RESCHEDULED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <figcaption>Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger</figcaption>
-            </figure>
-            <dl class="release">
-              <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
-              <div><dt>APK</dt><dd>2.4 MiB · SHA-256 published</dd></div>
-              <div><dt>Requires</dt><dd>Android 12 or newer</dd></div>
-              <div><dt>Releases</dt><dd>v1.0.0 2.2 MiB → v1.1.0 2.4 MiB</dd></div>
-            </dl>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="cadence-artifact">
+                <summary class="fold-summary"><h4>Allowed task transitions</h4><span class="fold-meta">6 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--fsm">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger">
+                      <table class="fsm">
+                        <thead><tr><th scope="col">From</th><th scope="col">Allowed next states</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row"><code>PENDING</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <code>RESCHEDULED</code></td></tr>
+                          <tr><th scope="row"><code>IN_PROGRESS</code></th><td><code>COMPLETED</code> <code>SNOOZED</code> <code>SKIPPED</code></td></tr>
+                          <tr><th scope="row"><code>COMPLETED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
+                          <tr><th scope="row"><code>SKIPPED</code></th><td><code>PENDING</code> <span class="tag">reopen</span></td></tr>
+                          <tr><th scope="row"><code>SNOOZED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
+                          <tr><th scope="row"><code>RESCHEDULED</code></th><td><code>IN_PROGRESS</code> <code>SKIPPED</code> <span class="tag">recovery</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>Allowed task transitions (TaskStateMachine.kt), mirrored by the tasks_valid_transition trigger</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <details class="fold" id="cadence-release">
+                <summary class="fold-summary"><h4>Release details</h4><span class="fold-meta">v1.1.0 · 2.4 MiB</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <dl class="release">
+                    <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
+                    <div><dt>APK</dt><dd>2.4 MiB · SHA-256 published</dd></div>
+                    <div><dt>Requires</dt><dd>Android 12 or newer</dd></div>
+                    <div><dt>Releases</dt><dd>v1.0.0 2.2 MiB → v1.1.0 2.4 MiB</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
             <ul class="stack" aria-label="Stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>AlarmManager</li><li>Next.js</li><li>GitHub Actions</li></ul>
             <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/test/java/dev/cadence/app/domain/TaskStateMachineTest.kt" target="_blank" rel="noopener">TaskStateMachineTest.kt<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/android/app/src/main/java/dev/cadence/app/data/AppDatabase.kt" target="_blank" rel="noopener">AppDatabase.kt<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/Cadence-Voice-First-Daily-Accountability/blob/main/docs/DEVICE_VALIDATION.md" target="_blank" rel="noopener">DEVICE_VALIDATION.md<span class="sr-only"> (opens in a new tab)</span></a></p>
           </aside>
@@ -510,116 +551,140 @@
               <h4>Users</h4>
               <p>Students and residents of UMU Nkozi looking for a service; providers listed by category with a verified badge, a bio, a photo and their review history.</p>
             </div>
-            <div class="case-block">
-              <h4>Constraints</h4>
-              <ul class="constraints">
-                <li>The Flutter app talks to Firestore directly, so security rules are the only server-side enforcement.</li>
-                <li>Browsing must work without sign-in; writing a review requires Google sign-in.</li>
-                <li>Sideloaded from GitHub Releases, so updates must install in place over the previous build.</li>
-                <li>Budget phones: the first release was 50.6 MiB, so APK size became a tracked release metric.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h4>Decisions, linked to the code</h4>
-              <ol class="decisions">
-                <li>
-                  <strong>A rating can only move the way one honest review moves it</strong>
-                  <p>The providers update rule allows only <code>ratingAverage</code> and <code>ratingCount</code> to change, requires the count to increase by exactly one, and keeps the new average inside the band a single 1 to 5 star review can produce from the previous state. A hostile client cannot write <code>ratingCount = 99999</code>.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Reviews are owned and immutable</strong>
-                  <p>Creating a review requires a signed-in user whose uid matches the review&#39;s <code>userId</code> and a rating between 1 and 5; update and delete are denied for everyone, so a review cannot be edited away later.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>Tag-driven release pipeline with a fixed signing key</strong>
-                  <p>Pushing a <code>v*</code> tag runs <code>flutter analyze</code>, <code>flutter test</code>, builds the release APK, writes a SHA-256 next to it and publishes a GitHub Release. A pinned release keystore keeps updates installing in place.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>The download portal cannot lie about builds</strong>
-                  <p>The Next.js portal reads releases, sizes and checksums from the GitHub Releases API, so the page can only ever advertise a build that actually exists.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/campus-trust-portal" target="_blank" rel="noopener">campus-trust-portal<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-                <li>
-                  <strong>APK size as a release metric</strong>
-                  <p>v1.0.0 shipped at 50.6 MiB; v1.0.1 cut it to 9.6 MiB with an arm64-only build and compressed packaging; v1.0.2 ships one 16.6 MiB APK that installs on both 32-bit and 64-bit phones.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a>
-                </li>
-              </ol>
-            </div>
-            <div class="case-block">
-              <h4>What was actually validated</h4>
-              <ul class="checks">
-                <li class="check check--verified">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Verified</span> <strong>CI gate on every tagged release</strong>
-                  <p><code>flutter analyze</code> and <code>flutter test</code> must pass before the APK is built. Unit tests cover search matching and the user model.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/test" target="_blank" rel="noopener">test/<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-                <li class="check check--verified">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Verified</span> <strong>Security review follow-ups shipped in v1.0.2</strong>
-                  <p>Truthful search copy, a SECURITY.md with private vulnerability reporting, and the bounded rating writes described above.</p>
-                  <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md<span class="sr-only"> (opens in a new tab)</span></a>
-                  </div>
-                </li>
-                <li class="check check--gap">
-                  <span class="check-mark" aria-hidden="true"></span>
-                  <div><span class="check-state">Known gap</span> <strong>Known gap, documented in the rules</strong>
-                  <p>A signed-in user can still post repeat reviews, because rules cannot query for prior reviews. Fixing it needs a deterministic review document ID in the app.</p>
-                  </div>
-                </li>
-              </ul>
-              <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
-            </div>
-            <div class="case-block case-block--limits">
-              <h4>Known limits</h4>
-              <ul>
-                <li>Repeat reviews by the same user are not yet prevented (see above).</li>
-                <li>The screens shown are design mockups with sample data; the released app may differ in detail.</li>
-              </ul>
+            <div class="folds" data-folds>
+            <details class="fold" id="campustrust-constraints">
+              <summary class="fold-summary"><h4>Constraints</h4><span class="fold-meta">4</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="constraints">
+                  <li>The Flutter app talks to Firestore directly, so security rules are the only server-side enforcement.</li>
+                  <li>Browsing must work without sign-in; writing a review requires Google sign-in.</li>
+                  <li>Sideloaded from GitHub Releases, so updates must install in place over the previous build.</li>
+                  <li>Budget phones: the first release was 50.6 MiB, so APK size became a tracked release metric.</li>
+                </ul>
+              </div>
+            </details>
+            <details class="fold" id="campustrust-decisions">
+              <summary class="fold-summary"><h4>Decisions, linked to the code</h4><span class="fold-meta">5</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ol class="decisions">
+                  <li>
+                    <strong>A rating can only move the way one honest review moves it</strong>
+                    <p>The providers update rule allows only <code>ratingAverage</code> and <code>ratingCount</code> to change, requires the count to increase by exactly one, and keeps the new average inside the band a single 1 to 5 star review can produce from the previous state. A hostile client cannot write <code>ratingCount = 99999</code>.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Reviews are owned and immutable</strong>
+                    <p>Creating a review requires a signed-in user whose uid matches the review&#39;s <code>userId</code> and a rating between 1 and 5; update and delete are denied for everyone, so a review cannot be edited away later.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>Tag-driven release pipeline with a fixed signing key</strong>
+                    <p>Pushing a <code>v*</code> tag runs <code>flutter analyze</code>, <code>flutter test</code>, builds the release APK, writes a SHA-256 next to it and publishes a GitHub Release. A pinned release keystore keeps updates installing in place.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>The download portal cannot lie about builds</strong>
+                    <p>The Next.js portal reads releases, sizes and checksums from the GitHub Releases API, so the page can only ever advertise a build that actually exists.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/campus-trust-portal" target="_blank" rel="noopener">campus-trust-portal<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                  <li>
+                    <strong>APK size as a release metric</strong>
+                    <p>v1.0.0 shipped at 50.6 MiB; v1.0.1 cut it to 9.6 MiB with an arm64-only build and compressed packaging; v1.0.2 ships one 16.6 MiB APK that installs on both 32-bit and 64-bit phones.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/releases" target="_blank" rel="noopener">Releases<span class="sr-only"> (opens in a new tab)</span></a>
+                  </li>
+                </ol>
+              </div>
+            </details>
+            <details class="fold" id="campustrust-validation">
+              <summary class="fold-summary"><h4>What was actually validated</h4><span class="fold-meta">2 verified · 1 known gap</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul class="checks">
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>CI gate on every tagged release</strong>
+                    <p><code>flutter analyze</code> and <code>flutter test</code> must pass before the APK is built. Unit tests cover search matching and the user model.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/tree/main/test" target="_blank" rel="noopener">test/<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--verified">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Verified</span> <strong>Security review follow-ups shipped in v1.0.2</strong>
+                    <p>Truthful search copy, a SECURITY.md with private vulnerability reporting, and the bounded rating writes described above.</p>
+                    <a class="evidence" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md<span class="sr-only"> (opens in a new tab)</span></a>
+                    </div>
+                  </li>
+                  <li class="check check--gap">
+                    <span class="check-mark" aria-hidden="true"></span>
+                    <div><span class="check-state">Known gap</span> <strong>Known gap, documented in the rules</strong>
+                    <p>A signed-in user can still post repeat reviews, because rules cannot query for prior reviews. Fixing it needs a deterministic review document ID in the app.</p>
+                    </div>
+                  </li>
+                </ul>
+                <p class="research-note">No formal user research or usability testing has been conducted for this project.</p>
+              </div>
+            </details>
+            <details class="fold fold--limits" id="campustrust-limits">
+              <summary class="fold-summary"><h4>Known limits</h4><span class="fold-meta">2</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+              <div class="fold-body">
+                <ul>
+                  <li>Repeat reviews by the same user are not yet prevented (see above).</li>
+                  <li>The screens shown are design mockups with sample data; the released app may differ in detail.</li>
+                </ul>
+              </div>
+            </details>
             </div>
           </div>
           <aside class="case-side">
             <figure class="stage stage--framed" data-stage>
               <div class="device" style="--ratio: 520 / 1019">
                 <div class="shots">
-                  <img class="shot is-on" src="assets/projects/trust-home.webp" alt="CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card" width="520" height="1019" loading="lazy" decoding="async">
-                  <img class="shot" src="assets/projects/trust-provider-profile.webp" alt="CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
-                  <img class="shot" src="assets/projects/trust-write-review.webp" alt="CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
-                  <img class="shot" src="assets/projects/trust-splash.webp" alt="CampusTrust splash screen: &quot;Good services. Built on trust.&quot; for UMU Nkozi" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot is-on" src="assets/projects/trust-home.webp" data-tour="Find a service" alt="CampusTrust home: search for verified campus services, categories for electricians, plumbers, boda riders and peer tutors, and a featured General Fundis card" width="520" height="1019" loading="lazy" decoding="async">
+                  <img class="shot" src="assets/projects/trust-provider-profile.webp" data-tour="Check the reviews" alt="CampusTrust provider profile for a verified plumber with a 4.8 rating, Call Directly and WhatsApp buttons and reviews" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-write-review.webp" data-tour="Share your experience" alt="CampusTrust Leave a Review sheet with a five-star rating and a Sign in with Google to Submit button" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
+                  <img class="shot" src="assets/projects/trust-splash.webp" data-tour="Good services. Built on trust." alt="CampusTrust splash screen: &quot;Good services. Built on trust.&quot; for UMU Nkozi" width="520" height="1019" loading="lazy" decoding="async" aria-hidden="true">
                 </div>
               </div>
+              <p class="stage-lead" aria-live="polite">Find a service</p>
               <div class="tabs" role="group" aria-label="CampusTrust screens">
                 <button class="tab" type="button" aria-pressed="true" data-shot="0">Home</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="1">Profile</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="2">Review</button>
                 <button class="tab" type="button" aria-pressed="false" data-shot="3">Splash</button>
+                <button class="tab tab--tour" type="button" aria-pressed="false" data-tour-toggle><span class="tour-icon" aria-hidden="true"></span>Tour</button>
               </div>
               <figcaption class="stage-caption">Design mockups with sample providers and reviews; the released app may differ in detail.</figcaption>
             </figure>
-            <figure class="artifact artifact--rules">
-              <div class="table-wrap" tabindex="0" role="group" aria-label="What each Firestore collection allows (firestore.rules)">
-                <table class="rules">
-                  <thead><tr><th scope="col">Collection</th><th scope="col">Read</th><th scope="col">Create</th><th scope="col">Update</th><th scope="col">Delete</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row"><code>users</code></th><td class="yes">signed-in</td><td class="yes">owner</td><td class="yes">owner</td><td class="no">never</td></tr>
-                    <tr><th scope="row"><code>providers</code></th><td class="yes">public</td><td class="no">never</td><td class="yes">rating fields only, +1 review, bounded average</td><td class="no">never</td></tr>
-                    <tr><th scope="row"><code>reviews</code></th><td class="yes">public</td><td class="yes">signed-in, own uid, 1–5 stars</td><td class="no">never</td><td class="no">never</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <figcaption>What each Firestore collection allows (firestore.rules)</figcaption>
-            </figure>
-            <dl class="release">
-              <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/campus-trust-umu/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
-              <div><dt>APK</dt><dd>16.6 MiB · SHA-256 published</dd></div>
-              <div><dt>Requires</dt><dd>Android 5.0 or newer (32- and 64-bit)</dd></div>
-              <div><dt>Releases</dt><dd>v1.0.0 50.6 MiB → v1.0.1 9.6 MiB → v1.0.2 16.6 MiB</dd></div>
-            </dl>
+            <div class="folds folds--side" data-folds>
+              <details class="fold" id="campustrust-artifact">
+                <summary class="fold-summary"><h4>What each collection allows</h4><span class="fold-meta">3 rows</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <figure class="artifact artifact--rules">
+                    <div class="table-wrap" tabindex="0" role="group" aria-label="What each Firestore collection allows (firestore.rules)">
+                      <table class="rules">
+                        <thead><tr><th scope="col">Collection</th><th scope="col">Read</th><th scope="col">Create</th><th scope="col">Update</th><th scope="col">Delete</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row"><code>users</code></th><td class="yes">signed-in</td><td class="yes">owner</td><td class="yes">owner</td><td class="no">never</td></tr>
+                          <tr><th scope="row"><code>providers</code></th><td class="yes">public</td><td class="no">never</td><td class="yes">rating fields only, +1 review, bounded average</td><td class="no">never</td></tr>
+                          <tr><th scope="row"><code>reviews</code></th><td class="yes">public</td><td class="yes">signed-in, own uid, 1–5 stars</td><td class="no">never</td><td class="no">never</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <figcaption>What each Firestore collection allows (firestore.rules)</figcaption>
+                  </figure>
+                </div>
+              </details>
+              <details class="fold" id="campustrust-release">
+                <summary class="fold-summary"><h4>Release details</h4><span class="fold-meta">v1.0.2 · 16.6 MiB</span><span class="fold-chevron" aria-hidden="true"></span></summary>
+                <div class="fold-body">
+                  <dl class="release">
+                    <div><dt>Latest release</dt><dd><a href="https://github.com/Kaye-Arnold/campus-trust-umu/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2<span class="sr-only"> (opens in a new tab)</span></a> · 16 Dec 2026</dd></div>
+                    <div><dt>APK</dt><dd>16.6 MiB · SHA-256 published</dd></div>
+                    <div><dt>Requires</dt><dd>Android 5.0 or newer (32- and 64-bit)</dd></div>
+                    <div><dt>Releases</dt><dd>v1.0.0 50.6 MiB → v1.0.1 9.6 MiB → v1.0.2 16.6 MiB</dd></div>
+                  </dl>
+                </div>
+              </details>
+            </div>
             <ul class="stack" aria-label="Stack"><li>Flutter</li><li>Dart</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Next.js</li><li>GitHub Actions</li></ul>
             <p class="evidence-row"><span>Evidence:</span> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/firestore.rules" target="_blank" rel="noopener">firestore.rules<span class="sr-only"> (opens in a new tab)</span></a> <a class="evidence evidence--sm" href="https://github.com/Kaye-Arnold/campus-trust-umu/blob/main/.github/workflows/release-apk.yml" target="_blank" rel="noopener">release-apk.yml<span class="sr-only"> (opens in a new tab)</span></a></p>
           </aside>

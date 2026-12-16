@@ -1,0 +1,23 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Same command Netlify runs before every deploy: content ↔ page ↔ assistant
+      # consistency, link/asset integrity, byte budgets, Gemini config. No dependencies.
+      - run: node scripts/check.mjs
+      - run: node --check js/main.js && node --check js/chat.js && node --check js/contact.js
+      - run: node -e "import('./netlify/functions/chat.mjs').then(m => { if (typeof m.default !== 'function') throw new Error('handler missing'); })"

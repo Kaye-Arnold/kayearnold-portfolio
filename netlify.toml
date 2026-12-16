@@ -6,25 +6,51 @@
 #
 # Secrets are NOT stored here. Set them in the Netlify UI:
 #   Site configuration → Environment variables
-#     GEMINI_API_KEY   (required)
-#     GEMINI_MODEL     (optional)
+#     GEMINI_API_KEY          (required)
+#     GEMINI_MODEL            (optional, default gemini-3.5-flash-lite)
+#     GEMINI_THINKING_LEVEL   (optional: MINIMAL | LOW | MEDIUM | HIGH | XHIGH)
 
 [build]
   base = "."
   publish = "."
-  # Rewrites the canonical origin in index.html / robots.txt / sitemap.xml /
-  # chat.mjs from SITE_URL below. Pure Node, no dependencies, no bundling.
-  command = "node scripts/apply-site-url.mjs"
+  # 1. scripts/check.mjs — fails the deploy if index.html or the assistant facts
+  #    drifted from content/portfolio.json, a referenced file is missing, a budget
+  #    is exceeded, etc. (pure Node, no dependencies, < 1 s)
+  # 2. scripts/apply-site-url.mjs — rewrites the canonical origin from SITE_URL.
+  command = "node scripts/check.mjs && node scripts/apply-site-url.mjs"
 
 [build.environment]
   # Canonical public origin — the ONE string to change for a custom domain.
   # (Values in this file take precedence over the Netlify UI.)
   SITE_URL = "https://kayearnold-portfolio.netlify.app"
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
+  # chat.mjs imports the generated ./portfolio-facts.mjs; esbuild bundles it.
+  node_bundler = "esbuild"
 
-# Keep build/function sources from being served as static content.
+# Long-lived caching for fingerprint-free static assets that only change with a
+# deploy; HTML stays revalidated so a deploy is visible immediately.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Keep build inputs and function sources from being served as static content.
 # Unknown paths need no rule: Netlify serves /404.html with a 404 status automatically.
 # (No SPA catch-all — this is a single page, and `/* /index.html 200` would turn every
 #  mistyped URL into a soft 404 for search engines.)
@@ -36,6 +62,12 @@
 
 [[redirects]]
   from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/content/*"
   to = "/404.html"
   status = 404
   force = true
